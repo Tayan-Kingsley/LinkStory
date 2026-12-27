@@ -45,7 +45,7 @@ input::placeholder{color:#75849a}
 #confirmStep .profile-card{flex-direction:column;align-items:center;text-align:center;padding:22px 0}
 .avatar{width:72px;height:72px;border-radius:50%;background:#172337;color:#fff;display:grid;place-items:center;overflow:hidden;flex:0 0 72px;font-size:25px;font-weight:800;border:2px solid #328df5;box-shadow:0 0 22px rgba(50,141,245,.18)}.avatar img{width:100%;height:100%;object-fit:cover}
 .display-name{font-size:16px;font-weight:800;color:#f5f7fb}.handle{font-size:13px;color:#9aa9bd;margin-top:5px}.confirm-question{font-size:13px;font-weight:750;color:#e5ebf3;margin:20px 0 4px}
-.methods{display:grid;gap:10px;margin-top:20px}
+.recovery-progress{margin:18px 0 22px;text-align:left}.recovery-progress-title{font-size:15px;font-weight:850;color:#f5f7fb;text-align:center;margin:0 0 18px}.progress-track{display:flex;align-items:center;justify-content:center;gap:0;max-width:390px;margin:0 auto}.progress-node{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:48px}.progress-dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid #526176;background:#080d15;color:#aab7c8;font-size:12px;font-weight:850;transition:.2s}.progress-node.active .progress-dot{border-color:#328df5;background:#10294a;color:#fff;box-shadow:0 0 0 4px rgba(50,141,245,.12)}.progress-node.done .progress-dot{border-color:#328df5;background:#1678e8;color:#fff}.progress-node.final .progress-dot{border-color:#238b50;background:#123b26;color:#6ee7a0;font-size:16px}.progress-label{font-size:10px;color:#8998ad;white-space:nowrap}.progress-node.active .progress-label,.progress-node.done .progress-label{color:#dce8f8}.progress-line{height:2px;flex:1;max-width:48px;background:#354357;margin:0 3px 17px}.progress-line.done{background:#328df5}.progress-caption{text-align:center;color:#8998ad;font-size:11px;margin:12px 0 0}.methods{display:grid;gap:10px;margin-top:20px}
 .bot-intro{font-size:13px;line-height:1.6;color:#a1aec0;text-align:left;margin:0 0 14px}
 .bot-chat{display:flex;flex-direction:column;gap:11px;text-align:left;max-height:48vh;overflow:auto;padding:2px 1px 8px;overscroll-behavior:contain}
 .bot-msg{max-width:92%;padding:12px 14px;border:1px solid #2a394e;border-radius:15px;background:#0a111c;color:#dce5f2;font-size:13px;line-height:1.55;white-space:pre-wrap}
@@ -88,7 +88,21 @@ body.auth-recovery #lsBottomNav,body.auth-recovery .ls-bottom-nav,body.auth-reco
   <button class="primary" id="confirmAccount" type="button">Sim, é essa conta</button><button class="secondary" id="wrongAccount" type="button">Não, procurar outra conta</button>
  </main>
  <main class="content" id="methodsStep" hidden>
-  <h1>Vamos recuperar sua conta</h1><p class="lead">Escolha uma forma de comprovar que você é o titular desta conta.</p>
+  <h1>Vamos recuperar sua conta</h1>
+  <section class="recovery-progress" aria-label="Progresso da recuperação de conta">
+   <p class="recovery-progress-title">Três estágios para recuperação de conta</p>
+   <div class="progress-track" id="recoveryProgress">
+    <div class="progress-node active" data-stage="1"><span class="progress-dot">1</span><span class="progress-label">Estágio 1</span></div>
+    <span class="progress-line" data-line="1"></span>
+    <div class="progress-node" data-stage="2"><span class="progress-dot">2</span><span class="progress-label">Estágio 2</span></div>
+    <span class="progress-line" data-line="2"></span>
+    <div class="progress-node" data-stage="3"><span class="progress-dot">3</span><span class="progress-label">Estágio 3</span></div>
+    <span class="progress-line" data-line="3"></span>
+    <div class="progress-node final"><span class="progress-dot">✓</span><span class="progress-label">Concluído</span></div>
+   </div>
+   <p class="progress-caption" id="progressCaption">Estágio 1 de 3 — confirme sua titularidade para avançar.</p>
+  </section>
+  <p class="lead">Escolha uma opção para realizar a verificação de cada estágio.</p>
   <div class="methods">
    <button class="method" type="button" data-method="kcode"><span class="method-icon">⌑</span><span><strong>K-Code</strong><small>Use o código exclusivo exibido nas configurações da conta.</small></span><span class="arrow">›</span></button>
    <button class="method" type="button" data-method="kxmail"><span class="method-icon">＠</span><span><strong>Só lembro do @ ou KX.Mail</strong><small>Isso localiza a conta, mas não comprova que ela é sua. Nesse caso, fale com um ADM.</small></span><span class="arrow">›</span></button>
@@ -125,7 +139,8 @@ $('lookupForm').addEventListener('submit',async event=>{
  }catch(error){clearTimeout(timeoutId);$('loadingScreen').hidden=true;if(error&&error.message==='LOOKUP_TIMEOUT'){showError('A busca demorou mais que 20 segundos. Verifique sua conexão e tente novamente.')}else{showError('Não foi possível procurar a conta agora. Verifique sua conexão e tente novamente.')}}
  finally{$('lookupButton').disabled=false}
 });
-function showRecoveryScreen(screen){$('identifyStep').hidden=screen!=='identify';$('confirmStep').hidden=screen!=='confirm';$('methodsStep').hidden=screen!=='methods';$('methodDetailStep').hidden=screen!=='detail'}
+function showRecoveryScreen(screen){$('identifyStep').hidden=screen!=='identify';$('confirmStep').hidden=screen!=='confirm';$('methodsStep').hidden=screen!=='methods';$('methodDetailStep').hidden=screen!=='detail';if(screen==='methods')updateRecoveryProgress(1)}
+function updateRecoveryProgress(completedStages){const completed=Math.max(0,Math.min(3,Number(completedStages)||0));document.querySelectorAll('#recoveryProgress [data-stage]').forEach(node=>{const n=Number(node.dataset.stage);node.classList.toggle('done',n<=completed);node.classList.toggle('active',n===Math.min(completed+1,3)&&completed<3);node.querySelector('.progress-dot').textContent=n<=completed?'✓':String(n)});document.querySelectorAll('#recoveryProgress [data-line]').forEach(line=>line.classList.toggle('done',Number(line.dataset.line)<=completed));const caption=$('progressCaption');if(caption)caption.textContent=completed===3?'Verificações concluídas. A etapa de troca de senha poderá ser liberada após validação segura.':'Estágio '+(completed+1)+' de 3 — conclua a verificação para avançar.';}
 function openMethod(method){
  const title=$('detailTitle'),lead=$('detailLead'),body=$('detailBody');
  const views={
