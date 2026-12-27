@@ -117,63 +117,99 @@ body.auth-recovery #lsBottomNav,body.auth-recovery .ls-bottom-nav,body.auth-reco
 <div class="loading-screen" id="loadingScreen" hidden role="status" aria-live="polite"><div class="loading-content"><div class="spinner" aria-hidden="true"></div><strong class="loading-title">Procurando perfil</strong><span class="loading-copy">Estamos localizando a conta informada</span></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script>
 <script>
-const $=id=>document.getElementById(id);let foundProfile=null;
-function showStep(step){$('identifyStep').hidden=step!=='identify';$('confirmStep').hidden=step!=='confirm';$('methodsStep').hidden=step!=='methods'}
-function normalizeAccount(value){let v=String(value||'').trim().toLowerCase();v=v.replace(/^@/,'');if(v.endsWith('@kx.mail'))v=v.slice(0,-8);return v}
+const $=id=>document.getElementById(id);
+let foundProfile=null,recoverySessionId=null,completedStages=0,devicePoll=null;
+const RECOVERY_URL=LINKSTORY_SUPABASE_URL+'/functions/v1/linkstory-recovery';
+async function recoveryCall(action,payload={}){
+ const response=await fetch(RECOVERY_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':LINKSTORY_SUPABASE_KEY},body:JSON.stringify({action,...payload})});
+ const data=await response.json().catch(()=>({error:'Resposta inválida do servidor.'}));
+ if(!response.ok||!data.ok)throw new Error(data.error||'Não foi possível concluir esta verificação.');
+ return data;
+}
+function showRecoveryScreen(screen){
+ $('identifyStep').hidden=screen!=='identify';$('confirmStep').hidden=screen!=='confirm';$('methodsStep').hidden=screen!=='methods';$('methodDetailStep').hidden=screen!=='detail';
+}
+function normalizeAccount(value){let v=String(value||'').trim().toLowerCase().replace(/^@/,'');if(v.endsWith('@kx.mail'))v=v.slice(0,-8);return v}
 function showError(message){$('lookupError').textContent=message;$('lookupError').hidden=false}
+function updateRecoveryProgress(completed){
+ completedStages=Math.max(0,Math.min(3,Number(completed)||0));
+ document.querySelectorAll('#recoveryProgress [data-stage]').forEach(node=>{const n=Number(node.dataset.stage);node.classList.toggle('done',n<=completedStages);node.classList.toggle('active',n===completedStages+1&&completedStages<3);node.querySelector('.progress-dot').textContent=n<=completedStages?'✓':String(n)});
+ document.querySelectorAll('#recoveryProgress [data-line]').forEach(line=>line.classList.toggle('done',Number(line.dataset.line)<=completedStages));
+ $('progressCaption').textContent=completedStages===3?'As três verificações foram aprovadas. Agora você pode criar uma nova senha.':'Estágio '+(completedStages+1)+' de 3 — conclua esta verificação para avançar.';
+}
+async function refreshProgress(){
+ const data=await recoveryCall('check_progress',{session_id:recoverySessionId});
+ updateRecoveryProgress(data.completed);
+ if(data.completed===3){if(devicePoll)clearInterval(devicePoll);showPasswordReset();}
+}
+function detail(title,lead,html){
+ $('detailTitle').textContent=title;$('detailLead').textContent=lead;$('detailBody').innerHTML=html;showRecoveryScreen('detail');
+}
+function feedback(id,message){const el=$(id);el.textContent=message;el.hidden=false}
+async function beginRecovery(){
+ const data=await recoveryCall('start_recovery',{username:foundProfile.username});
+ recoverySessionId=data.session_id;updateRecoveryProgress(0);showRecoveryScreen('methods');
+}
+function openMethod(method){
+ if(!recoverySessionId){feedback('lookupError','Inicie novamente a recuperação da conta.');showRecoveryScreen('identify');return}
+ if(method==='kcode'){
+  if(completedStages>0){detail('K-Code já confirmado','A primeira etapa já foi validada.','<p class="note">Siga para a próxima etapa.</p>');return}
+  detail('Digite seu K-Code','Informe o código permanente que já aparece nas configurações da sua conta. O LinkStory apenas vai localizar e conferir o código existente.', '<form id="kcodeForm"><label for="kcodeInput">K-Code</label><input id="kcodeInput" name="kcode" type="text" maxlength="80" autocomplete="off" autocapitalize="characters" required><button class="primary" type="submit">Verificar K-Code</button><p class="error" id="kcodeFeedback" role="alert" hidden></p></form>');
+  $('kcodeForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await recoveryCall('verify_kcode',{session_id:recoverySessionId,k_code:$('kcodeInput').value.trim()});updateRecoveryProgress(1);showRecoveryScreen('methods')}catch(err){feedback('kcodeFeedback',err.message)}finally{b.disabled=false}};
+  return;
+ }
+ if(method==='kxmail'){
+  if(completedStages<1){detail('Etapa 1 primeiro','A verificação do K-Code precisa ser aprovada antes do KX.Mail.','<p class="note">Conclua a primeira etapa para continuar.</p>');return}
+  if(completedStages>1){detail('KX.Mail já confirmado','A segunda etapa já foi validada.','<p class="note">Siga para o dispositivo confiável.</p>');return}
+  detail('Confirme seu KX.Mail','Digite o KX.Mail que pertence à conta localizada. Ele é um identificador interno do LinkStory.', '<form id="kxmailForm"><label for="kxmailInput">Seu KX.Mail</label><input id="kxmailInput" type="text" autocapitalize="none" spellcheck="false" placeholder="usuario@kx.mail" required><button class="primary" type="submit">Verificar KX.Mail</button><p class="error" id="kxmailFeedback" role="alert" hidden></p></form>');
+  $('kxmailForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await recoveryCall('verify_kxmail',{session_id:recoverySessionId,kx_mail:$('kxmailInput').value.trim()});updateRecoveryProgress(2);showRecoveryScreen('methods')}catch(err){feedback('kxmailFeedback',err.message)}finally{b.disabled=false}};
+  return;
+ }
+ if(method==='device'){
+  if(completedStages<2){detail('Conclua as duas primeiras etapas','O dispositivo confiável é a terceira e última verificação.','<p class="note">Primeiro valide o K-Code e o KX.Mail.</p>');return}
+  startDeviceChallenge();return;
+ }
+ if(method==='contact'){detail('Etapa não disponível','A recuperação oficial usa três verificações obrigatórias: K-Code, KX.Mail e dispositivo confiável.','<p class="note">Se não tiver acesso ao dispositivo antigo, procure um ADM humano do LinkStory.</p>');return}
+ if(method==='admin'){
+  detail('Atendimento humano do LinkStory','Se você não consegue concluir uma das três verificações, somente um ADM humano pode analisar seu caso.','<div class="bot-admin" style="margin-top:0"><strong>Atendimento feito por uma pessoa da equipe</strong><p>Explique que precisa recuperar sua conta e informe seu @. Nunca envie sua senha, K-Code ou códigos de confirmação por mensagem.</p><a href="https://www.instagram.com/linkstory_br/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;margin-top:14px;border-radius:13px;background:#1678e8;color:#fff;text-decoration:none;font-weight:850">Falar com ADM no Instagram ↗</a></div>');return;
+ }
+}
+async function startDeviceChallenge(){
+ try{
+  const data=await recoveryCall('start_device',{session_id:recoverySessionId});
+  detail('Confirme no dispositivo antigo','Abra o LinkStory no dispositivo confiável já registrado. Compare os três números abaixo e selecione no dispositivo antigo o mesmo número que aparece nesta tela.', '<div id="deviceOptions" style="display:flex;gap:8px;justify-content:center;margin:22px 0;flex-wrap:wrap"></div><p class="note" id="deviceStatus" role="status">Aguardando a aprovação no dispositivo confiável…</p><p class="error" id="deviceError" hidden></p>');
+  const wrap=$('deviceOptions');
+  data.options.forEach(number=>{const button=document.createElement('button');button.type='button';button.className='method';button.style.cssText='width:auto;min-width:82px;justify-content:center;font-size:22px;font-weight:900';button.textContent=number;button.onclick=async()=>{wrap.querySelectorAll('button').forEach(x=>x.disabled=true);try{await recoveryCall('select_device_number',{session_id:recoverySessionId,number});$('deviceStatus').textContent='Número enviado. Confirme a mesma opção no dispositivo antigo.'}catch(err){feedback('deviceError',err.message);wrap.querySelectorAll('button').forEach(x=>x.disabled=false)}};wrap.append(button)});
+  if(devicePoll)clearInterval(devicePoll);
+  devicePoll=setInterval(async()=>{try{await refreshProgress()}catch(e){$('deviceStatus').textContent=e.message;clearInterval(devicePoll)}},2500);
+ }catch(err){detail('Não foi possível iniciar a verificação',err.message,'<p class="note">Se você não tem um dispositivo confiável registrado, procure um ADM humano do LinkStory.</p>')}
+}
+function showPasswordReset(){
+ detail('Verificações concluídas','Agora escolha uma nova senha para sua conta.','<form id="resetPasswordForm"><label for="newRecoveryPassword">Nova senha</label><input id="newRecoveryPassword" type="password" minlength="8" autocomplete="new-password" required><label for="repeatRecoveryPassword" style="margin-top:14px">Repita a nova senha</label><input id="repeatRecoveryPassword" type="password" minlength="8" autocomplete="new-password" required><button class="primary" type="submit">Confirmar nova senha</button><p class="error" id="resetFeedback" role="alert" hidden></p></form>');
+ $('resetPasswordForm').onsubmit=async e=>{e.preventDefault();const a=$('newRecoveryPassword').value,b=$('repeatRecoveryPassword').value;if(a.length<8){feedback('resetFeedback','A senha precisa ter pelo menos 8 caracteres.');return}if(a!==b){feedback('resetFeedback','As senhas não coincidem.');return}const button=e.submitter;button.disabled=true;try{await recoveryCall('reset_password',{session_id:recoverySessionId,password:a});detail('Senha alterada com sucesso','Sua nova senha foi salva. Você será levado à tela de login.','<p class="note">Entre com seu KX.Mail e a nova senha.</p>');setTimeout(()=>location.href='login.html',1800)}catch(err){feedback('resetFeedback',err.message);button.disabled=false}};
+}
 $('lookupForm').addEventListener('submit',async event=>{
  event.preventDefault();$('lookupError').hidden=true;const username=normalizeAccount($('accountInput').value);
  if(!/^[a-z0-9._-]{2,30}$/.test(username)){showError('Digite um @ ou KX.Mail válido.');return}
- $('lookupButton').disabled=true;$('loadingScreen').hidden=false;
- let timeoutId;
+ $('lookupButton').disabled=true;$('loadingScreen').hidden=false;let timeoutId;
  try{
-  const lookupPromise=linkstorySupabase.from('profiles').select('username,display_name,avatar_url').or('username.eq.'+username+',kx_mail.eq.'+username+'@kx.mail').maybeSingle();
+  const lookupPromise=linkstorySupabase.from('profiles').select('username,display_name,avatar_url').eq('username',username).maybeSingle();
   const timeoutPromise=new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('LOOKUP_TIMEOUT')),20000)});
-  const result=await Promise.race([lookupPromise,timeoutPromise]);
-  clearTimeout(timeoutId);
-  if(result.error)throw result.error;
-  if(!result.data){$('loadingScreen').hidden=true;showError('Não encontramos essa conta. Confira o @ ou KX.Mail e tente novamente.');return}
+  const result=await Promise.race([lookupPromise,timeoutPromise]);clearTimeout(timeoutId);
+  if(result.error)throw result.error;if(!result.data){$('loadingScreen').hidden=true;showError('Não encontramos essa conta. Confira o @ ou KX.Mail.');return}
   foundProfile=result.data;$('profileName').textContent=foundProfile.display_name||foundProfile.username||'Usuário';$('profileHandle').textContent='@'+foundProfile.username;
   const avatar=$('profileAvatar');avatar.replaceChildren();if(foundProfile.avatar_url){const img=document.createElement('img');img.src=foundProfile.avatar_url;img.alt='Foto de perfil';avatar.append(img)}else avatar.textContent=(foundProfile.display_name||foundProfile.username||'U').slice(0,1).toUpperCase();
   $('loadingScreen').hidden=true;showRecoveryScreen('confirm');
- }catch(error){clearTimeout(timeoutId);$('loadingScreen').hidden=true;if(error&&error.message==='LOOKUP_TIMEOUT'){showError('A busca demorou mais que 20 segundos. Verifique sua conexão e tente novamente.')}else{showError('Não foi possível procurar a conta agora. Verifique sua conexão e tente novamente.')}}
+ }catch(error){clearTimeout(timeoutId);$('loadingScreen').hidden=true;showError(error.message==='LOOKUP_TIMEOUT'?'A busca demorou mais que 20 segundos. Tente novamente.':'Não foi possível procurar a conta agora. Verifique sua conexão.')}
  finally{$('lookupButton').disabled=false}
 });
-function showRecoveryScreen(screen){$('identifyStep').hidden=screen!=='identify';$('confirmStep').hidden=screen!=='confirm';$('methodsStep').hidden=screen!=='methods';$('methodDetailStep').hidden=screen!=='detail';if(screen==='methods')updateRecoveryProgress(1)}
-function updateRecoveryProgress(completedStages){const completed=Math.max(0,Math.min(3,Number(completedStages)||0));document.querySelectorAll('#recoveryProgress [data-stage]').forEach(node=>{const n=Number(node.dataset.stage);node.classList.toggle('done',n<=completed);node.classList.toggle('active',n===Math.min(completed+1,3)&&completed<3);node.querySelector('.progress-dot').textContent=n<=completed?'✓':String(n)});document.querySelectorAll('#recoveryProgress [data-line]').forEach(line=>line.classList.toggle('done',Number(line.dataset.line)<=completed));const caption=$('progressCaption');if(caption)caption.textContent=completed===3?'Verificações concluídas. A etapa de troca de senha poderá ser liberada após validação segura.':'Estágio '+(completed+1)+' de 3 — conclua a verificação para avançar.';}
-function openMethod(method){
- const title=$('detailTitle'),lead=$('detailLead'),body=$('detailBody');
- const views={
-  kcode:{title:'Digite seu K-Code',lead:'Informe o código que você salvou nas configurações da sua conta. Ele será usado para tentar confirmar sua titularidade.',html:'<form id="kcodeForm"><label for="kcodeInput">Seu K-Code</label><input id="kcodeInput" name="kcode" type="text" placeholder="Ex.: K-001" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required><button class="primary" type="submit">Verificar K-Code</button><p class="note">Não compartilhe esse código com ninguém. Nesta versão, a validação segura ainda não está conectada ao servidor; ao enviar, o código não será transmitido nem validado.</p><p class="error" id="kcodeFeedback" role="alert" hidden></p></form>'},
-  kxmail:{title:'Você só lembra do @ ou KX.Mail?',lead:'Isso é suficiente para localizar a conta, mas não para provar que ela pertence a você.',html:'<p class="note">O KX.Mail é um identificador interno do LinkStory, não uma caixa de entrada externa. Saber o @ ou KX.Mail sozinho não libera a troca de senha nem a recuperação do endereço. Procure um ADM oficial do LinkStory para uma análise de titularidade.</p>'},
-  contact:{title:'Contato de segurança',lead:'Informe o código recebido no contato que já estava cadastrado e verificado na sua conta.',html:'<form id="contactForm"><label for="contactCode">Código de verificação</label><input id="contactCode" name="contactCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Digite o código recebido" required><button class="primary" type="submit">Verificar contato</button><p class="note">O envio do código e a validação pelo servidor ainda não estão disponíveis. Este campo não envia nem confirma códigos nesta versão.</p><p class="error" id="contactFeedback" role="alert" hidden></p></form>'},
-  device:{title:'Dispositivo confiável',lead:'A confirmação deverá acontecer no aparelho antigo que já foi reconhecido pela sua conta.',html:'<form id="deviceForm"><label for="deviceCode">Código de confirmação</label><input id="deviceCode" name="deviceCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Código mostrado no aparelho antigo" required><button class="primary" type="submit">Confirmar dispositivo</button><p class="note">O fluxo de solicitação no aparelho antigo, seleção entre três números e validação do servidor ainda não está conectado. Este campo é apenas a interface preparada; nenhum código será enviado ou aprovado.</p><p class="error" id="deviceFeedback" role="alert" hidden></p></form>'},
-  admin:{title:'Atendimento humano do LinkStory',lead:'Sua solicitação será atendida por uma pessoa da equipe. O Instagram é o canal oficial de contato para iniciar a análise.',html:'<div class="bot-admin" style="margin-top:0"><strong>Atendimento feito por um ADM humano</strong><p>Toque no botão abaixo para abrir o Instagram oficial do LinkStory e enviar uma mensagem. Explique que precisa recuperar sua conta e informe seu @.</p><p><strong>Importante:</strong> nunca envie sua senha, K-Code ou códigos de verificação pelo Instagram. O ADM orientará os próximos passos e fará a análise de titularidade.</p><a href="https://www.instagram.com/linkstory_br/" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;margin-top:14px;border-radius:13px;background:#1678e8;color:#fff;text-decoration:none;font-weight:850">Falar com ADM no Instagram ↗</a></div>'}
- };
- const view=views[method];if(!view)return;
- title.textContent=view.title;lead.textContent=view.lead;body.innerHTML=view.html;showRecoveryScreen('detail');
- if(method==='kcode'){const form=$('kcodeForm'),field=$('kcodeInput'),feedback=$('kcodeFeedback');form.addEventListener('submit',event=>{event.preventDefault();const code=field.value.trim();if(!code){feedback.textContent='Digite seu K-Code para continuar.';feedback.hidden=false;field.focus();return}feedback.textContent='O K-Code foi preenchido, mas não foi enviado nem validado. A conexão segura com o servidor ainda não está disponível. Procure um ADM oficial do LinkStory.';feedback.hidden=false;field.value='';});}
- if(method==='contact'){const form=$('contactForm'),field=$('contactCode'),feedback=$('contactFeedback');form.addEventListener('submit',event=>{event.preventDefault();feedback.textContent='O código foi preenchido, mas não foi enviado nem validado. O envio ao contato cadastrado e a confirmação pelo servidor ainda não estão disponíveis. Procure um ADM oficial do LinkStory.';feedback.hidden=false;field.value='';});}
- if(method==='device'){const form=$('deviceForm'),field=$('deviceCode'),feedback=$('deviceFeedback');form.addEventListener('submit',event=>{event.preventDefault();feedback.textContent='O código foi preenchido, mas não foi enviado nem validado. A solicitação ao aparelho antigo e a aprovação segura ainda não estão disponíveis. Procure um ADM oficial do LinkStory.';feedback.hidden=false;field.value='';});}
-
-}
-function startRecoveryBot(){
- const chat=$('botChat'),choices=$('botChoices'),form=$('botForm'),input=$('botInput'),admin=$('botAdmin');
- let stage='start';
- function say(text,who='bot'){const p=document.createElement('div');p.className='bot-msg '+who;p.textContent=text;chat.append(p);chat.scrollTop=chat.scrollHeight}
- function options(items){choices.replaceChildren();items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='bot-choice';b.textContent=item.label;b.addEventListener('click',()=>{say(item.label,'user');choices.replaceChildren();item.run()});choices.append(b)})}
- function fallback(reason){say(reason||'Pelo que você informou, não consigo confirmar sua titularidade com segurança.');say('Para proteger a conta, não vou liberar nenhuma alteração sem verificação. O próximo passo é procurar um ADM oficial do LinkStory para uma análise manual.');admin.hidden=false;choices.replaceChildren();stage='admin'}
- function askStart(){stage='start';say('Olá! Vamos encontrar a melhor forma de recuperar sua conta. Qual situação descreve melhor o que aconteceu?');options([{label:'Tenho meu K-Code',run:()=>{stage='kcode';say('O K-Code é uma prova importante, pois fica nas configurações da conta. Você ainda tem acesso ao código que salvou?');options([{label:'Sim, tenho o K-Code',run:()=>fallback('Você tem o K-Code. Porém, a validação segura ainda não está conectada nesta versão do LinkStory. Não digite nem compartilhe o código aqui.')} ,{label:'Não tenho mais o K-Code',run:()=>askAlternatives()}])}},{label:'Lembro do KX.Mail, mas não da senha',run:()=>{say('O KX.Mail ajuda a localizar a conta, mas é um identificador interno e não uma caixa de entrada. Você também tem acesso a algum método de confirmação?');askAlternatives()}},{label:'Tenho acesso ao contato de recuperação',run:()=>fallback('O contato só pode confirmar a titularidade se já tiver sido cadastrado e verificado antes da perda de acesso. O envio e a validação ainda não estão ativados nesta versão.')} ,{label:'Perdi acesso a tudo',run:()=>fallback('Como você perdeu acesso a todos os métodos, a recuperação precisa de análise humana para evitar que outra pessoa tome a conta.')}])}
- function askAlternatives(){stage='alternatives';say('Você tem algum destes recursos?');options([{label:'Tenho contato de recuperação verificado',run:()=>fallback('Esse seria o melhor caminho alternativo, mas o envio e a confirmação ainda precisam ser ativados no serviço seguro.')} ,{label:'Tenho o K-Code',run:()=>fallback('O K-Code pode ajudar a comprovar a titularidade, mas a validação ainda não está ativada nesta versão.')} ,{label:'Não tenho nenhum deles',run:()=>fallback('Sem um método de confirmação disponível, é necessária a análise de um ADM do LinkStory.')}])}
- function processMessage(raw){const t=raw.toLowerCase();if(/senha|password/.test(t)&&/esquec|perd|não lembro|nao lembro/.test(t)){say('Tudo bem. Você não precisa lembrar da senha para iniciar a recuperação. Primeiro precisamos comprovar que a conta é sua.');askStart();return}if(/k.?code|codigo|código/.test(t)){say('O K-Code é um código pessoal exibido nas configurações. Nunca o publique nem envie a desconhecidos.');options([{label:'Tenho o K-Code',run:()=>fallback('A validação do K-Code ainda não está ativa nesta versão. Procure um ADM oficial do LinkStory para concluir a recuperação.')} ,{label:'Perdi o K-Code',run:()=>askAlternatives()}]);return}if(/kx.?mail|email|e-mail|mail/.test(t)){say('O KX.Mail é o identificador interno da conta, não um e-mail externo. Saber o endereço sozinho não prova que você é o titular.');askAlternatives();return}if(/contato|telefone|recupera/.test(t)){say('Um contato de recuperação só é válido se tiver sido cadastrado e verificado antes da perda de acesso.');options([{label:'Tenho contato verificado',run:()=>fallback('O envio e a confirmação do contato ainda não estão ativados nesta versão.')} ,{label:'Não tenho contato verificado',run:()=>askAlternatives()}]);return}if(/adm|administrador|ajuda humana|pessoa/.test(t)){fallback('Claro. Como você pediu atendimento humano, o caminho correto é procurar um ADM oficial do LinkStory pelos canais oficiais.');return}if(/hack|invad|roub|outra pessoa/.test(t)){fallback('Se acredita que alguém tomou sua conta, não tente negociar com essa pessoa nem compartilhe códigos. Um ADM precisa analisar o caso e proteger a conta.');return}fallback('Não consegui identificar um método automático disponível. Por segurança, o próximo passo é falar com um ADM oficial do LinkStory.')}
- form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;say(value,'user');input.value='';processMessage(value)});
- askStart();
-}
-$('confirmAccount').addEventListener('click',()=>showRecoveryScreen('methods'));
-$('wrongAccount').addEventListener('click',()=>{foundProfile=null;$('accountInput').value='';showRecoveryScreen('identify');$('accountInput').focus()});
+$('confirmAccount').addEventListener('click',async()=>{const button=$('confirmAccount');button.disabled=true;try{await beginRecovery()}catch(e){showError(e.message);showRecoveryScreen('identify')}finally{button.disabled=false}});
+$('wrongAccount').addEventListener('click',()=>{foundProfile=null;recoverySessionId=null;$('accountInput').value='';showRecoveryScreen('identify');$('accountInput').focus()});
 $('detailBack').addEventListener('click',()=>showRecoveryScreen('methods'));
 document.querySelectorAll('[data-method]').forEach(button=>button.addEventListener('click',()=>openMethod(button.dataset.method)));
+const contactMethod=document.querySelector('[data-method="contact"]');if(contactMethod)contactMethod.hidden=true;
 </script>
+
 <script>
 (function(){
  const root=document.documentElement;
