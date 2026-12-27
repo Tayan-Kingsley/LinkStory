@@ -39,7 +39,7 @@ input::placeholder{color:#75849a}
 .spinner:after{content:"";display:block;width:10px;height:10px;margin:6px;border-radius:50%;background:#83bfff;box-shadow:0 0 13px #328df5;animation:recovery-pulse .9s ease-in-out infinite alternate}
 .loading-title{display:block;font-size:24px;font-weight:850;letter-spacing:-.6px;color:#f5f7fb}
 .loading-copy{display:block;color:#9aa9bd;font-size:13px;line-height:1.5;margin-top:10px}
-.loading-copy:after{content:"";display:inline-block;width:1.2em;text-align:left;animation:recovery-dots 1.2s steps(4,end) infinite}
+.loading-copy:after{content:"";display:inline-block;width:1.2em;text-align:left;animation:recovery-dots 1.2s steps(4,end) infinite}.loading-screen:not([hidden]) .spinner{animation:recovery-spin .72s linear infinite!important}.loading-screen:not([hidden]) .spinner:after{animation:recovery-pulse .85s ease-in-out infinite alternate!important}
 @keyframes recovery-spin{to{transform:rotate(360deg)}}@keyframes recovery-pulse{from{transform:scale(.75);opacity:.55}to{transform:scale(1.18);opacity:1}}@keyframes recovery-dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}@keyframes panel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .profile-card{display:flex;align-items:center;gap:14px;padding:19px 0;border-top:1px solid #28364a;border-bottom:1px solid #28364a;margin:22px auto;background:transparent;max-width:360px}
 #confirmStep .profile-card{flex-direction:column;align-items:center;text-align:center;padding:22px 0}
@@ -85,6 +85,7 @@ body.auth-recovery #lsBottomNav,body.auth-recovery .ls-bottom-nav,body.auth-reco
   </div>
   <p class="note" id="methodNotice" role="status">A confirmação de titularidade é necessária antes de trocar a senha ou recuperar o KX.Mail.</p>
  </main>
+ <main class="content" id="methodDetailStep" hidden><h1 id="detailTitle">Verificação de titularidade</h1><p class="lead" id="detailLead"></p><div id="detailBody"></div><button class="secondary" id="detailBack" type="button">Voltar às opções</button></main>
 </div>
 <div class="loading-screen" id="loadingScreen" hidden role="status" aria-live="polite"><div class="loading-content"><div class="spinner" aria-hidden="true"></div><strong class="loading-title">Procurando perfil</strong><span class="loading-copy">Estamos localizando a conta informada</span></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script>
@@ -99,7 +100,7 @@ $('lookupForm').addEventListener('submit',async event=>{
  $('lookupButton').disabled=true;$('loadingScreen').hidden=false;
  let timeoutId;
  try{
-  const lookupPromise=linkstorySupabase.from('profiles').select('username,display_name,avatar_url').eq('username',username).maybeSingle();
+  const lookupPromise=linkstorySupabase.from('profiles').select('username,display_name,avatar_url').or('username.eq.'+username+',kx_mail.eq.'+username+'@kx.mail').maybeSingle();
   const timeoutPromise=new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('LOOKUP_TIMEOUT')),20000)});
   const result=await Promise.race([lookupPromise,timeoutPromise]);
   clearTimeout(timeoutId);
@@ -107,13 +108,27 @@ $('lookupForm').addEventListener('submit',async event=>{
   if(!result.data){$('loadingScreen').hidden=true;showError('Não encontramos essa conta. Confira o @ ou KX.Mail e tente novamente.');return}
   foundProfile=result.data;$('profileName').textContent=foundProfile.display_name||foundProfile.username||'Usuário';$('profileHandle').textContent='@'+foundProfile.username;
   const avatar=$('profileAvatar');avatar.replaceChildren();if(foundProfile.avatar_url){const img=document.createElement('img');img.src=foundProfile.avatar_url;img.alt='Foto de perfil';avatar.append(img)}else avatar.textContent=(foundProfile.display_name||foundProfile.username||'U').slice(0,1).toUpperCase();
-  $('loadingScreen').hidden=true;showStep('confirm');
+  $('loadingScreen').hidden=true;showRecoveryScreen('confirm');
  }catch(error){clearTimeout(timeoutId);$('loadingScreen').hidden=true;if(error&&error.message==='LOOKUP_TIMEOUT'){showError('A busca demorou mais que 20 segundos. Verifique sua conexão e tente novamente.')}else{showError('Não foi possível procurar a conta agora. Verifique sua conexão e tente novamente.')}}
  finally{$('lookupButton').disabled=false}
 });
-$('confirmAccount').addEventListener('click',()=>showStep('methods'));
-$('wrongAccount').addEventListener('click',()=>{foundProfile=null;$('accountInput').value='';showStep('identify');$('accountInput').focus()});
-document.querySelectorAll('[data-method]').forEach(button=>button.addEventListener('click',()=>{const names={kcode:'K-Code',kxmail:'KX.Mail',contact:'Contato de recuperação',admin:'Ajuda do ADM'};$('methodNotice').textContent='Método selecionado: '+names[button.dataset.method]+'. A verificação segura de titularidade será realizada antes de liberar qualquer alteração na conta.'}));
+function showRecoveryScreen(screen){$('identifyStep').hidden=screen!=='identify';$('confirmStep').hidden=screen!=='confirm';$('methodsStep').hidden=screen!=='methods';$('methodDetailStep').hidden=screen!=='detail'}
+function openMethod(method){
+ const title=$('detailTitle'),lead=$('detailLead'),body=$('detailBody');
+ const account=foundProfile&&foundProfile.username?'@'+foundProfile.username:'esta conta';
+ const views={
+  kcode:{title:'Confirmar com K-Code',lead:'O K-Code é uma prova de titularidade que só deve ser conhecido pelo verdadeiro titular.',html:'<p class="note">Conta selecionada: '+account+'. A validação segura do K-Code ainda precisa ser conectada ao serviço protegido de contas. Não informe seu código nesta versão de teste. Nenhuma senha será alterada por esta tela.</p>'},
+  kxmail:{title:'Sobre o KX.Mail',lead:'O KX.Mail ajuda a identificar a conta, mas não funciona como uma caixa de entrada externa.',html:'<p class="note">Como o KX.Mail é o endereço interno de identificação do LinkStory, lembrar dele não comprova sozinho que você é o titular. Use o K-Code ou um contato externo previamente verificado quando essa validação estiver disponível.</p>'},
+  contact:{title:'Contato de recuperação',lead:'Este método só pode funcionar com um contato adicionado e verificado antes da perda de acesso.',html:'<p class="note">O perfil possui um campo de contato, mas ainda não há uma confirmação de verificação vinculada a ele. Por segurança, não vamos enviar códigos para um endereço que não tenha sido comprovado.</p>'},
+  admin:{title:'Assistente de recuperação',lead:'Vou orientar você sobre o que fazer quando não consegue usar os outros métodos.',html:'<p class="note" id="assistantReply">Olá! Posso explicar como funciona a análise manual. A equipe ADM ainda não está conectada a um sistema de solicitações nesta versão, então esta conversa não abre um chamado nem garante a recuperação.</p><div class="methods"><button class="method" type="button" data-help="code"><span><strong>Não tenho meu K-Code</strong><small>Entenda quais informações podem ajudar na análise.</small></span><span class="arrow">›</span></button><button class="method" type="button" data-help="mail"><span><strong>Perdi acesso ao KX.Mail</strong><small>Veja por que ele não é usado sozinho como prova.</small></span><span class="arrow">›</span></button><button class="method" type="button" data-help="proof"><span><strong>Que provas posso apresentar?</strong><small>Saiba como será feita a análise humana.</small></span><span class="arrow">›</span></button></div>'}
+ };
+ const view=views[method];if(!view)return;title.textContent=view.title;lead.textContent=view.lead;body.innerHTML=view.html;showRecoveryScreen('detail');
+ body.querySelectorAll('[data-help]').forEach(button=>button.addEventListener('click',()=>{const replies={code:'Sem o K-Code, não tente adivinhar nem compartilhe códigos antigos. A análise manual poderá considerar informações antigas da conta, mas os critérios precisam ser definidos pela equipe.',mail:'O KX.Mail é um identificador interno, não uma caixa de entrada. Para comprovar titularidade, será necessário outro fator, como K-Code ou contato externo verificado.',proof:'A proposta é comparar informações que só o titular provavelmente conhece, como dados antigos da conta e comprovantes de controle. A equipe ADM deverá revisar manualmente e registrar a decisão. Não envie senhas, códigos de autenticação ou documentos sensíveis por esta tela de teste.'};$('assistantReply').textContent=replies[button.dataset.help]}));
+}
+$('confirmAccount').addEventListener('click',()=>showRecoveryScreen('methods'));
+$('wrongAccount').addEventListener('click',()=>{foundProfile=null;$('accountInput').value='';showRecoveryScreen('identify');$('accountInput').focus()});
+$('detailBack').addEventListener('click',()=>showRecoveryScreen('methods'));
+document.querySelectorAll('[data-method]').forEach(button=>button.addEventListener('click',()=>openMethod(button.dataset.method)));
 </script>
 <script>
 (function(){
