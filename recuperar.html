@@ -138,7 +138,9 @@ function updateRecoveryProgress(completed){
  $('progressCaption').textContent=completedStages===3?'As três verificações foram aprovadas. Agora você pode criar uma nova senha.':'Estágio '+(completedStages+1)+' de 3 — conclua esta verificação para avançar.';
 }
 async function refreshProgress(){
- const data=await recoveryCall('check_progress',{session_id:recoverySessionId});
+ const result=await linkstorySupabase.rpc('linkstory_recovery_progress',{p_session_id:recoverySessionId});
+ if(result.error)throw result.error;
+ const data=result.data;if(!data||!data.ok)throw new Error('Esta recuperação expirou. Comece novamente.');
  updateRecoveryProgress(data.completed);
  if(data.completed===3){if(devicePoll)clearInterval(devicePoll);showPasswordReset();}
 }
