@@ -34,10 +34,13 @@ input::placeholder{color:#78869a}
 .note,.error{font-size:12px;line-height:1.55;margin:14px 0 0;color:#8796aa}.error{color:#ff9b9b}
 .loading-screen{position:fixed;inset:0;background:#000;color:#f5f7fb;display:flex;align-items:center;justify-content:center;padding:24px;z-index:10000}
 .loading-content{text-align:center;width:100%;max-width:420px}
-.spinner{width:72px;height:72px;border:5px solid #263244;border-top-color:#328df5;border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 32px;box-shadow:0 0 28px rgba(50,141,245,.13)}
+.spinner{width:76px;height:76px;border:5px solid #263244;border-top-color:#328df5;border-right-color:#328df5;border-radius:50%;animation:spin .75s linear infinite;margin:0 auto 30px;box-shadow:0 0 30px rgba(50,141,245,.2);position:relative}
+.spinner:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#83bfff;top:4px;left:7px;box-shadow:0 0 16px #328df5;animation:orbit-pulse 1.2s ease-in-out infinite alternate}
+.loading-copy:after{content:"";display:inline-block;width:1.3em;text-align:left;animation:loading-dots 1.4s steps(4,end) infinite}
+.loading-dots{display:inline-block}
 .loading-title{display:block;font-size:clamp(25px,6vw,34px);font-weight:850;letter-spacing:-.8px;color:#f5f7fb}
 .loading-copy{display:block;color:#93a1b4;font-size:15px;line-height:1.5;margin-top:14px}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes recovery-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes orbit-pulse{from{transform:scale(.72);opacity:.55}to{transform:scale(1.2);opacity:1}}@keyframes loading-dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}@keyframes recovery-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .profile-card{display:flex;align-items:center;gap:15px;padding:20px 0;border-top:1px solid #273244;border-bottom:1px solid #273244;margin:25px auto;background:transparent;max-width:360px}
 .avatar{width:66px;height:66px;border-radius:50%;background:#151c27;color:#fff;display:grid;place-items:center;overflow:hidden;flex:0 0 66px;font-size:25px;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}
 .display-name{font-size:16px;font-weight:800;color:#f5f7fb}.handle{font-size:13px;color:#93a1b4;margin-top:5px}.confirm-question{font-size:14px;font-weight:750;color:#e5ebf3;margin:22px 0 4px}
@@ -48,7 +51,7 @@ input::placeholder{color:#78869a}
 body.auth-recovery,#lsBottomNav,.ls-bottom-nav,.at4-bottom-nav,.mobile-bottom-nav{background:#000!important}
 body.auth-recovery #lsBottomNav,body.auth-recovery .ls-bottom-nav,body.auth-recovery .at4-bottom-nav,body.auth-recovery .mobile-bottom-nav{display:none!important}
 @media(max-width:600px){.page{padding-left:25px;padding-right:25px}.content{padding:clamp(30px,5vh,48px) 0}.lead{font-size:14px;margin-bottom:26px}h1{font-size:clamp(39px,10vw,48px)}}
-@media(prefers-reduced-motion:reduce){.spinner{animation:none;border-top-color:#328df5}.content{animation:none}}
+@media(prefers-reduced-motion:reduce){.content{animation:none}}
 </style>
 </head>
 <body class="auth-recovery">
@@ -82,7 +85,7 @@ body.auth-recovery #lsBottomNav,body.auth-recovery .ls-bottom-nav,body.auth-reco
   <p class="note" id="methodNotice" role="status">A confirmação de titularidade é necessária antes de trocar a senha ou recuperar o KX.Mail.</p>
  </main>
 </div>
-<div class="loading-screen" id="loadingScreen" hidden role="status" aria-live="polite"><div class="loading-content"><div class="spinner" aria-hidden="true"></div><strong class="loading-title">Procurando conta</strong><span class="loading-copy">Estamos localizando o perfil informado...</span></div></div>
+<div class="loading-screen" id="loadingScreen" hidden role="status" aria-live="polite"><div class="loading-content"><div class="spinner" aria-hidden="true"></div><strong class="loading-title">Procurando perfil</strong><span class="loading-copy">Estamos localizando a conta informada</span></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script>
 <script>
 const $=id=>document.getElementById(id);let foundProfile=null;
@@ -93,14 +96,18 @@ $('lookupForm').addEventListener('submit',async event=>{
  event.preventDefault();$('lookupError').hidden=true;const username=normalizeAccount($('accountInput').value);
  if(!/^[a-z0-9._-]{2,30}$/.test(username)){showError('Digite um @ ou KX.Mail válido.');return}
  $('lookupButton').disabled=true;$('loadingScreen').hidden=false;
+ let timeoutId;
  try{
-  const result=await linkstorySupabase.from('profiles').select('username,display_name,avatar_url').eq('username',username).maybeSingle();
-  if(result.error)throw result.error;await new Promise(resolve=>setTimeout(resolve,850));
+  const lookupPromise=linkstorySupabase.from('profiles').select('username,display_name,avatar_url').eq('username',username).maybeSingle();
+  const timeoutPromise=new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('LOOKUP_TIMEOUT')),20000)});
+  const result=await Promise.race([lookupPromise,timeoutPromise]);
+  clearTimeout(timeoutId);
+  if(result.error)throw result.error;
   if(!result.data){$('loadingScreen').hidden=true;showError('Não encontramos essa conta. Confira o @ ou KX.Mail e tente novamente.');return}
   foundProfile=result.data;$('profileName').textContent=foundProfile.display_name||foundProfile.username||'Usuário';$('profileHandle').textContent='@'+foundProfile.username;
   const avatar=$('profileAvatar');avatar.replaceChildren();if(foundProfile.avatar_url){const img=document.createElement('img');img.src=foundProfile.avatar_url;img.alt='Foto de perfil';avatar.append(img)}else avatar.textContent=(foundProfile.display_name||foundProfile.username||'U').slice(0,1).toUpperCase();
   $('loadingScreen').hidden=true;showStep('confirm');
- }catch(error){$('loadingScreen').hidden=true;showError('Não foi possível procurar a conta agora. Verifique sua conexão e tente novamente.')}
+ }catch(error){clearTimeout(timeoutId);$('loadingScreen').hidden=true;if(error&&error.message==='LOOKUP_TIMEOUT'){showError('A busca demorou mais que 20 segundos. Verifique sua conexão e tente novamente.')}else{showError('Não foi possível procurar a conta agora. Verifique sua conexão e tente novamente.')}}
  finally{$('lookupButton').disabled=false}
 });
 $('confirmAccount').addEventListener('click',()=>showStep('methods'));
