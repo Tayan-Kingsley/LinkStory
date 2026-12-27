@@ -12,7 +12,8 @@ html,body{margin:0!important;min-height:100%!important;width:100%;background:#00
 html:before,html:after,body:before,body:after{content:none!important;display:none!important;background-image:none!important}
 body.auth-recovery{min-height:100vh!important;min-height:100dvh!important;overflow-x:hidden;background:#000!important;background-image:none!important}
 button,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
-.page{width:min(100%,520px);min-height:100vh;min-height:100dvh;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;align-items:stretch;background:#000!important;background-image:none!important}
+.page{position:fixed;top:var(--recovery-vv-top,0px);left:0;right:0;width:min(100%,520px);height:var(--recovery-vv-height,100vh);height:var(--recovery-vv-height,100dvh);min-height:0;margin:0 auto;padding:14px 22px;display:grid;place-items:center;overflow-y:auto;overscroll-behavior:contain;background:#000!important;background-image:none!important}
+.content{align-self:center;justify-self:center;width:100%;margin:0;}
 .top{display:none!important}
 .content{width:100%;margin:0;padding:clamp(28px,5vh,42px) 25px;border:1px solid #202b3c;border-radius:28px;background:linear-gradient(155deg,#101722 0%,#080c13 54%,#05070b 100%)!important;box-shadow:0 22px 65px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.035);animation:panel-in .35s ease both;text-align:center}
 .content form{text-align:left}
@@ -50,7 +51,7 @@ input::placeholder{color:#75849a}
 .method-icon{width:42px;height:42px;border-radius:12px;background:#10213a;color:#83bfff;display:grid;place-items:center;font-size:20px;flex:0 0 42px}
 .method strong{display:block;font-size:13px;color:#f5f7fb}.method small{display:block;color:#9aa9bd;font-size:11px;line-height:1.45;margin-top:4px}.method .arrow{margin-left:auto;font-size:20px;color:#83bfff}
 body.auth-recovery #lsBottomNav,body.auth-recovery .ls-bottom-nav,body.auth-recovery .at4-bottom-nav,body.auth-recovery .mobile-bottom-nav{display:none!important}
-@media(max-width:600px){.page{padding-left:18px;padding-right:18px}.content{padding:30px 21px;border-radius:24px}.lead{font-size:13px;margin-bottom:24px}h1{font-size:clamp(31px,8.5vw,39px)}}
+@media(max-width:600px){.page{padding:12px 18px}.content{padding:30px 21px;border-radius:24px}.lead{font-size:13px;margin-bottom:24px}h1{font-size:clamp(31px,8.5vw,39px)}}
 @media(prefers-reduced-motion:reduce){.content{animation:none}.spinner,.spinner:after,.loading-copy:after{animation:none}}
 </style>
 </head>
@@ -114,4 +115,25 @@ $('confirmAccount').addEventListener('click',()=>showStep('methods'));
 $('wrongAccount').addEventListener('click',()=>{foundProfile=null;$('accountInput').value='';showStep('identify');$('accountInput').focus()});
 document.querySelectorAll('[data-method]').forEach(button=>button.addEventListener('click',()=>{const names={kcode:'K-Code',kxmail:'KX.Mail',contact:'Contato de recuperação',admin:'Ajuda do ADM'};$('methodNotice').textContent='Método selecionado: '+names[button.dataset.method]+'. A verificação segura de titularidade será realizada antes de liberar qualquer alteração na conta.'}));
 </script>
-</body></html>
+<script>
+(function(){
+ const root=document.documentElement;
+ function syncRecoveryViewport(){
+  const vv=window.visualViewport;
+  if(vv){
+   root.style.setProperty('--recovery-vv-top',Math.max(0,vv.offsetTop)+'px');
+   root.style.setProperty('--recovery-vv-height',vv.height+'px');
+  }else{
+   root.style.setProperty('--recovery-vv-top','0px');
+   root.style.setProperty('--recovery-vv-height',(window.innerHeight||document.documentElement.clientHeight)+'px');
+  }
+ }
+ syncRecoveryViewport();
+ window.addEventListener('resize',syncRecoveryViewport,{passive:true});
+ window.addEventListener('orientationchange',syncRecoveryViewport,{passive:true});
+ if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',syncRecoveryViewport,{passive:true});
+  window.visualViewport.addEventListener('scroll',syncRecoveryViewport,{passive:true});
+ }
+})();
+</script></body></html>
