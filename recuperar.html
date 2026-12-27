@@ -7,128 +7,78 @@
 <title>Recuperar conta — LinkStory</title>
 <style>
 :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#fff;color:#111}
-body{min-height:100svh}
-button,input{font:inherit}
-.top{height:64px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #eee}
-.brand{font-size:23px;font-weight:950;letter-spacing:-1.3px;text-decoration:none;color:#000}
-.brand span{font-weight:500}
-main{width:min(100% - 36px,440px);margin:0 auto;padding:34px 0 60px}
-.back{display:inline-flex;align-items:center;gap:8px;color:#555;text-decoration:none;font-size:13px;font-weight:700;margin-bottom:35px}
-h1{font-size:clamp(30px,8vw,38px);line-height:1.08;letter-spacing:-1.7px;margin:0 0 12px}
-.lead{font-size:14px;line-height:1.6;color:#666;margin:0 0 30px}
-label{display:block;font-size:12px;font-weight:800;margin-bottom:9px}
-input{width:100%;height:54px;padding:0 15px;border:1px solid #d8d8d8;border-radius:12px;background:#fff;color:#111;outline:none;font-size:15px}
-input:focus{border-color:#111;box-shadow:0 0 0 3px #00000012}
-.primary{width:100%;height:52px;margin-top:15px;border:0;border-radius:12px;background:#000;color:#fff;font-size:13px;font-weight:850;cursor:pointer}
-.primary:disabled{opacity:.45;cursor:not-allowed}
-.note{margin-top:14px;font-size:11px;line-height:1.55;color:#777}
-.stage[hidden]{display:none!important}
-.loading-screen{position:fixed;inset:0;z-index:5;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
-.loading-content{text-align:center}
-.spinner{width:38px;height:38px;border:3px solid #e7e7e7;border-top-color:#111;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 18px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-title{font-size:16px;font-weight:850;display:block}
-.loading-copy{font-size:12px;color:#777;display:block;margin-top:7px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#fff;color:#111}body{min-height:100svh}
+button,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}
+.page{width:min(100%,520px);min-height:100svh;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.top{display:flex;align-items:center;min-height:42px}.back{width:40px;height:40px;border:1px solid #e6e6e6;border-radius:50%;background:#fff;font-size:24px;line-height:1;color:#111}.brand{margin-left:12px;font-size:18px;font-weight:900;letter-spacing:-.7px}
+.content{width:100%;margin:auto 0;padding:34px 0}h1{font-size:clamp(28px,7vw,36px);line-height:1.08;letter-spacing:-1.4px;margin:0 0 12px;font-weight:850}.lead{margin:0 0 28px;color:#777;font-size:14px;line-height:1.6}
+label{display:block;font-size:13px;font-weight:750;margin:0 0 9px}input{width:100%;height:54px;border:1px solid #dedede;border-radius:13px;background:#fff;padding:0 15px;font-size:16px;outline:none;color:#111}input:focus{border-color:#111;box-shadow:0 0 0 3px #1111110d}
+.primary{width:100%;height:52px;border:0;border-radius:13px;background:#111;color:#fff;font-size:14px;font-weight:800;margin-top:14px}.secondary{width:100%;height:50px;border:1px solid #dedede;border-radius:13px;background:#fff;color:#111;font-size:14px;font-weight:750;margin-top:10px}
+.note,.error{font-size:12px;line-height:1.5;margin:12px 0 0;color:#777}.error{color:#b3261e}
+.loading-screen{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px;z-index:10}.loading-content{text-align:center;width:100%;max-width:420px}.spinner{width:84px;height:84px;border:6px solid #e8e8e8;border-top-color:#111;border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 42px}.loading-title{display:block;font-size:clamp(25px,6vw,34px);font-weight:850;letter-spacing:-.8px}.loading-copy{display:block;color:#858585;font-size:15px;line-height:1.5;margin-top:18px}@keyframes spin{to{transform:rotate(360deg)}}
+.profile-card{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid #e7e7e7;border-radius:16px;margin:24px 0}.avatar{width:66px;height:66px;border-radius:50%;background:#f0f0f0;display:grid;place-items:center;overflow:hidden;flex:0 0 66px;font-size:25px;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}.display-name{font-size:16px;font-weight:800}.handle{font-size:13px;color:#777;margin-top:5px}.confirm-question{font-size:14px;font-weight:750;margin:22px 0 4px}
+.methods{display:grid;gap:10px;margin-top:22px}.method{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:16px;border:1px solid #e5e5e5;border-radius:15px;background:#fff;color:#111}.method:active{background:#f7f7f7}.method-icon{width:42px;height:42px;border-radius:12px;background:#f3f3f3;display:grid;place-items:center;font-size:20px;flex:0 0 42px}.method strong{display:block;font-size:14px}.method small{display:block;color:#777;font-size:12px;line-height:1.45;margin-top:4px}.method .arrow{margin-left:auto;font-size:20px;color:#999}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none;border-top-color:#111}}
-.result{display:flex;flex-direction:column;align-items:center;text-align:center;padding:25px 18px;border:1px solid #eee;border-radius:18px;margin-top:22px}
-.avatar{width:82px;height:82px;border-radius:50%;background:#f0f0f0;display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.avatar svg{width:36px;height:36px;color:#888}
-.handle{font-size:17px;font-weight:850;margin-top:5px}
-.display{font-size:12px;color:#777;margin-top:5px}
-.question{font-size:13px;color:#555;margin:19px 0 0}
-.actions{display:flex;gap:10px;width:100%;margin-top:20px}
-.actions button{height:48px;border-radius:11px;flex:1;font-size:12px;font-weight:850;cursor:pointer}
-.secondary{background:#fff;border:1px solid #ddd;color:#111}
-.methods{display:grid;gap:10px;margin-top:24px}
-.method{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:16px;border:1px solid #e5e5e5;border-radius:14px;background:#fff;cursor:pointer}
-.method-icon{width:42px;height:42px;border-radius:12px;background:#f3f3f3;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
-.method strong{display:block;font-size:13px}
-.method small{display:block;color:#777;font-size:11px;line-height:1.4;margin-top:4px}
-.method .arrow{margin-left:auto;font-size:21px;color:#777}
-.status{min-height:20px;margin-top:14px;font-size:12px;line-height:1.5;color:#555}
-@media(min-width:700px){main{padding-top:45px}}
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="login.html">Link<span>Story</span></a></header>
-<main>
-<a class="back" href="login.html">← Voltar para entrar</a>
-<section class="stage" id="stage-identify">
-<h1>Vamos recuperar sua conta.</h1>
-<p class="lead">Digite seu @ para localizar a conta que você deseja recuperar. Você não precisa lembrar do KX Mail.</p>
-<form id="lookupForm">
-<label for="username">Nome de usuário (@)</label>
-<input id="username" name="username" type="text" placeholder="@seuusuario" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="25" required>
-<button class="primary" id="lookupButton" type="submit">Procurar conta</button>
-</form>
-<p class="note">Usaremos apenas informações públicas do perfil para você confirmar se encontrou a conta certa. Nenhum método de recuperação será revelado nesta etapa.</p>
-<div class="status" id="lookupStatus" role="status" aria-live="polite"></div>
-</section>
-<section class="stage" id="stage-confirm" hidden>
-<h1>Encontramos esta conta?</h1>
-<p class="lead">Confira a foto e o nome de usuário antes de continuar.</p>
-<div class="result">
-<div class="avatar" id="avatarBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.7-3.8 3.2-5.7 7.5-5.7s6.8 1.9 7.5 5.7"/></svg></div>
-<div class="handle" id="foundUsername"></div>
-<div class="display" id="foundDisplay"></div>
-<p class="question">Essa é a conta que você deseja recuperar?</p>
-<div class="actions">
-<button class="secondary" id="notMyAccount" type="button">Não, voltar</button>
-<button class="primary" id="confirmAccount" type="button" style="margin:0">Sim, continuar</button>
+<div class="page">
+ <header class="top"><button class="back" id="backButton" type="button" aria-label="Voltar">‹</button><span class="brand">LinkStory</span></header>
+ <main class="content" id="identifyStep">
+  <h1>Recuperar sua conta</h1>
+  <p class="lead">Informe o @ ou o KX.Mail da conta que você perdeu o acesso.</p>
+  <form id="lookupForm">
+   <label for="accountInput">@ ou KX.Mail da conta</label>
+   <input id="accountInput" name="account" type="text" placeholder="@seuusuario ou usuario@kx.mail" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+   <button class="primary" id="lookupButton" type="submit">Continuar</button>
+   <p class="note">Você não precisa lembrar da senha para iniciar a recuperação.</p>
+   <p class="error" id="lookupError" role="alert" hidden></p>
+  </form>
+ </main>
+ <main class="content" id="confirmStep" hidden>
+  <h1>Encontramos esta conta</h1>
+  <p class="lead">Confira a foto e o nome de usuário antes de continuar.</p>
+  <section class="profile-card" aria-live="polite"><div class="avatar" id="profileAvatar"></div><div><div class="display-name" id="profileName"></div><div class="handle" id="profileHandle"></div></div></section>
+  <p class="confirm-question">Esta é a conta que você deseja recuperar?</p>
+  <button class="primary" id="confirmAccount" type="button">Sim, é essa conta</button>
+  <button class="secondary" id="wrongAccount" type="button">Não, procurar outra conta</button>
+ </main>
+ <main class="content" id="methodsStep" hidden>
+  <h1>Vamos recuperar sua conta</h1>
+  <p class="lead">Escolha uma forma de comprovar que você é o titular desta conta.</p>
+  <div class="methods">
+   <button class="method" type="button" data-method="kcode"><span class="method-icon">⌑</span><span><strong>K-Code</strong><small>Use o código exclusivo exibido nas configurações da conta.</small></span><span class="arrow">›</span></button>
+   <button class="method" type="button" data-method="kxmail"><span class="method-icon">＠</span><span><strong>KX.Mail</strong><small>Confirme que você tem acesso ao KX.Mail da conta.</small></span><span class="arrow">›</span></button>
+   <button class="method" type="button" data-method="contact"><span class="method-icon">✉</span><span><strong>Contato de recuperação</strong><small>Use um contato previamente cadastrado e verificado.</small></span><span class="arrow">›</span></button>
+   <button class="method" type="button" data-method="admin"><span class="method-icon">♧</span><span><strong>Ajuda do ADM</strong><small>Solicite uma análise se não conseguir usar os outros métodos.</small></span><span class="arrow">›</span></button>
+  </div>
+  <p class="note" id="methodNotice" role="status">A confirmação de titularidade é necessária antes de trocar a senha ou recuperar o KX.Mail.</p>
+ </main>
 </div>
-</div>
-</section>
-<section class="stage" id="stage-methods" hidden>
-<h1>Vamos confirmar que a conta é sua.</h1>
-<p class="lead">Escolha uma das formas de comprovar que você é o titular. Se não conseguir usar nenhuma delas, poderá pedir ajuda ao ADM.</p>
-<div class="methods">
-<button class="method" type="button" data-method="kcode"><span class="method-icon">⌘</span><span><strong>K-Code</strong><small>Use o código exclusivo exibido nas configurações da conta.</small></span><span class="arrow">›</span></button>
-<button class="method" type="button" data-method="kxmail"><span class="method-icon">＠</span><span><strong>KX Mail</strong><small>Informe seu KX Mail e comprove que você tem acesso a ele.</small></span><span class="arrow">›</span></button>
-<button class="method" type="button" data-method="contact"><span class="method-icon">✉</span><span><strong>Contato de recuperação</strong><small>Confirme por um contato previamente cadastrado e verificado.</small></span><span class="arrow">›</span></button>
-<button class="method" type="button" data-method="admin"><span class="method-icon">♧</span><span><strong>Ajuda do ADM</strong><small>Solicite uma análise manual se perdeu acesso aos outros métodos.</small></span><span class="arrow">›</span></button>
-</div>
-<div class="status" id="methodStatus" role="status" aria-live="polite"></div>
-</section>
-</main>
-<div class="loading-screen" id="loadingScreen" hidden role="status" aria-live="polite">
-<div class="loading-content"><div class="spinner" aria-hidden="true"></div><strong class="loading-title">Procurando conta</strong><span class="loading-copy">Estamos localizando o perfil informado...</span></div>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js"></script>
+<div class="loading-screen" id="loadingScreen" hidden role="status" aria-live="polite"><div class="loading-content"><div class="spinner" aria-hidden="true"></div><strong class="loading-title">Procurando conta</strong><span class="loading-copy">Estamos localizando o perfil informado...</span></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const stages=['stage-identify','stage-confirm','stage-methods'];
-let foundAccount=null;
-function showStage(id){stages.forEach(stage=>$(stage).hidden=stage!==id)}
-function cleanUsername(value){return String(value||'').trim().toLowerCase().replace(/^@/,'').replace(/@kx\.mail$/i,'')}
-function setLoading(on){$('loadingScreen').hidden=!on;$('lookupButton').disabled=on}
+const $=id=>document.getElementById(id);let foundProfile=null;
+function showStep(step){$('identifyStep').hidden=step!=='identify';$('confirmStep').hidden=step!=='confirm';$('methodsStep').hidden=step!=='methods'}
+function normalizeAccount(value){let v=String(value||'').trim().toLowerCase();v=v.replace(/^@/,'');if(v.endsWith('@kx.mail'))v=v.slice(0,-8);return v}
+function showError(message){$('lookupError').textContent=message;$('lookupError').hidden=false}
+$('backButton').addEventListener('click',()=>{if(!$('methodsStep').hidden){showStep('confirm');return}if(!$('confirmStep').hidden){showStep('identify');return}location.href='login.html'});
 $('lookupForm').addEventListener('submit',async event=>{
- event.preventDefault();
- const username=cleanUsername($('username').value);
- if(!/^[a-z0-9._-]{3,24}$/.test(username)){$('lookupStatus').textContent='Digite um @ válido para continuar.';return}
- $('lookupStatus').textContent='';setLoading(true);
+ event.preventDefault();$('lookupError').hidden=true;const username=normalizeAccount($('accountInput').value);
+ if(!/^[a-z0-9._-]{2,30}$/.test(username)){showError('Digite um @ ou KX.Mail válido.');return}
+ $('lookupButton').disabled=true;$('loadingScreen').hidden=false;
  try{
-  const {data,error}=await linkstorySupabase.from('profiles').select('username,display_name,avatar_url').eq('username',username).maybeSingle();
-  if(error)throw error;
-  if(!data){$('lookupStatus').textContent='Não encontramos uma conta pública com esse @. Confira se digitou corretamente.';return}
-  foundAccount=data;
-  $('foundUsername').textContent='@'+data.username;
-  $('foundDisplay').textContent=data.display_name||'';
-  $('avatarBox').innerHTML=data.avatar_url?'<img alt="Foto de perfil" referrerpolicy="no-referrer">':$('avatarBox').innerHTML;
-  const image=$('avatarBox').querySelector('img');if(image)image.src=data.avatar_url;
-  showStage('stage-confirm');
- }catch(error){
-  $('lookupStatus').textContent='Não foi possível procurar agora. Tente novamente em instantes.';
- }finally{setLoading(false)}
+  const result=await linkstorySupabase.from('profiles').select('username,display_name,avatar_url').eq('username',username).maybeSingle();
+  if(result.error)throw result.error;await new Promise(resolve=>setTimeout(resolve,850));
+  if(!result.data){$('loadingScreen').hidden=true;showError('Não encontramos essa conta. Confira o @ ou KX.Mail e tente novamente.');return}
+  foundProfile=result.data;$('profileName').textContent=foundProfile.display_name||foundProfile.username||'Usuário';$('profileHandle').textContent='@'+foundProfile.username;
+  const avatar=$('profileAvatar');avatar.replaceChildren();if(foundProfile.avatar_url){const img=document.createElement('img');img.src=foundProfile.avatar_url;img.alt='Foto de perfil';avatar.append(img)}else avatar.textContent=(foundProfile.display_name||foundProfile.username||'U').slice(0,1).toUpperCase();
+  $('loadingScreen').hidden=true;showStep('confirm');
+ }catch(error){$('loadingScreen').hidden=true;showError('Não foi possível procurar a conta agora. Verifique sua conexão e tente novamente.')}
+ finally{$('lookupButton').disabled=false}
 });
-$('notMyAccount').onclick=()=>{foundAccount=null;showStage('stage-identify');$('username').focus()};
-$('confirmAccount').onclick=()=>showStage('stage-methods');
-document.querySelectorAll('[data-method]').forEach(button=>button.addEventListener('click',()=>{
- const labels={kcode:'K-Code',kxmail:'KX Mail',contact:'Contato de recuperação',admin:'Ajuda do ADM'};
- $('methodStatus').textContent='A opção '+labels[button.dataset.method]+' foi selecionada. A validação segura desse método será conectada na próxima etapa de implementação.';
-}));
+$('confirmAccount').addEventListener('click',()=>showStep('methods'));
+$('wrongAccount').addEventListener('click',()=>{foundProfile=null;$('accountInput').value='';showStep('identify');$('accountInput').focus()});
+document.querySelectorAll('[data-method]').forEach(button=>button.addEventListener('click',()=>{const names={kcode:'K-Code',kxmail:'KX.Mail',contact:'Contato de recuperação',admin:'Ajuda do ADM'};$('methodNotice').textContent='Método selecionado: '+names[button.dataset.method]+'. A verificação segura de titularidade será realizada antes de liberar qualquer alteração na conta.'}));
 </script>
 </body></html>
