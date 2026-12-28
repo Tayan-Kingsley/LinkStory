@@ -190,7 +190,7 @@ html[data-ls-theme="dark"] .compose textarea{background:rgba(17,27,39,.88)!impor
   target.replaceChildren();
   const raw=p?.avatar_url||p?.user_metadata?.avatar_url||p?.user_metadata?.picture||'';
   if(raw){
-   const src=/^https?:\\/\\//i.test(raw)?raw:db.storage.from('linkstory-media').getPublicUrl(String(raw).replace(/^\\/+/, '')).data.publicUrl;
+   let path=String(raw);while(path.startsWith('/'))path=path.slice(1);const src=path.startsWith('http://')||path.startsWith('https://')?path:db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;
    const img=document.createElement('img');img.src=src;img.alt='Foto de perfil';img.decoding='async';
    img.onerror=()=>{target.replaceChildren();target.textContent=(p?.display_name||p?.username||'U').slice(0,1).toUpperCase()};
    target.append(img);
