@@ -1,4 +1,21 @@
 (()=>{
+  /* AT4: instalação do LinkStory temporariamente desativada em Android, iOS e desktop. */
+  (()=>{
+    const disableInstall=()=>{
+      document.querySelectorAll('link[rel="manifest"]').forEach(el=>el.remove());
+      document.querySelectorAll('[data-pwa-install],#installApp,#install-app,.pwa-install,.install-app,.install-linkstory').forEach(el=>el.remove());
+    };
+    disableInstall();
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',disableInstall,{once:true});
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();disableInstall();},true);
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.getRegistrations().then(registrations=>registrations.forEach(registration=>registration.unregister())).catch(()=>{});
+    }
+    if('caches' in window){
+      caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('linkstory-pwa-')).map(key=>caches.delete(key)))).catch(()=>{});
+    }
+  })();
+
   /* Em preview, URLs internas que apontam para o domínio oficial devem continuar no mesmo preview. */
   const LS_PRODUCTION_HOST='linkstorysite.vercel.app';
   const lsIsPreview=location.hostname!==LS_PRODUCTION_HOST && location.hostname.startsWith('linkstorysite-') && location.hostname.endsWith('.vercel.app');
