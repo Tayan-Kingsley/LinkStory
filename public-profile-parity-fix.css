@@ -48,7 +48,7 @@ body:has(#profilePhotosSection) .profile.profile-reordered>.profile-bio{
 body:has(#profilePhotosSection) .profile.profile-reordered>.follow-actions{
  position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;
  justify-content:flex-start!important;flex-wrap:wrap!important;gap:8px!important;
- width:100%!important;min-width:0!important;margin:332px 0 0!important;padding:0!important;
+ width:100%!important;min-width:0!important;margin:322px 0 0!important;padding:0!important;
  border:0!important;background:transparent!important;box-shadow:none!important;
 }
 body:has(#profilePhotosSection) .profile.profile-reordered>.follow-actions+.profile-bio{margin:14px 0 0!important}
