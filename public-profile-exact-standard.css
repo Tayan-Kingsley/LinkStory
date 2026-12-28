@@ -86,24 +86,24 @@ body:has(#profilePhotosSection) .profile.profile-reordered>.social-inline .socia
 }
 body:has(#profilePhotosSection) .profile.profile-reordered>.profile-bio{display:none!important}
 
-/* Ação de seguir preservada, mas fora do cabeçalho visual do perfil. */
-body:has(#profilePhotosSection) .profile.profile-reordered>.follow-actions{
- position:absolute!important;z-index:8!important;top:12px!important;right:12px!important;
- left:auto!important;width:auto!important;height:auto!important;min-height:0!important;
- margin:0!important;padding:0!important;display:flex!important;align-items:center!important;
- justify-content:flex-end!important;border:0!important;background:transparent!important;box-shadow:none!important;
+/* Ação de seguir preservada fora do cartão, sem alterar o cabeçalho canônico. */
+body:has(#profilePhotosSection) .follow-actions{
+ position:relative!important;inset:auto!important;display:flex!important;
+ align-items:center!important;justify-content:flex-end!important;gap:8px!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ margin:8px 0 0!important;padding:0!important;border:0!important;
+ background:transparent!important;box-shadow:none!important;
 }
-body:has(#profilePhotosSection) .profile.profile-reordered #followButton{
+body:has(#profilePhotosSection) #followButton{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
- width:auto!important;min-width:0!important;max-width:120px!important;height:36px!important;
- min-height:36px!important;max-height:36px!important;margin:0!important;padding:0 12px!important;
+ width:auto!important;min-width:0!important;max-width:140px!important;height:34px!important;
+ min-height:34px!important;max-height:34px!important;margin:0!important;padding:0 12px!important;
  border:1px solid #d6e0eb!important;border-radius:10px!important;background:#fff!important;
  color:#1769d2!important;font-size:12px!important;line-height:1!important;font-weight:750!important;
  box-shadow:none!important;white-space:nowrap!important;
 }
-body:has(#profilePhotosSection) .profile.profile-reordered .follow-status,
-body:has(#profilePhotosSection) .profile.profile-reordered .profile-security-actions{display:none!important}
-
+body:has(#profilePhotosSection) .follow-status{font-size:11px!important;color:#718198!important}
+body:has(#profilePhotosSection) .profile-security-actions{display:flex!important;gap:6px!important}
 /* Abas e conteúdo: mesmas dimensões e distância do perfil do titular. */
 body:has(#profilePhotosSection) .profile-content-tabs{
  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
