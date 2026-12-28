@@ -231,3 +231,69 @@ html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile.profile-reor
 html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile.profile-reordered>.profile-banner:after{
  background:linear-gradient(180deg,rgba(3,10,19,.05) 0%,rgba(3,10,19,0) 43%,rgba(24,32,43,.28) 67%,rgba(24,32,43,.78) 88%,rgba(24,32,43,.98) 100%)!important;
 }
+
+
+/* Menu único de ações do perfil visitante. */
+body:has(#profilePhotosSection) .profile.profile-reordered>.profile-banner{
+ position:absolute!important;inset:0 0 auto 0!important;height:98px!important;min-height:98px!important;
+ z-index:0!important;display:block!important;visibility:visible!important;opacity:1!important;
+ overflow:hidden!important;background:#dfe6ee!important;
+}
+body:has(#profilePhotosSection) .profile.profile-reordered>.profile-banner img{
+ position:absolute!important;inset:0!important;display:block!important;visibility:visible!important;
+ opacity:1!important;width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:cover!important;object-position:var(--banner-position,50%) center!important;
+}
+body:has(#profilePhotosSection) .profile.profile-reordered>.profile-banner:after{
+ z-index:1!important;content:""!important;position:absolute!important;inset:0!important;
+ background:linear-gradient(180deg,rgba(8,24,44,.025) 0%,rgba(8,24,44,0) 42%,rgba(247,248,250,.24) 67%,rgba(247,248,250,.82) 88%,rgba(247,248,250,.98) 100%)!important;
+ pointer-events:none!important;
+}
+body:has(#profilePhotosSection) .profile.profile-reordered>.profile-menu{
+ position:absolute!important;z-index:12!important;top:12px!important;right:12px!important;
+ display:block!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;
+}
+body:has(#profilePhotosSection) .profile-menu-trigger{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+ gap:4px!important;width:40px!important;height:40px!important;padding:9px!important;
+ border:1px solid rgba(255,255,255,.72)!important;border-radius:13px!important;
+ background:rgba(255,255,255,.88)!important;box-shadow:0 3px 12px rgba(18,38,64,.12)!important;
+ backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+}
+body:has(#profilePhotosSection) .profile-menu-trigger span{
+ display:block!important;width:17px!important;height:2px!important;border-radius:3px!important;background:#26364c!important;
+}
+body:has(#profilePhotosSection) .profile-menu-panel{
+ position:absolute!important;top:47px!important;right:0!important;z-index:20!important;
+ display:grid!important;gap:5px!important;width:max-content!important;min-width:172px!important;
+ max-width:calc(100vw - 28px)!important;padding:7px!important;
+ border:1px solid #dce5ef!important;border-radius:14px!important;background:#fff!important;
+ color:#243247!important;box-shadow:0 12px 34px rgba(16,38,66,.2)!important;
+}
+body:has(#profilePhotosSection) .profile-menu-panel[hidden]{display:none!important}
+body:has(#profilePhotosSection) .profile-menu-panel>button,
+body:has(#profilePhotosSection) .profile-menu-panel .linkstory-block-button{
+ display:flex!important;align-items:center!important;width:100%!important;min-height:40px!important;
+ height:auto!important;margin:0!important;padding:0 11px!important;border:0!important;
+ border-radius:9px!important;background:transparent!important;color:#26364c!important;
+ text-align:left!important;font-size:13px!important;font-weight:750!important;
+ box-shadow:none!important;white-space:nowrap!important;
+}
+body:has(#profilePhotosSection) .profile-menu-panel>button:active,
+body:has(#profilePhotosSection) .profile-menu-panel .linkstory-block-button:active{background:#f0f5fb!important}
+body:has(#profilePhotosSection) .profile-menu-panel .profile-security-actions{
+ display:grid!important;gap:3px!important;margin:0!important;padding:0!important;
+}
+body:has(#profilePhotosSection) .profile-menu-panel .follow-status{
+ display:block!important;max-width:220px!important;padding:3px 10px!important;
+ font-size:10px!important;color:#718198!important;
+}
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile-menu-panel{
+ background:#111!important;color:#f2f2f2!important;border-color:#343434!important;
+}
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile-menu-panel>button,
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile-menu-panel .linkstory-block-button{
+ color:#f2f2f2!important;
+}
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile-menu-trigger{background:rgba(15,15,15,.84)!important;border-color:#555!important}
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile-menu-trigger span{background:#fff!important}
