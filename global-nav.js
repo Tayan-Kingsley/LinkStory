@@ -49,8 +49,9 @@
   const completionStylesheet=document.createElement('link');
   completionStylesheet.rel='stylesheet';completionStylesheet.href='site-completion-modernization.css?v=2';
   if(!document.querySelector('link[href^="site-completion-modernization.css"]'))document.head.appendChild(completionStylesheet);
-  const theme=localStorage.getItem('linkstory-theme')||'light';
-  document.documentElement.dataset.lsTheme=theme;
+  localStorage.setItem('linkstory-theme','light');
+  const theme='light';
+  document.documentElement.dataset.lsTheme='light';
   const css=`
     html[data-ls-theme="dark"],html[data-ls-theme="dark"] body{background:#111!important;color:#fff!important}
     html[data-ls-theme="dark"] body *{border-color:#303030!important}
