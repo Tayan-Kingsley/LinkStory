@@ -167,3 +167,67 @@ html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile-content-tab.
 html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile.profile-reordered>.profile-banner:after{
  background:linear-gradient(180deg,rgba(3,10,19,.06) 0%,rgba(3,10,19,0) 40%,rgba(24,32,43,.30) 66%,rgba(24,32,43,.82) 88%,rgba(24,32,43,.98) 100%)!important;
 }
+
+
+/* AT4.2 — acabamento inferior e banner do perfil visitante.
+   Regras exclusivas de public-profile.html; o perfil do titular não é tocado. */
+body:has(#profilePhotosSection) .profile.profile-reordered>.profile-banner{
+ height:160px!important;min-height:160px!important;z-index:1!important;
+ background:linear-gradient(180deg,#dfe6ee 0%,#e9eef4 68%,#f8fafc 100%)!important;
+}
+body:has(#profilePhotosSection) .profile.profile-reordered>.profile-banner img{
+ position:relative!important;z-index:0!important;
+}
+body:has(#profilePhotosSection) .profile.profile-reordered>.profile-banner:after{
+ z-index:1!important;
+ background:linear-gradient(180deg,rgba(8,24,44,.025) 0%,rgba(8,24,44,0) 43%,rgba(247,248,250,.22) 67%,rgba(247,248,250,.76) 88%,rgba(247,248,250,.98) 100%)!important;
+}
+/* Seguir/seguindo e ações de segurança ficam no canto do cabeçalho. */
+body:has(#profilePhotosSection) .profile.profile-reordered>.follow-actions{
+ position:absolute!important;z-index:9!important;top:12px!important;right:12px!important;
+ left:auto!important;bottom:auto!important;width:auto!important;max-width:calc(100% - 24px)!important;
+ height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:flex-end!important;gap:6px!important;flex-wrap:nowrap!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+}
+body:has(#profilePhotosSection) .profile.profile-reordered #followButton{
+ height:32px!important;min-height:32px!important;max-height:32px!important;
+ padding:0 11px!important;border-radius:11px!important;
+ background:rgba(255,255,255,.94)!important;border:1px solid #d6e1ee!important;
+ color:#1769d2!important;font-size:12px!important;font-weight:800!important;
+ box-shadow:0 2px 8px rgba(20,50,90,.06)!important;
+}
+body:has(#profilePhotosSection) .profile.profile-reordered #followButton.following{
+ background:#edf5ff!important;color:#1769d2!important;border-color:#cfe0f5!important;
+}
+body:has(#profilePhotosSection) .profile.profile-reordered .profile-security-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex-wrap:nowrap!important;gap:5px!important;margin:0!important;padding:0!important;
+}
+body:has(#profilePhotosSection) .profile.profile-reordered .profile-security-actions .linkstory-block-button{
+ min-height:30px!important;height:30px!important;padding:0 9px!important;
+ border-radius:10px!important;font-size:11px!important;font-weight:750!important;
+ background:#fff!important;border:1px solid #dce4ed!important;color:#64748b!important;
+ box-shadow:none!important;
+}
+body:has(#profilePhotosSection) .profile.profile-reordered .follow-status{
+ position:absolute!important;top:36px!important;right:0!important;width:max-content!important;
+ max-width:min(240px,calc(100vw - 32px))!important;text-align:right!important;
+ font-size:10px!important;line-height:1.3!important;
+}
+body:has(#profilePhotosSection) .profile-content-tabs{margin-top:8px!important}
+body:has(#profilePhotosSection) .profile-tab-panel{margin-top:8px!important}
+body:has(#profilePhotosSection) .profile-other-posts{margin-top:6px!important;gap:8px!important}
+body:has(#profilePhotosSection) #profilePhotosPanel{padding-top:0!important}
+@media(max-width:390px){
+ body:has(#profilePhotosSection) .profile.profile-reordered>.follow-actions{top:10px!important;right:9px!important;gap:4px!important}
+ body:has(#profilePhotosSection) .profile.profile-reordered #followButton{padding:0 9px!important;font-size:11px!important}
+ body:has(#profilePhotosSection) .profile.profile-reordered .profile-security-actions .linkstory-block-button{padding:0 7px!important;font-size:10px!important}
+}
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile.profile-reordered>.profile-banner{
+ background:linear-gradient(180deg,#172536 0%,#101923 68%,#05080d 100%)!important;
+}
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile.profile-reordered>.profile-banner:after{
+ background:linear-gradient(180deg,rgba(3,10,19,.05) 0%,rgba(3,10,19,0) 43%,rgba(24,32,43,.28) 67%,rgba(24,32,43,.78) 88%,rgba(24,32,43,.98) 100%)!important;
+}
