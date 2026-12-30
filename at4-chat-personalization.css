@@ -1,79 +1,21 @@
-/* LinkStory — conversa compacta, identidade branca e azul e personalização privada por chat. */
-body.chat-page{
-  background:#f4f7fc!important;
-  color:#17263a!important;
-}
-body.chat-page header.chat-header{
-  height:76px!important;flex:0 0 76px!important;
-  padding:0 14px!important;gap:10px!important;
-  background:rgba(255,255,255,.96)!important;
-  border-bottom:1px solid #e3eaf3!important;
-  box-shadow:0 3px 15px rgba(25,55,90,.055)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
-  backdrop-filter:blur(18px) saturate(145%)!important;
-}
-body.chat-page .peer-link{
-  min-width:0;flex:1;display:flex;align-items:center;gap:11px;
-  padding:4px 7px;border:0!important;border-radius:14px;
-  background:transparent!important;color:#17263a!important;
-  text-align:left;font:inherit;cursor:pointer;appearance:none;
-}
-body.chat-page .peer-link:active{background:#edf4fc!important}
-body.chat-page .back{
-  order:2;margin-left:auto;flex:0 0 42px;width:42px;height:42px;
-  display:grid;place-items:center;border:1px solid #e1e9f2!important;
-  border-radius:50%!important;background:#fff!important;color:#1769d2!important;
-  box-shadow:0 3px 12px rgba(24,53,87,.07)!important;
-  text-decoration:none;font-size:27px;line-height:1;
-}
-body.chat-page .avatar{width:48px;height:48px;flex:0 0 48px}
-body.chat-page .who strong{color:#17263a!important;font-size:15px!important}
-body.chat-page .who small{color:#8291a5!important;font-size:12px!important}
-body.chat-page main{width:min(900px,100%)!important;flex:1 1 auto!important;min-height:0!important;height:0!important;overflow:hidden!important;background:transparent!important}
-body.chat-page .chat-body{
-  flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
-  background-color:#f4f7fc!important;
-  background-image:linear-gradient(rgba(247,250,255,.34),rgba(247,250,255,.34)),var(--ls-chat-wallpaper,none)!important;
-  background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
-  padding:18px 8px 14px!important;
-}
-body.chat-page .bubble:not(.mine){background:#fff!important;color:#26364b!important;border:1px solid #e4ebf4!important;box-shadow:0 3px 12px rgba(24,53,87,.055)!important}
-body.chat-page .bubble.mine{background:linear-gradient(135deg,#2585ed,#1769d2)!important;color:#fff!important}
-body.chat-page .compose-wrap{
-  display:block!important;flex:0 0 auto!important;flex-shrink:0!important;
-  height:auto!important;min-height:0!important;max-height:none!important;
-  padding:8px 0 calc(8px + env(safe-area-inset-bottom))!important;
-  background:linear-gradient(180deg,rgba(244,247,252,0),rgba(244,247,252,.97) 34%)!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-}
-body.chat-page #chatForm.compose{
-  display:flex!important;align-items:center!important;gap:8px!important;
-  width:100%!important;height:auto!important;min-height:62px!important;max-height:none!important;
-  padding:6px!important;border:1px solid #dfe8f3!important;border-radius:999px!important;
-  background:#fff!important;box-shadow:0 5px 18px rgba(24,53,87,.08)!important;
-}
-body.chat-page #chatInput{
-  display:block!important;flex:1 1 auto!important;min-width:0!important;
-  width:100%!important;height:46px;min-height:46px!important;max-height:128px!important;
-  margin:0!important;padding:12px 15px!important;resize:none!important;overflow-y:auto!important;
-  border:1px solid #e2eaf4!important;border-radius:24px!important;
-  background:#fff!important;color:#17263a!important;
-  font:inherit!important;font-size:16px!important;line-height:1.35!important;
-  outline:none!important;box-shadow:none!important;touch-action:manipulation;
-}
-body.chat-page #chatInput::placeholder{color:#91a0b4!important;opacity:1}
-body.chat-page #chatInput:focus{background:#fff!important;border-color:#8ab9ef!important;box-shadow:0 0 0 3px rgba(23,105,210,.09)!important}
-body.chat-page #sendButton.send{
-  position:relative!important;flex:0 0 48px!important;width:48px!important;min-width:48px!important;
-  height:48px!important;padding:0!important;border:0!important;border-radius:50%!important;
-  background:linear-gradient(135deg,#2786ed,#1769d2)!important;color:#fff!important;
-  font-size:0!important;box-shadow:0 4px 12px rgba(23,105,210,.2)!important;
-}
-body.chat-page #sendButton.send::after{content:"➤";font-size:19px;line-height:1;color:#fff}
-body.chat-page #sendButton.send:disabled{opacity:.48!important;box-shadow:none!important}
-body.chat-page .compose-wrap .status{height:auto!important;min-height:0!important;padding:3px 8px 0!important;color:#8190a4!important;font-size:11px!important}
-body.chat-page .inspiration{background:rgba(255,255,255,.94)!important;border:1px solid #e3ebf5!important;color:#17263a!important}
-
+/* LinkStory chat — novo sistema visual de conversa, aplicado a todas as conversas diretas. */
+body.chat-page{background:#fff!important;color:#17263a!important}
+body.chat-page header.chat-header{height:88px!important;flex:0 0 88px!important;display:flex!important;align-items:center!important;gap:10px!important;padding:10px 18px!important;background:#fff!important;border:0!important;box-shadow:none!important}
+body.chat-page .back{order:0!important;flex:0 0 40px!important;width:40px!important;height:40px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#566477!important;font-size:29px!important;box-shadow:none!important}
+body.chat-page .peer-link{order:1!important;display:flex!important;align-items:center!important;gap:12px!important;flex:1!important;min-width:0!important;padding:7px 12px!important;border:0!important;border-radius:999px!important;background:#f3f4f6!important;color:#17263a!important;text-align:left!important}
+body.chat-page .avatar{width:56px!important;height:56px!important;flex:0 0 56px!important;border:0!important;box-shadow:none!important;background:#dfe4eb!important;color:#536274!important}
+body.chat-page .who strong{display:block!important;color:#111827!important;font-size:16px!important;font-weight:800!important}
+body.chat-page .who small{display:block!important;margin-top:4px!important;color:#697586!important;font-size:13px!important}
+body.chat-page .chat-more{order:2!important;flex:0 0 38px!important;width:38px!important;height:44px!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#667386!important;font-size:27px!important}
+body.chat-page .chat-more:active,body.chat-page .back:active{background:#edf0f3!important}
+body.chat-page .compose-tool{display:grid!important;flex:0 0 38px!important;width:38px!important;height:38px!important;place-items:center!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#697586!important;font-size:23px!important}
+body.chat-page .compose-tool:active{background:#eef1f4!important}
+body.chat-page .emoji-panel{position:absolute;left:8px;bottom:calc(100% - 4px);z-index:10;display:flex;flex-wrap:wrap;gap:4px;width:min(290px,90vw);padding:10px;border:1px solid #e6e9ed;border-radius:16px;background:#fff;box-shadow:0 8px 28px rgba(20,30,45,.15)}
+body.chat-page .emoji-panel[hidden]{display:none!important}
+body.chat-page .emoji-panel button{width:36px;height:36px;border:0;border-radius:9px;background:#f5f6f8;font-size:20px}
+@media(min-width:721px){body.chat-page header.chat-header{padding-left:max(24px,calc((100vw - 900px)/2))!important;padding-right:max(24px,calc((100vw - 900px)/2))!important}}
+@media(max-width:560px){body.chat-page header.chat-header{height:76px!important;flex-basis:76px!important;padding:8px 12px!important}body.chat-page .avatar{width:50px!important;height:50px!important;flex-basis:50px!important}body.chat-page .peer-link{gap:9px!important;padding:6px 10px!important}body.chat-page .chat-more{flex-basis:32px!important;width:32px!important}}
+@media(prefers-reduced-motion:reduce){body.chat-page *{transition:none!important}}
 /* Configurações exclusivas deste chat. */
 #chatSettingsOverlay[hidden]{display:none!important}
 .chat-settings-overlay{
