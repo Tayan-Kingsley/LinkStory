@@ -292,3 +292,37 @@ html[data-ls-theme="dark"] #lsBottomNav a.active .ls-icon{
   .header.home-header>.logo img{width:clamp(92px,28vw,112px)!important}
   .header.home-header>.header-actions{gap:6px!important}
 }
+
+
+/* AT4 Fase 6 — estabilidade de viewport, gestos e rolagem.
+   Mantém o scroll normal e o pinch-zoom de acessibilidade; elimina double-tap zoom. */
+html{
+  min-height:100%;
+  overscroll-behavior-y:none;
+  scroll-behavior:auto;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  touch-action:pan-x pan-y pinch-zoom;
+}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  overscroll-behavior-y:none;
+  overflow-x:clip;
+}
+:where(a,button,[role="button"],input,textarea,select,label){
+  touch-action:manipulation;
+}
+:where(dialog,[role="dialog"],.modal,.sheet,.viewer,.photo-viewer,.video-viewer){
+  overscroll-behavior:contain;
+}
+:where(.photo-viewer-scroll,.my-photo-stream,.profile-photo-grid,.profile-video-grid,.chat-body,.comment-list){
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+}
+:where(img,video,canvas,svg){
+  -webkit-user-drag:none;
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+}
