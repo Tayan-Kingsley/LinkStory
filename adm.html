@@ -45,7 +45,7 @@ main{width:min(1180px,calc(100% - 30px));margin:30px auto 80px}.intro{display:fl
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script>
 <script>
 (async()=>{
- const $=id=>document.getElementById(id),db=window.linkstorySupabase;
+ const $=id=>document.getElementById(id),db=(typeof linkstorySupabase!=='undefined'?linkstorySupabase:window.linkstorySupabase);
  const names={accounts:'Contas',mangasPublished:'Mangás',posts:'Publicações',stories:'Stories',videos:'Vídeos',reports:'Denúncias',verificationPending:'Verificações',recoveriesOpen:'Recuperações'};
  function setLive(text,ok){$('liveStatus').querySelector('span').textContent=text;$('liveStatus').style.borderColor=ok?'#34483c':'#51443a';$('liveStatus').style.background=ok?'#132019':'#211b14';$('liveStatus').style.color=ok?'#d9e8dc':'#e5d7bf'}
  function bars(target,items){const root=$(target);root.replaceChildren();const max=Math.max(1,...items.map(x=>Number(x.value)||0));items.forEach(item=>{const row=document.createElement('div');row.className='bar-row';const label=document.createElement('span');label.className='bar-label';label.textContent=item.label;const track=document.createElement('div');track.className='bar-track';const fill=document.createElement('div');fill.className='bar-fill';fill.style.width=((Number(item.value)||0)/max*100)+'%';track.append(fill);const value=document.createElement('strong');value.className='bar-value';value.textContent=String(item.value??0);row.append(label,track,value);root.append(row)})}
@@ -73,7 +73,7 @@ main{width:min(1180px,calc(100% - 30px));margin:30px auto 80px}.intro{display:fl
  let timer;const queueRefresh=()=>{clearTimeout(timer);timer=setTimeout(refresh,350)};
  let channel=db.channel('linkstory-adm-dashboard-live');
  ['profiles','mangas','posts','content_reports','verification_requests','linkstory_recovery_sessions'].forEach(table=>{channel=channel.on('postgres_changes',{event:'*',schema:'public',table},queueRefresh)});
- channel.subscribe((status)=>{if(status==='SUBSCRIBED')setLive('AO VIVO',true);else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')setLive('RECONectando',false)});
+ channel.subscribe((status)=>{if(status==='SUBSCRIBED')setLive('AO VIVO',true);else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')setLive('RECONNECTING',false)});
  const poll=setInterval(refresh,30000);
  window.addEventListener('pagehide',()=>{clearInterval(poll);clearTimeout(timer);db.removeChannel(channel)});
  $('searchForm').addEventListener('submit',async e=>{
