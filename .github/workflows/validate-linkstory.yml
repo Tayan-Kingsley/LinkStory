@@ -3,10 +3,12 @@ on:
   pull_request:
     branches:
       - studio-control-center-2026-11
+      - at4-manga-publish-studio-2026-12
   push:
     branches:
       - feature/experience-approval-workflow
       - feature/experience-voice-design-reader-ui
+      - at4-manga-publish-studio-2026-12
       - at3-local-dev-setup
 jobs:
   validate:
