@@ -87,11 +87,11 @@
       desktop.id='lsDesktopNav';
       desktop.setAttribute('aria-label','Navegação do LinkStory');
       desktop.innerHTML=`
-        <a href="index.html" class="${active==='home'?'active':''}"><span class="lsd-icon">⌂</span><span>Início</span></a>
-        <a href="fy.html" class="${active==='fy'?'active':''}"><span class="lsd-icon">✦</span><span>Pra você</span></a>
-        <a href="messages.html" class="${active==='messages'?'active':''}"><span class="lsd-icon">▤</span><span>Mensagens</span></a>
-        <a href="library.html" class="${active==='library'?'active':''}"><span class="lsd-icon">▣</span><span>Biblioteca</span></a>
-        <a href="profile.html" class="${active==='profile'?'active':''}"><span class="lsd-icon">◎</span><span>Perfil</span></a>
+        <a href="index.html" class="${active==='home'?'active':''}"><span class="lsd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></span><span>Início</span></a>
+        <a href="fy.html" class="${active==='fy'?'active':''}"><span class="lsd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><span>Pra você</span></a>
+        <a href="messages.html" class="${active==='messages'?'active':''}"><span class="lsd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5A7.5 7.5 0 0 1 10.5 4H12a8 8 0 0 1 8 7.5Z"/></svg></span><span>Mensagens</span></a>
+        <a href="library.html" class="${active==='library'?'active':''}"><span class="lsd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h14a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M4 17a2 2 0 0 1 2-2h16"/></svg></span><span>Biblioteca</span></a>
+        <a href="profile.html" class="${active==='profile'?'active':''}"><span class="lsd-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>Perfil</span></a>
         <a href="studio.html"><span class="lsd-icon">✎</span><span>Meu Estúdio</span></a>
       `;
       document.body.appendChild(desktop);
