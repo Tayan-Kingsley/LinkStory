@@ -497,8 +497,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  try{
   const p=await LinkStoryManga.currentProfile();
   const enabled=p?.role==='criador'&&(localStorage.getItem('linkstory-active-mode')||'leitor')==='criador';
-  links.forEach(a=>{a.hidden=!enabled});
- }catch(e){console.error('LinkStory creator access:',e);links.forEach(a=>{a.hidden=true})}
+  links.forEach(a=>{a.hidden=!enabled});const creatorGroup=document.getElementById('lsCreatorMenuGroup');if(creatorGroup)creatorGroup.hidden=!enabled;
+ }catch(e){console.error('LinkStory creator access:',e);links.forEach(a=>{a.hidden=true});const creatorGroup=document.getElementById('lsCreatorMenuGroup');if(creatorGroup)creatorGroup.hidden=true}
 })();
 });
 </script>
