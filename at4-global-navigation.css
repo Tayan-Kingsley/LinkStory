@@ -137,3 +137,18 @@ html[data-ls-theme="dark"] .ls-menu-links a:hover .ls-menu-arrow{background:#2b4
   body:has(#lsDesktopNav) .catalog{width:calc(100% - 36px)!important}
 }
 @media(max-width:720px){#lsDesktopNav{display:none!important}}
+
+
+/* AT4 Fase 2 — navegação consistente: dock inferior também no desktop. */
+#lsDesktopNav{display:none!important}
+@media(min-width:721px){
+ #lsBottomNav{display:grid!important;left:50%!important;right:auto!important;bottom:18px!important;transform:translateX(-50%)!important;width:min(820px,calc(100% - 48px))!important;max-width:820px!important;height:72px!important;padding:7px 12px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;border-radius:22px!important}
+ #lsBottomNav a{min-height:56px!important;flex-direction:row!important;justify-content:center!important;gap:10px!important;padding:8px 12px!important;font-size:13px!important;border-radius:15px!important}
+ #lsBottomNav .ls-icon{width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;flex-basis:27px!important}
+ #lsBottomNav .ls-icon svg{width:23px!important;height:23px!important}
+ body:has(#lsBottomNav){padding-left:0!important;padding-bottom:118px!important}
+ body:has(#lsBottomNav) .home-header{width:min(1080px,calc(100% - 28px))!important;margin-left:auto!important;margin-right:auto!important}
+ body:has(#lsBottomNav) main{width:100%!important;margin-left:0!important}
+}
+#lsDesktopNav .lsd-icon{display:grid!important;place-items:center!important}
+#lsDesktopNav .lsd-icon svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
