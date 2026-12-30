@@ -5,7 +5,9 @@ const pages = [
   "reader-experience.html",
   "trailer.html",
   "studio.html",
-  "manga.html"
+  "manga.html",
+  "chat.html",
+  "messages.html"
 ];
 let checked = 0;
 for (const file of pages) {
