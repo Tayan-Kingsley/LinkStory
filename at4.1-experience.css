@@ -51,12 +51,12 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
 @media(max-width:560px){body:has(.messages-page-title) .messages-page-title{padding:22px 16px 12px!important;font-size:28px!important}body:has(.messages-page-title) main{padding:7px 16px 120px!important}}
 /* Shared motion: real route fade/slide, tap feedback and a one-time branded app launch screen. */
 @media(prefers-reduced-motion:no-preference){
-  html.ls-motion-ready body{animation:lsRouteEnter .34s cubic-bezier(.2,.72,.22,1) both}
-  body.ls-route-leaving{animation:lsRouteLeave .22s ease-in both!important;pointer-events:none!important}
+  html.ls-motion-ready body{animation:lsRouteEnter .22s ease-out both}
+  body.ls-route-leaving{animation:lsRouteLeave .16s ease-in both!important;pointer-events:none!important}
   #lsStartupSplash{animation:lsSplashIn .28s ease-out both}
   #lsStartupSplash.is-hiding{animation:lsSplashOut .34s ease-in both}
-  @keyframes lsRouteEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes lsRouteLeave{to{opacity:0;transform:translateY(-5px)}}
+  @keyframes lsRouteEnter{from{opacity:.88}to{opacity:1}}
+  @keyframes lsRouteLeave{to{opacity:0}}
   @keyframes lsSplashIn{from{opacity:0}to{opacity:1}}
   @keyframes lsSplashOut{to{opacity:0;visibility:hidden}}
 }
@@ -89,7 +89,7 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
  body:has(#profilePhotosSection) .social-inline-count strong{font-size:30px!important}
 }
 @media(prefers-reduced-motion:no-preference){
- .ls-tap-pulse{transform:scale(.95)!important;filter:brightness(.97);transition:transform .12s ease!important}
+ .ls-tap-pulse{filter:brightness(.96);transition:filter .12s ease!important}
 }
 
 /* Splash original do LinkStory: marca original e carregamento azul, sem tema sazonal. */
