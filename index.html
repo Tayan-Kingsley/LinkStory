@@ -343,7 +343,7 @@ html[data-ls-theme="dark"] .menu-list a:hover{
 /* Capas 2:3: mostrar a arte inteira sem cortar laterais ou topo. */
 .catalog .book{aspect-ratio:2/3!important}
 .catalog .book img{object-fit:contain!important;object-position:center!important;background:#fff!important}
-</style></head>
+</style><style id="ls-home-popularity-levels">.catalog .book-popularity{position:absolute;z-index:5;top:43px;left:9px;max-width:calc(100% - 18px);padding:5px 8px;border:1px solid rgba(255,255,255,.28);border-radius:7px;background:rgba(17,28,43,.62);color:#fff;font-size:9px;font-weight:800;letter-spacing:.35px;line-height:1.15;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none}.catalog .book-popularity[data-level="Destaque"]{background:rgba(125,76,15,.76);border-color:rgba(255,221,153,.45)}.catalog .book-popularity[data-level="Em alta"]{background:rgba(28,83,126,.72);border-color:rgba(177,216,255,.4)}.catalog .book-popularity[data-level="Em descoberta"]{background:rgba(39,53,68,.66)}@media(max-width:420px){.catalog .book-popularity{top:41px;left:7px;padding:4px 6px;font-size:8px}}</style></head>
 <body>
 <div id="lsStartupSplash" aria-label="Abrindo LinkStory">
 <div class="ls-startup-brand">
@@ -453,20 +453,26 @@ document.addEventListener('DOMContentLoaded',()=>{
    const score=(Number(s.likes)||0)*3+(Number(s.ratings)||0)*2+(Number(s.comments)||0);
    return {m,s,score}
   });
-  const popular=scored.slice().sort((a,b)=>b.score-a.score||(b.s.likes||0)-(a.s.likes||0)||(b.s.ratings||0)-(a.s.ratings||0)).map(x=>x.m);
+  const ordered=scored.slice().sort((a,b)=>b.score-a.score||(b.s.likes||0)-(a.s.likes||0)||(b.s.ratings||0)-(a.s.ratings||0)||(b.s.average||0)-(a.s.average||0));
+  const popular=ordered.map(x=>x.m);
   const recent=mangas.slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  const topCount=Math.max(1,Math.ceil(ordered.length*.10));
+  const risingCount=Math.max(topCount,Math.ceil(ordered.length*.40));
+  const popularityById=new Map(ordered.map((item,index)=>[item.m.id,index<topCount?'Destaque':index<risingCount?'Em alta':'Em descoberta']));
   const popularIds=new Set(popular.slice(0,12).map(m=>m.id));
   const recommended=mangas.filter(m=>!popularIds.has(m.id)).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
-  const makeBook=(m,rank)=>{
+  const makeBook=(m,rank,level)=>{
    const a=document.createElement('a');a.className='book';a.href='manga.html?id='+encodeURIComponent(m.id);
    const genre=Array.isArray(m.genres)?m.genres.join(' · '):String(m.genres||'Mangá');
-   a.innerHTML=(rank?'<span class="rank">'+rank+'</span>':'')+'<span class="age">'+esc(m.age_rating||'Livre')+'</span>'+(m.cover_url?'<img loading="lazy" decoding="async" src="'+esc(m.cover_url)+'" alt="'+esc(m.title)+'">':'')+'<span class="book-info"><span class="book-meta">'+esc(genre)+'</span><span class="book-title">'+esc(m.title)+'</span></span>';
+   const popularity=level?'<span class="book-popularity" data-level="'+esc(level)+'">'+esc(level)+'</span>':'';
+   a.innerHTML=(rank?'<span class="rank">'+rank+'</span>':'')+'<span class="age">'+esc(m.age_rating||'Livre')+'</span>'+popularity+(m.cover_url?'<img loading="lazy" decoding="async" src="'+esc(m.cover_url)+'" alt="'+esc(m.title)+'">':'')+'<span class="book-info"><span class="book-meta">'+esc(genre)+'</span><span class="book-title">'+esc(m.title)+'</span></span>';
+   a.setAttribute('aria-label',(m.title||'Mangá')+(level?' — nível de popularidade: '+level:''));
    return a
   };
   const render=(track,items,ranked)=>{
    if(!track)return;
    track.replaceChildren();track.setAttribute('aria-busy','false');
-   items.forEach((m,i)=>track.appendChild(makeBook(m,ranked&&i<3?i+1:0)))
+   items.forEach((m,i)=>track.appendChild(makeBook(m,ranked&&i<3?i+1:0,ranked?popularityById.get(m.id):'')))
   };
   render(tracks[0],popular.slice(0,24),true);
   render(tracks[1],recent.slice(0,24),false);
