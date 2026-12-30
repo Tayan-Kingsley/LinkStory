@@ -1,0 +1,109 @@
+/* AT4 Fase 7 — desktop experience.
+   Desktop gets deliberate content widths and page-specific composition.
+   Visual-only layer: existing DOM, routes, forms, events and data flows remain untouched. */
+@media (min-width: 1024px) {
+  body:has(.home-header) main {
+    width:100%!important;
+    padding-top:30px!important;
+    padding-bottom:132px!important;
+  }
+  body:has(.home-header) .catalog,
+  body:has(.home-header) .ranking-entry,
+  body:has(.home-header) #welcomeNewAccount,
+  body:has(.home-header) .creator {
+    width:min(1380px,calc(100% - 88px))!important;
+    max-width:1380px!important;
+  }
+  body:has(.home-header) .track {
+    grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;
+    gap:24px!important;
+  }
+  body:has(.settings-menu) main {
+    width:min(1240px,calc(100% - 88px))!important;
+    padding:44px 0 110px!important;
+  }
+  body:has(.settings-menu) .layout {
+    grid-template-columns:260px minmax(0,1fr)!important;
+    gap:26px!important;
+    margin-top:32px!important;
+  }
+  body:has(.settings-menu) .settings-menu {position:sticky!important;top:28px!important}
+  body:has(.settings-menu) .card {padding:28px!important}
+  body:has(.messages-page-title) main {
+    width:min(920px,calc(100% - 88px))!important;
+    padding:20px 0 130px!important;
+  }
+  body:has(.messages-page-title) .messages-page-title {
+    width:min(920px,calc(100% - 88px))!important;
+    margin:0 auto!important;
+    padding:28px 0 14px!important;
+    text-align:left!important;
+    font-size:27px!important;
+  }
+  body:has(.messages-page-title) .conversation {padding:18px 20px!important}
+  body:has(.chat-page) header.chat-header {height:88px!important;padding-left:max(28px,calc((100vw - 1120px)/2))!important;padding-right:max(28px,calc((100vw - 1120px)/2))!important}
+  body:has(.chat-page) main {width:min(1120px,100%)!important}
+  body:has(.chat-page) .chat-body {padding:34px clamp(22px,5vw,72px) 24px!important;gap:16px!important}
+  body:has(.chat-page) .bubble {max-width:min(70%,680px)!important;padding:16px 20px!important}
+  body:has(.fy-page-title-only) .topbar {max-width:1160px!important}
+  body:has(.fy-page-title-only) main {width:min(1160px,calc(100% - 88px))!important;padding:26px 0 132px!important}
+  body:has(.fy-page-title-only) .tabs {max-width:1160px!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px!important;padding-right:20px!important}
+  body:has(.fy-page-title-only) .composer {width:min(900px,100% - 40px)!important;margin:22px auto 26px!important;padding:20px!important}
+  body:has(.fy-page-title-only) #feedList {width:min(900px,100%)!important;margin-left:auto!important;margin-right:auto!important}
+  body:has(.profile-reordered) main {width:min(1220px,calc(100% - 88px))!important;padding:38px 0 130px!important}
+  body:has(.profile-reordered) .profile-content-tabs,
+  body:has(.profile-reordered) .profile-media-tabs,
+  body:has(.profile-reordered) .profile-content-panel,
+  body:has(.profile-reordered) .profile-tab-panel {width:100%!important}
+  body:has(.profile-reordered) .profile-photo-grid,
+  body:has(.profile-reordered) .profile-video-grid {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+  body:has(.profile-reordered) .profile-content-panel,
+  body:has(.profile-reordered) .profile-tab-panel {margin-top:24px!important}
+  body:has(.wrap) main.wrap {width:min(1320px,calc(100% - 88px))!important;padding:42px 0 130px!important}
+  body:has(.wrap) .layout {grid-template-columns:minmax(0,1.55fr) minmax(320px,.85fr)!important;gap:26px!important;align-items:start!important}
+  body:has(.wrap) .card {padding:28px!important}
+  body:has(.wrap) .mirror {position:sticky!important;top:24px!important}
+  body:has(.creator-feed) main {width:min(1240px,calc(100% - 88px))!important;padding:42px 0 130px!important}
+  body:has(.creator-feed) .intro {align-items:flex-start!important;gap:28px!important}
+  body:has(.creator-feed) .publish-choices {max-width:700px!important}
+  body:has(.creator-feed) .works {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+  body:has(.creator-feed) .creator-feed {margin-top:56px!important}
+  body:has(.manga-view) main {width:min(1180px,calc(100% - 88px))!important;padding:42px 0 130px!important}
+  body:has(.manga-view) .cover-shell {width:360px!important;flex:0 0 360px!important}
+  body:has(.manga-view) .stats,
+  body:has(.manga-view) .block {width:min(940px,100%)!important}
+  body:has(.library-grid) main {width:min(1240px,calc(100% - 88px))!important;padding:36px 0 130px!important}
+  body:has(.library-grid) .library-grid {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
+  body:has(.library-grid) .library-info {padding:16px 17px 18px!important}
+  body:has(.library-grid) .library-info strong {font-size:15px!important}
+  body:has(.pages#pages) main {width:100%!important}
+  body:has(.pages#pages) #pages.pages {width:min(100%,1080px)!important;margin:0 auto!important}
+  body:has(.pages#pages) #pages.pages .reader-page {width:100%!important;max-width:100%!important}
+}
+@media (min-width: 721px) and (max-width: 1023px) {
+  body:has(.home-header) .catalog,
+  body:has(.home-header) .ranking-entry,
+  body:has(.home-header) #welcomeNewAccount,
+  body:has(.home-header) .creator {width:calc(100% - 48px)!important}
+  body:has(.home-header) .track {grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;gap:17px!important}
+  body:has(.settings-menu) main,
+  body:has(.messages-page-title) main,
+  body:has(.profile-reordered) main,
+  body:has(.creator-feed) main,
+  body:has(.library-grid) main {width:calc(100% - 48px)!important}
+  body:has(.settings-menu) .layout {grid-template-columns:220px minmax(0,1fr)!important;gap:18px!important}
+  body:has(.profile-reordered) .profile-photo-grid,
+  body:has(.profile-reordered) .profile-video-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  body:has(.wrap) .layout {grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr)!important}
+  body:has(.library-grid) .library-grid {grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media (hover:hover) and (min-width:721px) {
+  body:has(.home-header) .book,
+  body:has(.library-grid) .library-card,
+  body:has(.creator-feed) .work {transition:box-shadow .18s ease,border-color .18s ease!important}
+}
+@media (prefers-reduced-motion:reduce) {
+  body:has(.home-header) .book,
+  body:has(.library-grid) .library-card,
+  body:has(.creator-feed) .work {transition:none!important}
+}
