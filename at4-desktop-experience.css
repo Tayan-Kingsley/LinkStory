@@ -14,10 +14,18 @@
     width:min(1380px,calc(100% - 88px))!important;
     max-width:1380px!important;
   }
+  body:has(.home-header) .catalog,
+  body:has(.home-header) .ranking-entry,
+  body:has(.home-header) #welcomeNewAccount,
+  body:has(.home-header) .creator {margin-left:auto!important;margin-right:auto!important}
   body:has(.home-header) .track {
+    display:grid!important;
     grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;
+    overflow:visible!important;
+    padding-left:0!important;padding-right:0!important;
     gap:24px!important;
   }
+  body:has(.home-header) .book {min-width:0!important;width:100%!important;height:auto!important;aspect-ratio:2/3!important}
   body:has(.settings-menu) main {
     width:min(1240px,calc(100% - 88px))!important;
     padding:44px 0 110px!important;
@@ -85,7 +93,12 @@
   body:has(.home-header) .ranking-entry,
   body:has(.home-header) #welcomeNewAccount,
   body:has(.home-header) .creator {width:calc(100% - 48px)!important}
-  body:has(.home-header) .track {grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;gap:17px!important}
+  body:has(.home-header) .catalog,
+  body:has(.home-header) .ranking-entry,
+  body:has(.home-header) #welcomeNewAccount,
+  body:has(.home-header) .creator {margin-left:auto!important;margin-right:auto!important}
+  body:has(.home-header) .track {display:grid!important;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;overflow:visible!important;padding-left:0!important;padding-right:0!important;gap:17px!important}
+  body:has(.home-header) .book {min-width:0!important;width:100%!important;height:auto!important;aspect-ratio:2/3!important}
   body:has(.settings-menu) main,
   body:has(.messages-page-title) main,
   body:has(.profile-reordered) main,
