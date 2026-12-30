@@ -76,3 +76,10 @@ body.chat-page .avatar img,body.chat-page .chat-settings-avatar img{
   body.chat-page #sendButton.send{flex-basis:46px!important;width:46px!important;min-width:46px!important;height:46px!important}
 }
 @media(prefers-reduced-motion:reduce){body.chat-page *{scroll-behavior:auto!important;transition:none!important}}
+
+/* AT4.4 — teclado móvel: remove a área segura extra enquanto o teclado está aberto. */
+body.chat-page.chat-keyboard-open .compose-wrap{padding-bottom:6px!important;background:linear-gradient(180deg,transparent,rgba(244,247,252,.96) 28%)!important}
+body.chat-page.chat-keyboard-open .chat-body{scroll-padding-bottom:12px!important}
+body.chat-page.chat-keyboard-open #chatInput{max-height:min(112px,24vh)!important}
+body.chat-page.chat-keyboard-open #chatForm.compose{box-shadow:0 4px 18px rgba(24,53,87,.12)!important}
+@media(max-width:560px){body.chat-page.chat-keyboard-open .compose-wrap{padding:5px 0!important}}
