@@ -25,7 +25,7 @@ main{width:min(1180px,calc(100% - 30px));margin:30px auto 80px}.intro{display:fl
 <section id="dashboard" hidden>
 <div class="metrics" id="metrics">
  <article class="metric"><label>Contas cadastradas</label><strong id="accounts">—</strong><small>Perfis registrados no LinkStory</small></article>
- <article class="metric"><label>Mangás publicados</label><strong id="mangasPublished">—</strong><small>Somente status publicado</small></article>
+ <article class="metric"><label>Mangás publicados</label><strong id="mangasPublished">—</strong><small>Somente status publicado</small></article>\n <article class="metric"><label>Obras em rascunho</label><strong id="drafts">—</strong><small>Não entram na contagem de publicados</small></article>
  <article class="metric"><label>Publicações no Feed</label><strong id="posts">—</strong><small>Publicações ativas, sem Stories ou vídeos</small></article>
  <article class="metric"><label>Stories ativos</label><strong id="stories">—</strong><small>Registros classificados como Story</small></article>
  <article class="metric"><label>Vídeos ativos</label><strong id="videos">—</strong><small>Publicações classificadas como vídeo</small></article>
@@ -50,8 +50,8 @@ main{width:min(1180px,calc(100% - 30px));margin:30px auto 80px}.intro{display:fl
  function setLive(text,ok){$('liveStatus').querySelector('span').textContent=text;$('liveStatus').style.borderColor=ok?'#34483c':'#51443a';$('liveStatus').style.background=ok?'#132019':'#211b14';$('liveStatus').style.color=ok?'#d9e8dc':'#e5d7bf'}
  function bars(target,items){const root=$(target);root.replaceChildren();const max=Math.max(1,...items.map(x=>Number(x.value)||0));items.forEach(item=>{const row=document.createElement('div');row.className='bar-row';const label=document.createElement('span');label.className='bar-label';label.textContent=item.label;const track=document.createElement('div');track.className='bar-track';const fill=document.createElement('div');fill.className='bar-fill';fill.style.width=((Number(item.value)||0)/max*100)+'%';track.append(fill);const value=document.createElement('strong');value.className='bar-value';value.textContent=String(item.value??0);row.append(label,track,value);root.append(row)})}
  function render(data){
-  ['accounts','mangasPublished','posts','stories','videos','reports','verificationPending','recoveriesOpen'].forEach(k=>$(k).textContent=Number(data[k]||0).toLocaleString('pt-BR'));
-  bars('contentBars',[{label:'Mangás',value:data.mangasPublished},{label:'Publicações',value:data.posts},{label:'Stories',value:data.stories},{label:'Vídeos',value:data.videos}]);
+  ['accounts','mangasPublished','drafts','posts','stories','videos','reports','verificationPending','recoveriesOpen'].forEach(k=>$(k).textContent=Number(data[k]||0).toLocaleString('pt-BR'));
+  bars('contentBars',[{label:'Contas',value:data.accounts},{label:'Mangás publicados',value:data.mangasPublished},{label:'Rascunhos',value:data.drafts},{label:'Publicações',value:data.posts},{label:'Stories',value:data.stories},{label:'Vídeos',value:data.videos}]);
   bars('securityBars',[{label:'Denúncias',value:data.reports},{label:'Verificações',value:data.verificationPending},{label:'Recuperações',value:data.recoveriesOpen}]);
   const date=data.updatedAt?new Date(data.updatedAt):new Date();$('updatedAt').textContent='Última leitura: '+date.toLocaleString('pt-BR');
  }
