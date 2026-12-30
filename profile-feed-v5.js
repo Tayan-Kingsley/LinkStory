@@ -76,7 +76,7 @@ body{background-image:radial-gradient(rgba(180,205,255,.12) .65px,transparent .6
 .profile-grid{gap:3px!important}
 .profile-grid-item{background:#0c111b!important}
 .profile-grid-item img,.profile-grid-item video{transition:transform .18s ease,filter .18s ease}
-.profile-grid-item:hover img,.profile-grid-item:hover video{transform:scale(1.025);filter:brightness(1.06)}
+.profile-grid-item:hover img,.profile-grid-item:hover video{transform:none!important;filter:none!important}
 .profile-remove-btn{background:rgba(5,8,13,.88)!important;border-color:rgba(210,225,255,.35)!important}
 .avatar-remove-btn{border-color:rgba(190,215,255,.2)!important;background:#0d1522!important;color:#b7c4d8!important}
 
