@@ -72,7 +72,7 @@ main{width:min(1180px,calc(100% - 30px));margin:30px auto 80px}.intro{display:fl
  }
  let timer;const queueRefresh=()=>{clearTimeout(timer);timer=setTimeout(refresh,350)};
  let channel=db.channel('linkstory-adm-dashboard-live');
- ['profiles','mangas','posts','content_reports','verification_requests','linkstory_recovery_sessions'].forEach(table=>{channel=channel.on('postgres_changes',{event:'*',schema:'public',table},queueRefresh)});
+ channel=channel.on('postgres_changes',{event:'*',schema:'public',table:'linkstory_admin_dashboard_events'},queueRefresh);
  channel.subscribe((status)=>{if(status==='SUBSCRIBED')setLive('AO VIVO',true);else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED')setLive('RECONNECTING',false)});
  const poll=setInterval(refresh,30000);
  window.addEventListener('pagehide',()=>{clearInterval(poll);clearTimeout(timer);db.removeChannel(channel)});
