@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b72e7"><title>Meus rascunhos — LinkStory</title>
+<link rel="stylesheet" href="visual-system.css?v=4"><link rel="stylesheet" href="at3-global.css?v=2">
+<link rel="stylesheet" href="visual-refresh.css?v=2"><link rel="stylesheet" href="mobile.css?v=5">
+<link rel="stylesheet" href="creator-workspace-modernization.css?v=1"><link rel="stylesheet" href="at4-global-experience.css?v=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#14243a;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.top{height:64px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #e1e8f0;background:rgba(255,255,255,.8);backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}
+.back{width:40px;height:40px;display:grid;place-items:center;border:1px solid #e1e8f0;border-radius:12px;background:#fff;font-size:24px;text-decoration:none;color:inherit}
+.logo{font-size:22px;font-weight:950;letter-spacing:-1px;text-decoration:none;color:inherit}.logo b{color:#0b72e7}
+main{width:min(1000px,calc(100% - 28px));margin:34px auto 80px}
+.ey{font-size:10px;font-weight:900;letter-spacing:2px;color:#0b72e7}h1{font-size:clamp(38px,6vw,56px);letter-spacing:-2.8px;margin:8px 0}.sub{color:#75859a;font-size:14px;line-height:1.6;margin:0}
+.notice{margin:22px 0;padding:16px 18px;border:1px solid #dce8f6;border-radius:16px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.6;color:#53677f}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px}.head h2{font-size:23px;margin:5px 0}.count{font-size:12px;color:#73849a}
+.list{display:grid;gap:13px}.draft{display:grid;grid-template-columns:100px minmax(0,1fr);gap:15px;padding:14px;border:1px solid rgba(210,223,238,.9);border-radius:18px;background:rgba(255,255,255,.82);box-shadow:0 9px 26px rgba(20,45,75,.05)}
+.cover{width:100px;aspect-ratio:2/3;overflow:hidden;border-radius:12px;background:#eaf2fb;display:grid;place-items:center;color:#66809b;font-size:12px;text-align:center}.cover img{width:100%;height:100%;object-fit:cover}
+.info{min-width:0}.tag{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#8b6b26}.info h3{font-size:19px;margin:6px 0;overflow-wrap:anywhere}.meta{font-size:12px;color:#75859a;line-height:1.65}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 13px;border:1px solid #d9e4ef;border-radius:11px;background:#fff;color:#176ac1;text-decoration:none;font-size:11px;font-weight:900}.btn.primary{background:#0b72e7;border-color:#0b72e7;color:#fff}
+.empty{padding:44px 20px;text-align:center;border:1px dashed #cbd8e6;border-radius:18px;background:rgba(255,255,255,.7);color:#74849a;font-size:13px}.empty strong{display:block;color:#24374e;font-size:17px;margin-bottom:7px}.empty a{display:inline-flex;margin-top:14px}
+@media(max-width:600px){main{margin-top:24px}.draft{grid-template-columns:76px minmax(0,1fr);gap:11px;padding:11px}.cover{width:76px}.info h3{font-size:16px}.actions .btn{flex:1 1 120px}.notice{padding:14px}}
+html[data-ls-theme="dark"] body{background:#090d13;color:#f0f4fa}html[data-ls-theme="dark"] .top,html[data-ls-theme="dark"] .draft,html[data-ls-theme="dark"] .notice,html[data-ls-theme="dark"] .empty{background:rgba(20,27,37,.88);border-color:#2d3948}html[data-ls-theme="dark"] .back,html[data-ls-theme="dark"] .btn{background:#171f2b;border-color:#344355;color:#e8f0fa}html[data-ls-theme="dark"] .btn.primary{background:#176fc9;border-color:#176fc9;color:#fff}html[data-ls-theme="dark"] .sub,html[data-ls-theme="dark"] .meta,html[data-ls-theme="dark"] .count{color:#a2b0c2}
+</style>
+</head>
+<body>
+<header class="top"><a class="back" href="studio.html" aria-label="Voltar ao Estúdio">‹</a><a class="logo" href="index.html">Link<b>Story</b></a></header>
+<main>
+<span class="ey">ÁREA DO CRIADOR</span><h1>Meus rascunhos.</h1><p class="sub">Obras que ainda não estão publicadas ficam guardadas aqui, privadas e disponíveis para continuar a edição.</p>
+<div class="notice"><strong>Seus arquivos continuam seus.</strong> Um rascunho não aparece como mangá publicado para o público. Capa, páginas e capítulos são preservados enquanto você revisa a obra.</div>
+<div class="head"><div><span class="ey">BIBLIOTECA PRIVADA</span><h2>Obras não publicadas</h2></div><span class="count" id="draftCount">Carregando…</span></div>
+<div class="list" id="draftList"><div class="empty"><strong>Carregando seus rascunhos…</strong></div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script src="manga-db.js"></script>
+<script>
+(async()=>{
+ const box=document.getElementById('draftList'),count=document.getElementById('draftCount');
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{
+  const session=await LinkStoryManga.session();
+  if(!session){location.href='login.html?next='+encodeURIComponent('drafts.html');return}
+  const profile=await LinkStoryManga.currentProfile();
+  if(profile?.role!=='criador'){box.innerHTML='<div class="empty"><strong>Área exclusiva para criadores.</strong>Ative o modo Criador nas configurações para acessar seus rascunhos.</div>';count.textContent='';return}
+  const {data,error}=await linkstorySupabase.from('mangas').select('id,title,description,genres,age_rating,status,cover_url,publication_mode,updated_at').eq('creator_id',session.user.id).neq('status','published').order('updated_at',{ascending:false});
+  if(error)throw error;
+  const rows=data||[];count.textContent=rows.length+' rascunho(s)';
+  if(!rows.length){box.innerHTML='<div class="empty"><strong>Nenhum rascunho por enquanto.</strong>Quando uma obra ficar salva sem publicação, ela aparecerá aqui.<br><a class="btn primary" href="publish.html">Criar uma obra</a></div>';return}
+  box.replaceChildren();
+  rows.forEach(m=>{
+   const card=document.createElement('article');card.className='draft';
+   const cover=document.createElement('a');cover.className='cover';cover.href='editar-manga.html?id='+encodeURIComponent(m.id);
+   if(m.cover_url){const img=document.createElement('img');img.src=m.cover_url;img.alt='Capa de '+(m.title||'rascunho');cover.append(img)}else cover.textContent='Sem capa';
+   const info=document.createElement('div');info.className='info';
+   const tag=document.createElement('span');tag.className='tag';tag.textContent='RASCUNHO PRIVADO';
+   const title=document.createElement('h3');title.textContent=m.title||'Obra sem título';
+   const meta=document.createElement('div');meta.className='meta';meta.textContent=(m.genres||'Gênero não informado')+' · '+(m.publication_mode==='experience'?'Modo Experiência':'Tradicional')+' · Atualizado em '+(m.updated_at?new Date(m.updated_at).toLocaleDateString('pt-BR'):'data indisponível');
+   const desc=document.createElement('div');desc.className='meta';desc.textContent=m.description||'Sem descrição.';
+   const actions=document.createElement('div');actions.className='actions';
+   const edit=document.createElement('a');edit.className='btn primary';edit.href='editar-manga.html?id='+encodeURIComponent(m.id);edit.textContent='Editar obra';
+   const resume=document.createElement('a');resume.className='btn';resume.href='publish.html?manga_id='+encodeURIComponent(m.id);resume.textContent='Continuar publicação';
+   actions.append(edit,resume);info.append(tag,title,meta,desc,actions);card.append(cover,info);box.append(card);
+  });
+ }catch(error){console.error(error);count.textContent='';box.innerHTML='<div class="empty"><strong>Não foi possível carregar seus rascunhos.</strong>Recarregue a página e tente novamente.</div>'}
+})();
+</script><script src="at4-universal-navigation.js?v=1"></script>
+</body></html>
