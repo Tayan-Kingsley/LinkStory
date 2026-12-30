@@ -180,6 +180,7 @@ const buttons=[...document.querySelectorAll('.settings-menu button')],panels=[..
 const db=linkstorySupabase;let currentRole='leitor',currentUser=null,currentProfile=null,preferences={};
 function show(target){buttons.forEach(b=>{const active=b.dataset.target===target;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});panels.forEach(p=>{const active=p.id===target;p.classList.toggle('active',active);p.setAttribute('aria-hidden',String(!active))});history.replaceState(null,'','#'+target);window.scrollTo({top:0,behavior:'smooth'})}
 buttons.forEach(b=>b.onclick=()=>show(b.dataset.target));
+panels.forEach(p=>p.setAttribute('aria-hidden',String(!p.classList.contains('active'))));buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('active'))));
 const roleMessage=document.getElementById('roleMessage');
 function roleNotice(text){roleMessage.textContent=text;roleMessage.style.display='block'}
 function setSwitch(el,on){const active=Boolean(on);el.classList.toggle('on',active);el.setAttribute('aria-pressed',String(active))}
