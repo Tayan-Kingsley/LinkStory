@@ -367,7 +367,7 @@ html[data-ls-theme="dark"] .menu-list a:hover{
 <div class="catalog">
 <section class="shelf" id="popularShelf"><div class="shelf-head"><span class="shelf-heading"><span class="shelf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3Z"/></svg></span><span><h2 class="shelf-title">Mais populares</h2><small class="shelf-subtitle">As histórias que estão conquistando leitores</small></span></span></div><div class="track" id="popularTrack" aria-busy="true"><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div></div></section>
 <section class="shelf" id="recentShelf"><div class="shelf-head"><span class="shelf-heading"><span class="shelf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M5 5h14v14H5z"/></svg></span><span><h2 class="shelf-title">Recém-publicados</h2><small class="shelf-subtitle">Novas histórias para descobrir</small></span></span></div><div class="track" id="recentTrack" aria-busy="true"><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div></div></section>
-<section class="shelf" id="allShelf"><div class="shelf-head"><span class="shelf-heading"><span class="shelf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 17a2.5 2.5 0 0 1 2.5-2.5H20M8 7h8M8 10h6"/></svg></span><span><h2 class="shelf-title">Mais histórias</h2><small class="shelf-subtitle">Explore o catálogo da comunidade</small></span></span></div><div class="track" id="allTrack" aria-busy="true"><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div></div></section>
+<section class="shelf" id="allShelf"><div class="shelf-head"><span class="shelf-heading"><span class="shelf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 17a2.5 2.5 0 0 1 2.5-2.5H20M8 7h8M8 10h6"/></svg></span><span><h2 class="shelf-title">Mais histórias</h2><small class="shelf-subtitle">Sugestões para descobrir novas histórias</small></span></span></div><div class="track" id="allTrack" aria-busy="true"><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div></div></section>
 </div>
 
 </main>
@@ -377,53 +377,112 @@ html[data-ls-theme="dark"] .menu-list a:hover{
 <script defer src="auth.js"></script><script defer src="manga-db.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-(async()=>{
-const welcomeCard=document.getElementById('welcomeNewAccount');try{const profile=await LinkStoryManga.currentProfile();const createdAt=profile?.created_at?new Date(profile.created_at).getTime():NaN;const withinWelcomeWindow=Number.isFinite(createdAt)&&Date.now()>=createdAt&&Date.now()-createdAt<3*24*60*60*1000;if(withinWelcomeWindow)welcomeCard?.classList.add('is-visible')}catch(e){console.warn('Welcome card:',e)}
-const feature=document.getElementById('feature'),shelves=[document.getElementById('popularShelf'),document.getElementById('recentShelf'),document.getElementById('allShelf')],tracks=[document.getElementById('popularTrack'),document.getElementById('recentTrack'),document.getElementById('allTrack')];
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
-let mangas=[];try{mangas=await LinkStoryManga.publishedMangas(200)}catch(e){console.error(e)}
-const searchInput=document.getElementById('searchInput'),searchResults=document.getElementById('searchResults');
-let searchTimer;
-if(searchInput&&!searchInput.dataset.lsSearchBound){
- searchInput.dataset.lsSearchBound='1';
- searchInput.addEventListener('input',()=>{
+ const menu=document.getElementById('menuDialog');
+ const search=document.getElementById('searchDialog');
+ const openMenu=document.getElementById('openMenu');
+ const closeMenu=document.getElementById('closeMenu');
+ const openSearch=document.getElementById('openSearch');
+ const closeSearch=document.getElementById('closeSearch');
+ const searchInput=document.getElementById('searchInput');
+ const searchResults=document.getElementById('searchResults');
+ const shelves=[document.getElementById('popularShelf'),document.getElementById('recentShelf'),document.getElementById('allShelf')];
+ const tracks=[document.getElementById('popularTrack'),document.getElementById('recentTrack'),document.getElementById('allTrack')];
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+ let mangas=[];
+ let catalogReady=false;
+ let searchTimer;
+ const renderSearch=()=>{
+  if(!searchInput||!searchResults)return;
+  const q=searchInput.value.trim().toLocaleLowerCase('pt-BR');
+  searchResults.replaceChildren();
+  if(!q){searchResults.textContent='Digite o nome de um mangá, autor ou gênero.';return}
+  if(!catalogReady){searchResults.textContent='Carregando o catálogo…';return}
+  const filtered=mangas.filter(m=>{
+   const author=m.profiles||{};
+   const fields=[m.title,m.genres,author.display_name,author.username].flatMap(v=>Array.isArray(v)?v:[v||'']);
+   return fields.join(' ').toLocaleLowerCase('pt-BR').includes(q)
+  }).slice(0,12);
+  if(!filtered.length){searchResults.textContent='Nenhum resultado encontrado. Tente outro nome ou gênero.';return}
+  filtered.forEach(m=>{
+   const a=document.createElement('a');
+   a.href='manga.html?id='+encodeURIComponent(m.id);
+   a.className='ls-home-search-result';
+   a.style.cssText='display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #e5eaf0;text-decoration:none;color:inherit;min-height:76px';
+   if(m.cover_url){const img=document.createElement('img');img.src=m.cover_url;img.alt='';img.loading='lazy';img.decoding='async';img.style.cssText='width:46px;height:66px;flex:0 0 46px;object-fit:cover;border-radius:8px;background:#eef2f6';a.append(img)}
+   const copy=document.createElement('span');
+   const title=document.createElement('strong');title.textContent=m.title||'Sem título';title.style.cssText='display:block;font-weight:800;line-height:1.25';
+   const author=document.createElement('small');author.textContent=(m.profiles?.display_name||m.profiles?.username||'Autor não informado')+' · '+(Array.isArray(m.genres)?m.genres.join(', '):(m.genres||'Mangá'));author.style.cssText='display:block;margin-top:5px;color:#718096;font-size:12px;line-height:1.35';
+   copy.append(title,author);a.append(copy);searchResults.append(a)
+  })
+ };
+ if(openMenu&&menu)openMenu.addEventListener('click',()=>menu.showModal());
+ if(closeMenu&&menu)closeMenu.addEventListener('click',()=>menu.close());
+ if(openSearch&&search)openSearch.addEventListener('click',()=>{
+  search.showModal();
+  if(searchInput)searchInput.value='';
+  if(searchResults)searchResults.textContent='Digite o nome de um mangá, autor ou gênero.';
+  setTimeout(()=>searchInput?.focus(),80)
+ });
+ if(closeSearch&&search)closeSearch.addEventListener('click',()=>search.close());
+ if(searchInput)searchInput.addEventListener('input',()=>{
   clearTimeout(searchTimer);
-  searchTimer=setTimeout(()=>{
-   const q=searchInput.value.trim().toLocaleLowerCase('pt-BR');
-   searchResults.replaceChildren();
-   if(!q){searchResults.textContent='Digite o nome de um mangá, autor ou gênero.';return}
-   if(!mangas.length){searchResults.textContent='O catálogo ainda está carregando. Tente novamente em instantes.';return}
-   const filtered=mangas.filter(m=>{
-    const author=m.profiles||{};
-    const fields=[m.title,m.genres,author.display_name,author.username].flatMap(v=>Array.isArray(v)?v:[v||'']);
-    return fields.join(' ').toLocaleLowerCase('pt-BR').includes(q)
-   }).slice(0,12);
-   if(!filtered.length){searchResults.textContent='Nenhum resultado encontrado. Tente outro nome ou gênero.';return}
-   filtered.forEach(m=>{
-    const a=document.createElement('a');a.href='manga.html?id='+encodeURIComponent(m.id);
-    a.style.cssText='display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #dbe5ef;text-decoration:none;color:inherit';
-    if(m.cover_url){const img=document.createElement('img');img.src=m.cover_url;img.alt='';img.loading='lazy';img.style.cssText='width:46px;height:66px;object-fit:cover;border-radius:7px';a.append(img)}
-    const copy=document.createElement('span');
-    const title=document.createElement('strong');title.textContent=m.title||'Sem título';title.style.cssText='display:block;font-weight:800';
-    const author=document.createElement('small');author.textContent=(m.profiles?.display_name||m.profiles?.username||'Autor não informado')+' · '+(Array.isArray(m.genres)?m.genres.join(', '):(m.genres||'Mangá'));author.style.cssText='display:block;margin-top:4px;color:#718096';
-    copy.append(title,author);a.append(copy);searchResults.append(a)
-   })
-  },140)
- })
-}
-if(!mangas.length){shelves.forEach(s=>s.style.display='none')}
-let statsById={};try{statsById=await LinkStoryManga.statsMany(mangas.map(m=>m.id))}catch(e){console.warn('Estatísticas temporariamente indisponíveis:',e)}const stats=mangas.map(m=>({m,s:statsById[m.id]||{likes:0,ratings:0,average:0}}));
-const popular=stats.slice().sort((a,b)=>(b.s.likes||0)-(a.s.likes||0)||(b.s.ratings||0)-(a.s.ratings||0)).map(x=>x.m),recent=mangas.slice().reverse();
-const makeBook=(m,rank)=>{const a=document.createElement('a');a.className='book';a.href='manga.html?id='+encodeURIComponent(m.id);const genre=Array.isArray(m.genres)?m.genres.join(' · '):String(m.genres||'Mangá');a.innerHTML=(rank?'<span class="rank">'+rank+'</span>':'')+'<span class="age">'+esc(m.age_rating||'Livre')+'</span>'+(m.cover_url?'<img loading="lazy" decoding="async" src="'+esc(m.cover_url)+'" alt="'+esc(m.title)+'">':'')+'<span class="book-info"><span class="book-meta">'+esc(genre)+'</span><span class="book-title">'+esc(m.title)+'</span></span>';return a};
-const render=(track,items,ranked)=>{track.replaceChildren();track.setAttribute('aria-busy','false');items.forEach((m,i)=>track.appendChild(makeBook(m,ranked&&i<3?i+1:0)))};
-render(tracks[0],popular,true);render(tracks[1],recent.slice(0,24),false);render(tracks[2],mangas.slice(0,24),false);
-
-})();
-const menu=document.getElementById('menuDialog'),search=document.getElementById('searchDialog');
-document.getElementById('openMenu').onclick=()=>menu.showModal();document.getElementById('closeMenu').onclick=()=>menu.close();document.getElementById('openSearch').onclick=()=>{search.showModal();const input=document.getElementById('searchInput');input.value='';document.getElementById('searchResults').textContent='Digite o nome de um mangá, autor ou gênero.';setTimeout(()=>input.focus(),80)};document.getElementById('closeSearch').onclick=()=>search.close();
-(async()=>{const box=document.getElementById('creatorHomeCta');try{const p=await LinkStoryManga.currentProfile(),mode=localStorage.getItem('linkstory-active-mode')||'leitor';box.hidden=!(p?.role==='criador'&&mode==='criador')}catch{box.hidden=true}})();
+  searchTimer=setTimeout(renderSearch,120)
+ });
+ const loadWelcome=async()=>{
+  const welcomeCard=document.getElementById('welcomeNewAccount');
+  try{
+   const profile=await LinkStoryManga.currentProfile();
+   const createdAt=profile?.created_at?new Date(profile.created_at).getTime():NaN;
+   const withinWelcomeWindow=Number.isFinite(createdAt)&&Date.now()>=createdAt&&Date.now()-createdAt<3*24*60*60*1000;
+   if(withinWelcomeWindow)welcomeCard?.classList.add('is-visible')
+  }catch(e){console.warn('Welcome card:',e)}
+ };
+ const loadCatalog=async()=>{
+  try{mangas=await LinkStoryManga.publishedMangas(200)}catch(e){console.error('Catálogo LinkStory:',e);mangas=[]}
+  catalogReady=true;
+  renderSearch();
+  if(!mangas.length){
+   shelves.forEach(s=>{if(s)s.style.display='none'});
+   return
+  }
+  let statsById={};
+  try{statsById=await LinkStoryManga.statsMany(mangas.map(m=>m.id))}
+  catch(e){console.warn('Estatísticas temporariamente indisponíveis:',e)}
+  const scored=mangas.map(m=>{
+   const s=statsById[m.id]||{likes:0,ratings:0,comments:0,average:0};
+   const score=(Number(s.likes)||0)*3+(Number(s.ratings)||0)*2+(Number(s.comments)||0);
+   return {m,s,score}
+  });
+  const popular=scored.slice().sort((a,b)=>b.score-a.score||(b.s.likes||0)-(a.s.likes||0)||(b.s.ratings||0)-(a.s.ratings||0)).map(x=>x.m);
+  const recent=mangas.slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  const popularIds=new Set(popular.slice(0,12).map(m=>m.id));
+  const recommended=mangas.filter(m=>!popularIds.has(m.id)).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  const makeBook=(m,rank)=>{
+   const a=document.createElement('a');a.className='book';a.href='manga.html?id='+encodeURIComponent(m.id);
+   const genre=Array.isArray(m.genres)?m.genres.join(' · '):String(m.genres||'Mangá');
+   a.innerHTML=(rank?'<span class="rank">'+rank+'</span>':'')+'<span class="age">'+esc(m.age_rating||'Livre')+'</span>'+(m.cover_url?'<img loading="lazy" decoding="async" src="'+esc(m.cover_url)+'" alt="'+esc(m.title)+'">':'')+'<span class="book-info"><span class="book-meta">'+esc(genre)+'</span><span class="book-title">'+esc(m.title)+'</span></span>';
+   return a
+  };
+  const render=(track,items,ranked)=>{
+   if(!track)return;
+   track.replaceChildren();track.setAttribute('aria-busy','false');
+   items.forEach((m,i)=>track.appendChild(makeBook(m,ranked&&i<3?i+1:0)))
+  };
+  render(tracks[0],popular.slice(0,24),true);
+  render(tracks[1],recent.slice(0,24),false);
+  render(tracks[2],recommended.slice(0,24),false);
+ };
+ loadWelcome();
+ loadCatalog();
+ const creatorBox=document.getElementById('creatorHomeCta');
+ if(creatorBox){
+  (async()=>{
+   try{const p=await LinkStoryManga.currentProfile(),mode=localStorage.getItem('linkstory-active-mode')||'leitor';creatorBox.hidden=!(p?.role==='criador'&&mode==='criador')}
+   catch{creatorBox.hidden=true}
+  })()
+ }
 });
-</script>
+</script>>
 
 
 <script>
