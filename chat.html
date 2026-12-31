@@ -63,7 +63,7 @@
   target.replaceChildren();
   const raw=p?.avatar_url||p?.user_metadata?.avatar_url||p?.user_metadata?.picture||'';
   if(raw){
-   let path=String(raw).trim();let src='';if(/^https?:\\/\\//i.test(path))src=path;else if(path.startsWith('/storage/'))src=location.origin+path;else if(path.includes('/storage/v1/object/'))src=path.startsWith('/')?location.origin+path:path;else{while(path.startsWith('/'))path=path.slice(1);const marker='linkstory-media/';const at=path.indexOf(marker);if(at>=0)path=path.slice(at+marker.length);src=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;}
+   let path=String(raw).trim();let src='';if(path.startsWith('http://')||path.startsWith('https://'))src=path;else if(path.startsWith('/storage/'))src=location.origin+path;else if(path.includes('/storage/v1/object/'))src=path.startsWith('/')?location.origin+path:path;else{while(path.startsWith('/'))path=path.slice(1);const marker='linkstory-media/';const at=path.indexOf(marker);if(at>=0)path=path.slice(at+marker.length);src=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;}
    const img=document.createElement('img');img.src=src;img.alt='Foto de perfil';img.decoding='async';
    img.onerror=()=>{target.replaceChildren();target.textContent=(p?.display_name||p?.username||'U').slice(0,1).toUpperCase()};
    target.append(img);
@@ -97,11 +97,11 @@
    $('peerProfileLink').onclick=()=>{paintChatSettings();overlay.hidden=false;document.body.classList.add('chat-settings-open')};
    $('openPeerProfile').onclick=()=>{if(peerProfile?.id)location.href='public-profile.html?id='+encodeURIComponent(peerProfile.id)};
    const colorKey='ls-chat-colors:'+user.id+':'+conversation;
-   const colorInputs=[['chatSurfaceColor','--bg'],['chatBubbleColor','--blue'],['chatReceivedColor','--card']];
-   function loadChatColors(){let saved={};try{saved=JSON.parse(localStorage.getItem(colorKey)||'{}')}catch{};colorInputs.forEach(([id,key])=>{const value=saved[key];if(value){document.documentElement.style.setProperty(key,value);$(id).value=value}})}
+   const colorInputs=[['chatSurfaceColor','--bg'],['chatBubbleColor','--blue'],['chatReceivedColor','--incoming-bubble']];
+   function loadChatColors(){let saved={};try{saved=JSON.parse(localStorage.getItem(colorKey)||'{}')}catch{};colorInputs.forEach(([id,key])=>{const value=saved[key];if(value){document.body.style.setProperty(key,value);$(id).value=value}})}
    function saveChatColor(id,key,value){document.documentElement.style.setProperty(key,value);let saved={};try{saved=JSON.parse(localStorage.getItem(colorKey)||'{}')}catch{};saved[key]=value;localStorage.setItem(colorKey,JSON.stringify(saved))}
    colorInputs.forEach(([id,key])=>$(id).addEventListener('input',e=>saveChatColor(id,key,e.target.value)));
-   $('resetChatColors').onclick=()=>{localStorage.removeItem(colorKey);colorInputs.forEach(([id,key])=>{document.documentElement.style.removeProperty(key);$(id).value=key==='--blue'?'#087cf5':key==='--card'?'#ffffff':'#f7f7f8'})};
+   $('resetChatColors').onclick=()=>{localStorage.removeItem(colorKey);colorInputs.forEach(([id,key])=>{document.body.style.removeProperty(key);$(id).value=key==='--blue'?'#087cf5':key==='--card'?'#ffffff':'#f7f7f8'})};
    loadChatColors();
    $('closeChatSettings').onclick=close;
    overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
