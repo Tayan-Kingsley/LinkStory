@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="visual-system.css?v=4">
 <link rel="stylesheet" href="at3-global.css?v=2"><link rel="stylesheet" href="visual-refresh.css?v=2">
 <link rel="stylesheet" href="at4-global-experience.css?v=1">
-<link rel="stylesheet" href="at4.1-experience.css?v=1"><link rel="stylesheet" href="at4-chat-personalization.css?v=8"></head><body class="chat-page">
+<link rel="stylesheet" href="at4.1-experience.css?v=1"><link rel="stylesheet" href="at4-chat-personalization.css?v=9"></head><body class="chat-page">
 <header class="chat-header"><a class="back" id="backToMessages" href="messages.html" aria-label="Voltar às mensagens">‹</a><button class="peer-link" id="peerProfileLink" type="button" aria-label="Abrir perfil e opções da conversa"><div class="avatar" id="avatar">L</div><span class="who"><strong id="name">Conversa</strong><small id="handle">@LinkStory</small></span></button><button class="chat-more" id="chatMoreButton" type="button" aria-label="Mais opções da conversa" title="Mais opções">⋮</button></header>
 <main><div class="chat-body" id="chatBody" role="log" aria-live="polite" aria-relevant="additions text"><div class="inspiration"><div class="spark">✦</div><strong>Histórias também começam com uma conversa.</strong><p>Um incentivo simples pode mudar o dia de alguém.</p></div></div>
 <div class="compose-wrap"><div class="emoji-panel" id="emojiPanel" hidden aria-label="Escolher emoji"><button type="button" data-emoji="😀">😀</button><button type="button" data-emoji="😂">😂</button><button type="button" data-emoji="🥹">🥹</button><button type="button" data-emoji="😍">😍</button><button type="button" data-emoji="❤️">❤️</button><button type="button" data-emoji="🔥">🔥</button><button type="button" data-emoji="👏">👏</button><button type="button" data-emoji="👍">👍</button><button type="button" data-emoji="🙏">🙏</button><button type="button" data-emoji="😭">😭</button><button type="button" data-emoji="✨">✨</button><button type="button" data-emoji="🎉">🎉</button><button type="button" data-emoji="😊">😊</button><button type="button" data-emoji="😎">😎</button><button type="button" data-emoji="🤝">🤝</button><button type="button" data-emoji="💙">💙</button></div><form class="compose" id="chatForm" aria-label="Enviar mensagem"><button class="compose-tool" id="chatAttachButton" type="button" aria-label="Opções da conversa" title="Opções">＋</button><button class="compose-tool" id="chatEmojiButton" type="button" aria-label="Escolher emoji" title="Emoji">☺</button><textarea id="chatInput" rows="1" maxlength="5000" aria-label="Escreva uma mensagem" placeholder="Escreva uma mensagem…" disabled></textarea><button class="send" id="sendButton" aria-label="Enviar mensagem" disabled>Enviar</button></form><div class="status" id="status" role="status"></div></div></main>
@@ -53,17 +53,7 @@
   input.value=input.value.slice(0,start)+emoji+input.value.slice(end);input.focus();input.setSelectionRange(start+emoji.length,start+emoji.length);emojiPanel.hidden=true;
  });
  $('chatAttachButton').onclick=()=>{emojiPanel.hidden=true;paintChatSettings();$('chatSettingsOverlay').hidden=false;document.body.classList.add('chat-settings-open')};
- $('chatMoreButton').onclick=()=>{$('chatAttachButton').click()};
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- let voiceRecognition=null;
- if(SpeechRecognition){
-  voiceRecognition=new SpeechRecognition();voiceRecognition.lang='pt-BR';voiceRecognition.interimResults=true;voiceRecognition.continuous=false;
-  voiceRecognition.onresult=event=>{let transcript='';for(let i=event.resultIndex;i<event.results.length;i++)transcript+=event.results[i][0].transcript;$('chatInput').value=($('chatInput').value+' '+transcript).trim();$('chatInput').dispatchEvent(new Event('input',{bubbles:true}))};
-  voiceRecognition.onend=()=>{$('chatVoiceButton').setAttribute('aria-pressed','false');$('chatVoiceButton').style.color=''};
-  voiceRecognition.onerror=()=>setStatus('Não foi possível usar o ditado por voz neste navegador.');
- }
- $('chatVoiceButton').onclick=()=>{if(!voiceRecognition){setStatus('Ditado por voz não é compatível com este navegador.');return}try{$('chatVoiceButton').setAttribute('aria-pressed','true');$('chatVoiceButton').style.color='#087cf0';voiceRecognition.start()}catch(e){setStatus('O ditado por voz já está ativo.')}};
- 
+ $('chatMoreButton').onclick=()=>{$('chatAttachButton').click()};\n 
  const friendId=new URLSearchParams(location.search).get('friend');
  const clock=v=>new Date(v).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  function setStatus(v){$('status').textContent=v}
