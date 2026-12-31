@@ -112,3 +112,14 @@ body.chat-page .inspiration p{color:var(--muted)}
   .chat-settings-overlay{align-items:flex-end;padding:0}
   .chat-settings-panel{width:100%;max-height:91svh;padding-bottom:calc(20px + env(safe-area-inset-bottom));border-radius:27px 27px 0 0}
 }
+
+/* Reforço: vence os estilos antigos de outros arquivos */
+html body.chat-page{background:var(--bg)!important}
+html body.chat-page>main,html body.chat-page .chat-body{background:transparent!important;border:0!important;box-shadow:none!important}
+html body.chat-page .compose-wrap{height:auto!important;min-height:0!important;padding:0!important;margin:4px auto calc(env(safe-area-inset-bottom) + 8px)!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body.chat-page .compose-wrap::before,html body.chat-page .compose-wrap::after,html body.chat-page #chatForm.compose::before,html body.chat-page #chatForm.compose::after{display:none!important}
+html body.chat-page #chatForm.compose{display:flex!important;align-items:flex-end!important;gap:8px!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html body.chat-page .compose-tool{flex:0 0 44px!important;width:44px!important;height:56px!important;min-height:56px!important;margin:0 -8px 0 0!important;background:var(--card)!important;border:0!important}
+html body.chat-page #chatInput{flex:1 1 0!important;width:0!important;min-width:0!important;height:56px!important;min-height:56px!important;max-height:110px!important;margin:0!important;padding:17px 10px!important;font-size:16px!important;line-height:22px!important;background:var(--card)!important;border:0!important;border-radius:0 28px 28px 0!important;box-shadow:none!important}
+html body.chat-page #chatInput::placeholder{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body.chat-page #sendButton.send{flex:0 0 56px!important;width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important;max-height:56px!important;padding:0!important;border-radius:50%!important;background:#087cf5!important;transform:none!important}
