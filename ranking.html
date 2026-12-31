@@ -151,11 +151,11 @@ const addAvatar=(container,person,nameText)=>{
    const row=document.createElement('div');row.className='board-row';
    const place=document.createElement('div');place.className='rank-number';place.textContent=person.rank_position+'º';
    const nameText=person.display_name||person.username||'Leitor';
-   addAvatar(row,person,nameText);
+   row.append(place);addAvatar(row,person,nameText);
    const name=document.createElement('div');name.className='reader-name';name.textContent=nameText;
    const score=document.createElement('div');score.className='score-pill';score.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
    score.append(document.createTextNode(Number(person.chapters_read||0).toLocaleString('pt-BR')+' pts'));
-   row.append(place,name,score);board.append(row);
+   row.append(name,score);board.append(row);
   });
   if(rows.length<=3)board.innerHTML=state('Os três primeiros já estão em destaque. Ainda não há outras posições neste mês.');
  }catch(error){console.error('Pontos corridos:',error);podium.innerHTML=state('Não foi possível carregar a classificação agora.');board.innerHTML=state('Tente novamente mais tarde.');readerCount.textContent='Indisponível'}
