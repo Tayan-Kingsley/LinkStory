@@ -22,12 +22,14 @@
       <button id="saveChatNickname" type="button">Salvar</button>
       <button id="cancelChatNickname" type="button">Cancelar</button>
     </div>
+    <button class="chat-settings-row" id="openPeerProfile" type="button"><span class="chat-settings-row-icon" aria-hidden="true">◎</span><span class="chat-settings-row-copy"><strong>Ver perfil</strong><small>Abrir o perfil desta pessoa</small></span><span class="chat-settings-row-arrow" aria-hidden="true">›</span></button>
     <button class="chat-settings-row" id="chooseChatBackground" type="button">
       <span class="chat-settings-row-icon" aria-hidden="true">▧</span>
       <span class="chat-settings-row-copy"><strong>Foto de fundo</strong><small>Personalize o visual desta conversa</small></span>
       <span class="chat-settings-row-arrow" aria-hidden="true">›</span>
     </button>
     <input id="chatBackgroundFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+    <div class="chat-color-settings"><strong>Personalizar cores</strong><small>Escolha uma cor para o chat ou para suas mensagens.</small><div class="chat-color-actions"><label>Fundo do chat <input id="chatSurfaceColor" type="color" value="#f7f7f8"></label><label>Balões enviados <input id="chatBubbleColor" type="color" value="#087cf5"></label><label>Balões recebidos <input id="chatReceivedColor" type="color" value="#ffffff"></label></div><button id="resetChatColors" type="button">Restaurar cores originais</button></div>
     <button class="chat-settings-remove-bg" id="removeChatBackground" type="button" hidden>Remover foto de fundo</button>
     <div class="chat-settings-danger">
       <button class="danger" id="blockChatButton" type="button">Bloquear chat</button>
@@ -93,6 +95,14 @@
    const overlay=$('chatSettingsOverlay');
    const close=()=>{overlay.hidden=true;document.body.classList.remove('chat-settings-open')};
    $('peerProfileLink').onclick=()=>{paintChatSettings();overlay.hidden=false;document.body.classList.add('chat-settings-open')};
+   $('openPeerProfile').onclick=()=>{if(peerProfile?.id)location.href='public-profile.html?id='+encodeURIComponent(peerProfile.id)};
+   const colorKey='ls-chat-colors:'+user.id+':'+conversation;
+   const colorInputs=[['chatSurfaceColor','--bg'],['chatBubbleColor','--blue'],['chatReceivedColor','--card']];
+   function loadChatColors(){let saved={};try{saved=JSON.parse(localStorage.getItem(colorKey)||'{}')}catch{};colorInputs.forEach(([id,key])=>{const value=saved[key];if(value){document.documentElement.style.setProperty(key,value);$(id).value=value}})}
+   function saveChatColor(id,key,value){document.documentElement.style.setProperty(key,value);let saved={};try{saved=JSON.parse(localStorage.getItem(colorKey)||'{}')}catch{};saved[key]=value;localStorage.setItem(colorKey,JSON.stringify(saved))}
+   colorInputs.forEach(([id,key])=>$(id).addEventListener('input',e=>saveChatColor(id,key,e.target.value)));
+   $('resetChatColors').onclick=()=>{localStorage.removeItem(colorKey);colorInputs.forEach(([id,key])=>{document.documentElement.style.removeProperty(key);$(id).value=key==='--blue'?'#087cf5':key==='--card'?'#ffffff':'#f7f7f8'})};
+   loadChatColors();
    $('closeChatSettings').onclick=close;
    overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
@@ -226,6 +236,6 @@
  const s=await db.auth.getSession();user=s.data.session?.user;if(!user){location.href='login.html?next='+encodeURIComponent('chat.html?friend='+friendId);return}
  if(!friendId){setStatus('Escolha uma pessoa para conversar.');return}
  const p=await db.from('profiles').select('id,username,display_name,avatar_url,verification_type').eq('id',friendId).maybeSingle();if(p.error)throw p.error;if(!p.data)throw new Error('Pessoa não encontrada.');peerProfile=p.data;paintChatSettings();if(window.LinkStoryVerification)LinkStoryVerification.decorate($('name'),p.data.verification_type);
- const c=await db.rpc('create_or_get_direct_conversation',{p_friend_id:friendId});if(c.error)throw c.error;conversation=c.data;try{await loadChatPreferences()}catch(prefError){setStatus(prefError.message||'Personalização indisponível no momento.')}bindChatSettings();$('chatInput').disabled=false;$('sendButton').disabled=false;await loadMessages();poll=setInterval(loadMessages,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadMessages()});window.addEventListener('beforeunload',()=>clearInterval(poll));
+ const c=await db.rpc('create_or_get_direct_conversation',{p_friend_id:friendId});if(c.error)throw c.error;conversation=c.data;try{await loadChatPreferences()}catch(prefError){setStatus(prefError.message||'Personalização indisponível no momento.')}bindChatSettings();$('chatInput').disabled=false;$('sendButton').disabled=false;await loadMessages();poll=setInterval(loadMessages,5000);const realtime=db.channel('direct-chat-'+conversation).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'conversation_id=eq.'+conversation},()=>loadMessages()).subscribe();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadMessages()});window.addEventListener('beforeunload',()=>{clearInterval(poll);db.removeChannel(realtime)});
 })().catch(e=>{document.getElementById('status').textContent=e.message||'Não foi possível abrir a conversa.'});
 </script><script src="at4-universal-navigation.js?v=1"></script><script src="at4.1-experience.js?v=1"></script></body></html>
