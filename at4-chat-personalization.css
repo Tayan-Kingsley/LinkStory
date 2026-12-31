@@ -256,3 +256,7 @@ body.chat-page #chatVoiceButton .chat-voice-icon{
 body.chat-page #chatVoiceButton[aria-pressed="true"]{
   color:#087cf0!important;background:rgba(8,124,240,.10)!important;
 }
+
+
+/* O chat não oferece envio de áudio; não exibir controle de ditado. */
+body.chat-page #chatVoiceButton{display:none!important}
