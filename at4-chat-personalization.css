@@ -233,3 +233,12 @@ body.chat-page.chat-keyboard-open .compose-wrap{margin-bottom:8px!important}
   }
   body.chat-page .status{margin:2px 6px 0!important}
 }
+
+
+/* Campo de texto: 20 px de altura, centralizado no eixo vertical da barra. */
+body.chat-page #chatForm.compose{align-items:center!important}
+body.chat-page #chatInput{
+  height:20px!important;min-height:20px!important;max-height:20px!important;
+  align-self:center!important;margin-top:0!important;margin-bottom:0!important;
+  padding:0 9px!important;line-height:20px!important;
+}
