@@ -75,7 +75,7 @@
     }else if(msg.type==='apply'&&selected){
       remember();
       const patch=msg.patch||{};
-      if(typeof patch.text==='string'){
+      if(typeof patch.text==='string'&&selected.children.length===0){
         if(['IMG','INPUT','TEXTAREA','VIDEO','AUDIO'].includes(selected.tagName))selected.setAttribute('aria-label',patch.text);
         else selected.textContent=patch.text;
       }
