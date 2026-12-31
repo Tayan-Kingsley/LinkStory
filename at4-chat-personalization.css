@@ -123,3 +123,10 @@ html body.chat-page .compose-tool{flex:0 0 44px!important;width:44px!important;h
 html body.chat-page #chatInput{flex:1 1 0!important;width:0!important;min-width:0!important;height:56px!important;min-height:56px!important;max-height:110px!important;margin:0!important;padding:17px 10px!important;font-size:16px!important;line-height:22px!important;background:var(--card)!important;border:0!important;border-radius:0 28px 28px 0!important;box-shadow:none!important}
 html body.chat-page #chatInput::placeholder{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 html body.chat-page #sendButton.send{flex:0 0 56px!important;width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important;max-height:56px!important;padding:0!important;border-radius:50%!important;background:#087cf5!important;transform:none!important}
+
+/* Ajuste: barra em uma peça só e desenhos menores */
+html body.chat-page::before{background-size:130px 130px!important}
+html body.chat-page #chatForm.compose{position:relative!important;gap:0!important;padding:0 64px 0 0!important}
+html body.chat-page #chatForm.compose::before{content:""!important;display:block!important;position:absolute!important;left:0;right:64px;top:0;bottom:0;background:var(--card);border-radius:28px;box-shadow:0 4px 18px #0f172a14}
+html body.chat-page .compose-tool,html body.chat-page #chatInput{position:relative!important;z-index:1!important;background:transparent!important;box-shadow:none!important;border:0!important;margin:0!important}
+html body.chat-page #sendButton.send{position:absolute!important;right:0!important;bottom:0!important}
