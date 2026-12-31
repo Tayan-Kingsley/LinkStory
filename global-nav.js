@@ -1,4 +1,7 @@
 (()=>{
+
+  /* Ponte temporária do LinkStory Design Studio: ativa somente quando a página está dentro do editor privado. */
+  if(window.parent!==window&&!document.getElementById('lsDesignerBridgeScript')){const bridge=document.createElement('script');bridge.id='lsDesignerBridgeScript';bridge.src='designer-bridge.js?v=1';document.head.appendChild(bridge);}
   /* AT4: instalação do LinkStory temporariamente desativada em Android, iOS e desktop. */
   (()=>{
     const disableInstall=()=>{
