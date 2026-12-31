@@ -55,7 +55,7 @@
   input.value=input.value.slice(0,start)+emoji+input.value.slice(end);input.focus();input.setSelectionRange(start+emoji.length,start+emoji.length);emojiPanel.hidden=true;
  });
  $('chatAttachButton').onclick=()=>{emojiPanel.hidden=true;paintChatSettings();$('chatSettingsOverlay').hidden=false;document.body.classList.add('chat-settings-open')};
- \n 
+ 
  const friendId=new URLSearchParams(location.search).get('friend');
  const clock=v=>new Date(v).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  function setStatus(v){$('status').textContent=v}
@@ -63,7 +63,7 @@
   target.replaceChildren();
   const raw=p?.avatar_url||p?.user_metadata?.avatar_url||p?.user_metadata?.picture||'';
   if(raw){
-   let path=String(raw);while(path.startsWith('/'))path=path.slice(1);const src=path.startsWith('http://')||path.startsWith('https://')?path:db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;
+   let path=String(raw).trim();let src='';if(/^https?:\\/\\//i.test(path))src=path;else if(path.startsWith('/storage/'))src=location.origin+path;else if(path.includes('/storage/v1/object/'))src=path.startsWith('/')?location.origin+path:path;else{while(path.startsWith('/'))path=path.slice(1);const marker='linkstory-media/';const at=path.indexOf(marker);if(at>=0)path=path.slice(at+marker.length);src=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;}
    const img=document.createElement('img');img.src=src;img.alt='Foto de perfil';img.decoding='async';
    img.onerror=()=>{target.replaceChildren();target.textContent=(p?.display_name||p?.username||'U').slice(0,1).toUpperCase()};
    target.append(img);
@@ -159,7 +159,6 @@
     lastMessageSignature='';await loadMessages();close();
    };
   }
- function inspiration(){const box=document.createElement('div');box.className='inspiration';box.innerHTML='<div class="spark">✦</div><strong>Que tal começar com algo positivo?</strong><p>Escolha uma mensagem para enviar e deixe a conversa começar com boas energias.</p><button type="button" data-text="Oi! Como está seu dia?">Perguntar como está</button><button type="button" data-text="Continue criando. Sua história merece ser vista!">Incentivar a criar</button><button type="button" data-text="Passei aqui para desejar um ótimo dia!">Desejar um bom dia</button>';box.querySelectorAll('[data-text]').forEach(b=>b.onclick=()=>{$('chatInput').value=b.dataset.text;$('chatInput').focus()});return box}
  function closeMessageMenus(except){document.querySelectorAll('.message-actions-menu').forEach(m=>{if(m!==except)m.remove()})}
  async function loadSharedPostPreview(postId,card){
   try{
@@ -227,7 +226,7 @@
    if(signature===lastMessageSignature){setStatus('');return}
    lastMessageSignature=signature;
    const box=$('chatBody'),bottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
-   box.replaceChildren();if(!rows.length)box.append(inspiration());else rows.forEach(m=>renderMessage(m,box));
+   box.replaceChildren();rows.forEach(m=>renderMessage(m,box));
    if(bottom)box.scrollTop=box.scrollHeight;setStatus('');
   }catch(e){setStatus(e.message||'Não foi possível atualizar as mensagens.')}
   finally{loadingMessages=false}
