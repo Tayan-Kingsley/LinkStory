@@ -10,102 +10,137 @@
 <link rel="stylesheet" href="at3-global.css?v=2">
 <link rel="stylesheet" href="visual-refresh.css?v=2">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f4f7fc;color:#17263a;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.topbar{height:64px;width:min(920px,calc(100% - 28px));margin:12px auto 0;padding:0 14px;display:flex;align-items:center;gap:12px;border:1px solid rgba(220,230,242,.85);border-radius:19px;background:rgba(255,255,255,.76);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:0 10px 30px rgba(16,32,51,.08);position:sticky;top:10px;z-index:10}
-.back{width:38px;height:38px;display:grid;place-items:center;border:1px solid #e2eaf3;border-radius:12px;background:rgba(255,255,255,.8);font-size:23px;color:#40536b;text-decoration:none}
-.logo{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center}.logo img{width:120px;height:40px;object-fit:contain}
-main{width:min(760px,calc(100% - 28px));margin:34px auto 80px}.eyebrow{color:#1769d2;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
-h1{margin:7px 0 5px;font-size:clamp(30px,6vw,42px);letter-spacing:-1.8px}.subtitle{margin:0;color:#78889d;font-size:13px;line-height:1.6}
-.month-label{margin:25px 0 12px;color:#78889d;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-.board{overflow:hidden;border:1px solid rgba(220,230,242,.9);border-radius:20px;background:rgba(255,255,255,.8);box-shadow:0 12px 34px rgba(16,32,51,.06);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.row{display:grid;grid-template-columns:52px minmax(0,1fr) 92px;align-items:center;gap:12px;padding:15px 17px;border-bottom:1px solid #e9eef5;min-height:68px}.row:last-child{border-bottom:0}
-.place{font-size:15px;font-weight:900;color:#1769d2;text-align:center}.person{min-width:0;font-size:14px;font-weight:800;overflow-wrap:anywhere}
-.points{text-align:right;font-size:14px;font-weight:900;color:#172f4d;white-space:nowrap}.points small{display:block;margin-top:3px;color:#8291a4;font-size:9px;font-weight:750;letter-spacing:.8px;text-transform:uppercase}
-.state{padding:28px 18px;text-align:center;color:#78889d;font-size:13px;line-height:1.6}.note{margin:13px 2px 0;color:#8291a4;font-size:11px;line-height:1.55}
-@media(max-width:480px){main{margin-top:26px}.row{grid-template-columns:38px minmax(0,1fr) 76px;padding:14px 12px;gap:9px}.person,.points{font-size:13px}}
-</style>
-<style id="at3-ranking-finish">
-/* AT3 — Pontos corridos: Liquid Glass, somente acabamento visual */
-body{background:radial-gradient(ellipse at 82% 0%,rgba(23,105,210,.09),transparent 38%),linear-gradient(145deg,#f1f5fa,#f8faff 58%,#edf3f9)!important;color:#202a38!important}
-.topbar{top:9px!important;border:1px solid rgba(255,255,255,.92)!important;border-radius:18px!important;background:rgba(255,255,255,.68)!important;-webkit-backdrop-filter:blur(26px) saturate(180%)!important;backdrop-filter:blur(26px) saturate(180%)!important;box-shadow:0 12px 32px rgba(16,32,51,.075),inset 0 1px 0 #fff!important}
-.back{border-color:rgba(177,192,210,.4)!important;background:rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 0 #fff}
-main{margin-top:35px!important}
-h1{letter-spacing:-2px!important}
-.subtitle{max-width:560px!important;line-height:1.7!important}
-.month-label{margin-top:27px!important;color:#66788e!important}
-.board{border:1px solid rgba(255,255,255,.94)!important;border-radius:21px!important;background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(255,255,255,.62))!important;box-shadow:0 14px 36px rgba(16,32,51,.065),inset 0 1px 0 #fff!important;-webkit-backdrop-filter:blur(22px) saturate(170%)!important;backdrop-filter:blur(22px) saturate(170%)!important}
-.board .row{min-height:72px!important;padding:16px 18px!important;border-bottom-color:rgba(130,150,175,.17)!important;transition:background .18s ease}
-.board .row:hover{background:rgba(235,244,255,.48)}
-.board .row:first-child .place{color:#0c72df}
-.place{font-variant-numeric:tabular-nums}
-.person{letter-spacing:-.15px}
-.points{font-variant-numeric:tabular-nums}
-.points small{letter-spacing:1px}
-.state{padding:34px 20px!important;line-height:1.7!important}
-.note{margin-top:15px!important;line-height:1.7!important}
-@media(max-width:480px){main{margin-top:27px!important}.topbar{top:7px!important;height:60px!important}.board{border-radius:18px!important}.board .row{min-height:66px!important;padding:14px 12px!important}}
-@media(prefers-reduced-motion:reduce){.board .row{transition:none!important}}
-html[data-ls-theme="dark"] body{background:radial-gradient(ellipse at 82% 0%,rgba(32,126,235,.16),transparent 38%),linear-gradient(145deg,#151a22,#202733 58%,#171d26)!important;color:#f2f5f9!important}
-html[data-ls-theme="dark"] .topbar,html[data-ls-theme="dark"] .board{border-color:rgba(255,255,255,.13)!important;background:linear-gradient(145deg,rgba(48,58,72,.9),rgba(29,36,47,.84))!important;box-shadow:0 14px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08)!important}
-html[data-ls-theme="dark"] .back{color:#dce8f8!important;background:rgba(19,26,36,.7)!important;border-color:rgba(255,255,255,.13)!important}
-html[data-ls-theme="dark"] h1,html[data-ls-theme="dark"] .person,html[data-ls-theme="dark"] .points{color:#f1f5fa!important}
-html[data-ls-theme="dark"] .subtitle,html[data-ls-theme="dark"] .month-label,html[data-ls-theme="dark"] .note,html[data-ls-theme="dark"] .state{color:#aebccd!important}
-html[data-ls-theme="dark"] .board .row{border-bottom-color:rgba(255,255,255,.1)!important}
-html[data-ls-theme="dark"] .board .row:hover{background:rgba(95,145,205,.1)!important}
-html[data-ls-theme="dark"] .points small{color:#9eafc3!important}
-</style>
-
-<style id="at4-ranking-header-modern-v2">
-/* Corrige o botão de voltar que herdava posicionamento global e cobria o título. */
-body .topbar{
- position:relative!important;top:auto!important;left:auto!important;right:auto!important;
- display:flex!important;align-items:center!important;justify-content:space-between!important;
- width:min(920px,calc(100% - 28px))!important;height:66px!important;
- margin:12px auto 0!important;padding:0 15px!important;gap:12px!important;
+:root{color-scheme:light;--ink:#17283e;--muted:#75869b;--blue:#1478e8;--line:#e4ebf4;--surface:#fff;--soft:#f3f7fc}
+*{box-sizing:border-box}
+html{min-height:100%;background:#f3f6fb}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 85% 0%,rgba(43,130,231,.12),transparent 34%),linear-gradient(155deg,#f4f7fc 0%,#edf3fa 100%);padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.topbar{position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;width:min(960px,calc(100% - 32px))!important;height:64px!important;margin:12px auto 0!important;padding:0 14px!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:20px!important;background:rgba(255,255,255,.78)!important;box-shadow:0 10px 28px rgba(25,48,79,.07),inset 0 1px 0 #fff!important;backdrop-filter:blur(22px) saturate(160%)!important;-webkit-backdrop-filter:blur(22px) saturate(160%)!important;z-index:5!important}
+.topbar>.back{position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;width:40px!important;height:40px!important;flex:0 0 40px!important;margin:0!important;border:1px solid #e2eaf3!important;border-radius:14px!important;background:#f7faff!important;color:#4e647e!important;font-size:0!important;text-decoration:none!important}
+.topbar>.back:before{content:"";width:19px;height:19px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+.topbar>.logo{position:static!important;left:auto!important;top:auto!important;transform:none!important;margin-left:auto!important;display:flex!important;align-items:center!important}.logo img{width:112px;height:38px;object-fit:contain}
+main{width:min(760px,calc(100% - 32px));margin:27px auto 42px!important;padding:0!important}
+.hero{position:relative;overflow:hidden;padding:24px 22px 21px;border:1px solid rgba(255,255,255,.94);border-radius:27px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(246,250,255,.84));box-shadow:0 15px 38px rgba(25,53,88,.07),inset 0 1px 0 #fff}
+.hero:after{content:"";position:absolute;width:190px;height:190px;right:-65px;top:-95px;border-radius:50%;background:radial-gradient(circle,rgba(31,127,234,.14),transparent 68%);pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#2678d2;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.eyebrow svg{width:17px;height:17px}
+h1{margin:11px 0 7px;font-size:clamp(30px,6.5vw,43px);line-height:1.05;letter-spacing:-1.8px;color:#15283f}
+.subtitle{max-width:540px;margin:0;color:#75869b;font-size:14px;line-height:1.65}
+.period{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 13px;border:1px solid #dce8f7;border-radius:999px;background:#f2f7fe;color:#245783;font-size:12px;font-weight:800}
+.period svg{width:15px;height:15px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 2px 13px}
+.section-head h2{margin:0;color:#263b54;font-size:16px;letter-spacing:-.3px}
+.section-head p{margin:4px 0 0;color:#8796a9;font-size:11px}
+.count{flex:none;padding:6px 10px;border:1px solid #dfe8f2;border-radius:999px;background:rgba(255,255,255,.72);color:#6c7e94;font-size:10px;font-weight:800}
+.podium{display:grid;grid-template-columns:1.08fr 1fr 1fr;align-items:end;gap:10px}
+.podium-card{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:154px;padding:17px 10px 15px;border:1px solid #e2eaf3;border-radius:21px;background:linear-gradient(155deg,#fff,#f6f9fd);box-shadow:0 9px 23px rgba(24,52,85,.055);text-align:center}
+.podium-card.first{min-height:181px;padding-top:20px;border-color:#f0d69b;background:linear-gradient(155deg,#fffdf7,#fff7e7);box-shadow:0 13px 28px rgba(153,111,27,.11)}
+.medal{display:grid;place-items:center;width:34px;height:34px;margin-bottom:9px;border-radius:12px;background:#edf3fb;color:#54708e}
+.first .medal{width:42px;height:42px;background:#fff0c9;color:#a87512}
+.medal svg{width:21px;height:21px}
+.first .medal svg{width:25px;height:25px}
+.rank-label{margin-bottom:7px;color:#8190a3;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.first .rank-label{color:#a87512}
+.podium-name{width:100%;overflow-wrap:anywhere;color:#20354e;font-size:12px;font-weight:850;line-height:1.35}
+.podium-score{margin-top:9px;color:#1478e8;font-size:18px;font-weight:950;font-variant-numeric:tabular-nums}
+.podium-score small{margin-left:3px;color:#7d8da1;font-size:9px;font-weight:800}
+.podium-card.first .podium-score{color:#a87512;font-size:21px}
+.podium-empty{display:none}
+.board{overflow:hidden;border:1px solid rgba(255,255,255,.96);border-radius:23px;background:rgba(255,255,255,.82);box-shadow:0 12px 30px rgba(24,52,85,.055);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.board-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:70px;padding:13px 16px;border-bottom:1px solid #eaf0f6}
+.board-row:last-child{border-bottom:0}
+.rank-number{display:grid;place-items:center;width:34px;height:34px;border:1px solid #e2eaf3;border-radius:12px;background:#f5f8fc;color:#71839a;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums}
+.reader-name{min-width:0;overflow-wrap:anywhere;color:#263b54;font-size:13px;font-weight:800}
+.score-pill{display:flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid #dce9f8;border-radius:12px;background:#f1f7ff;color:#176fc8;font-size:12px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score-pill svg{width:14px;height:14px}
+.note{display:flex;align-items:flex-start;gap:10px;margin:15px 3px 0;padding:13px 14px;border:1px solid #e1eaf4;border-radius:16px;background:rgba(255,255,255,.58);color:#74869c;font-size:11px;line-height:1.55}
+.note svg{flex:none;width:17px;height:17px;margin-top:1px;color:#4387ce}
+.state{padding:35px 20px;text-align:center;color:#78889d;font-size:13px;line-height:1.7}
+.state-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border:1px solid #e1eaf4;border-radius:16px;background:#f5f8fc;color:#6e88a6}
+.state-icon svg{width:24px;height:24px}
+@media(max-width:520px){
+ main{width:calc(100% - 28px);margin-top:20px!important}
+ .hero{padding:21px 18px 18px;border-radius:23px}
+ h1{font-size:34px}
+ .subtitle{font-size:13px}
+ .section-head{margin-top:23px}
+ .podium{grid-template-columns:1fr 1fr;gap:9px}
+ .podium-card{min-height:145px;padding:14px 8px}
+ .podium-card.first{grid-column:1/-1;min-height:155px;padding:15px 12px}
+ .podium-card.first .medal{margin-bottom:7px}
+ .board-row{grid-template-columns:36px minmax(0,1fr) auto;gap:9px;min-height:65px;padding:11px 12px}
+ .rank-number{width:31px;height:31px;border-radius:10px}
+ .reader-name{font-size:12px}
+ .score-pill{padding:7px 8px;font-size:11px}
 }
-body .topbar>.back{
- position:relative!important;inset:auto!important;top:auto!important;left:auto!important;
- display:grid!important;place-items:center!important;flex:0 0 42px!important;
- width:42px!important;height:42px!important;margin:0!important;
- border:1px solid #dce6f1!important;border-radius:14px!important;
- background:rgba(255,255,255,.86)!important;color:#52677f!important;
- font-size:0!important;text-decoration:none!important;box-shadow:0 3px 10px rgba(22,48,79,.05)!important;
-}
-body .topbar>.back::before{content:"";width:19px;height:19px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
-body .topbar>.logo{position:static!important;left:auto!important;top:auto!important;transform:none!important;margin-left:auto!important;display:flex!important;align-items:center!important}
-body main{margin:34px auto 80px!important;padding:0!important}
-@media(max-width:480px){body .topbar{width:calc(100% - 24px)!important;margin:9px auto 0!important;height:62px!important;padding:0 11px!important}body main{width:calc(100% - 28px)!important;margin:26px auto 90px!important}body h1{margin-top:9px!important}}
+@media(prefers-reduced-motion:no-preference){.podium-card,.board-row{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}.podium-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(24,52,85,.09)}.board-row:hover{background:#f8fbff}}
+html[data-ls-theme="dark"]{color-scheme:dark;background:#111a27}
+html[data-ls-theme="dark"] body{background:radial-gradient(ellipse at 85% 0%,rgba(43,130,231,.14),transparent 34%),linear-gradient(155deg,#121c2a,#192536)!important;color:#edf4fc!important}
+html[data-ls-theme="dark"] .hero,html[data-ls-theme="dark"] .board{border-color:#35475d!important;background:linear-gradient(145deg,rgba(34,49,68,.96),rgba(24,36,52,.94))!important;box-shadow:0 14px 35px rgba(0,0,0,.2)!important}
+html[data-ls-theme="dark"] h1,html[data-ls-theme="dark"] .section-head h2,html[data-ls-theme="dark"] .reader-name,html[data-ls-theme="dark"] .podium-name{color:#edf4fc!important}
+html[data-ls-theme="dark"] .subtitle,html[data-ls-theme="dark"] .section-head p,html[data-ls-theme="dark"] .note{color:#a9b9cb!important}
+html[data-ls-theme="dark"] .period,html[data-ls-theme="dark"] .count,html[data-ls-theme="dark"] .note{border-color:#354b64!important;background:#1d3046!important;color:#bcd5ef!important}
+html[data-ls-theme="dark"] .podium-card{border-color:#3a4c63!important;background:linear-gradient(155deg,#26384e,#1c2b3e)!important}
+html[data-ls-theme="dark"] .podium-card.first{border-color:#806b43!important;background:linear-gradient(155deg,#3b3428,#292b32)!important}
+html[data-ls-theme="dark"] .medal{background:#30455e;color:#b7cbe2}
+html[data-ls-theme="dark"] .first .medal{background:#59492b;color:#f0cb76}
+html[data-ls-theme="dark"] .board-row{border-bottom-color:#304157!important}
+html[data-ls-theme="dark"] .rank-number{border-color:#3b5068;background:#26394e;color:#b8c8da}
+html[data-ls-theme="dark"] .score-pill{border-color:#315779;background:#1c3b5b;color:#8fc5ff}
+html[data-ls-theme="dark"] .board-row:hover{background:#203249}
+html[data-ls-theme="dark"] .state{color:#a9b9cb}
+@media(prefers-reduced-motion:reduce){.podium-card,.board-row{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="topbar"><a class="back" href="index.html" aria-label="Voltar">‹</a><a class="logo" href="index.html" aria-label="LinkStory"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a></header>
 <main>
- <span class="eyebrow">Comunidade LinkStory</span><h1>Pontos corridos</h1>
- <p class="subtitle">Ranking de leitura do mês. Cada capítulo lido e registrado vale 1 ponto.</p>
- <div class="month-label" id="monthLabel">Classificação do mês</div>
+ <section class="hero" aria-labelledby="pageTitle">
+  <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6v4H9z"/></svg>Comunidade LinkStory</div>
+  <h1 id="pageTitle">Pontos corridos</h1>
+  <p class="subtitle">Cada capítulo lido e registrado vale 1 ponto. Acompanhe quem está no topo da leitura neste mês.</p>
+  <div class="period" id="monthLabel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Classificação do mês</span></div>
+ </section>
+ <div class="section-head"><div><h2>Quem está no topo</h2><p>Os três leitores com mais pontos</p></div><span class="count" id="readerCount">Carregando</span></div>
+ <section class="podium" id="podium" aria-label="Três primeiros colocados"><div class="state">Carregando classificação…</div></section>
+ <div class="section-head"><div><h2>Classificação geral</h2><p>Demais posições do mês</p></div></div>
  <section class="board" id="leaderboard" aria-live="polite"><div class="state">Carregando classificação…</div></section>
- <p class="note">A pontuação é acumulada durante o mês. A classificação reinicia no primeiro dia do mês seguinte.</p>
+ <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>A pontuação é acumulada durante o mês. A classificação reinicia no primeiro dia do mês seguinte. Cada capítulo registrado soma 1 ponto.</span></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script>
 <script>
 (async()=>{
- const db=linkstorySupabase,board=document.getElementById('leaderboard'),monthLabel=document.getElementById('monthLabel'),now=new Date();
- monthLabel.textContent='Classificação de '+new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(now);
+ const db=linkstorySupabase,board=document.getElementById('leaderboard'),podium=document.getElementById('podium'),monthLabel=document.getElementById('monthLabel'),readerCount=document.getElementById('readerCount'),now=new Date();
+ const monthText=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(now);
+ monthLabel.querySelector('span').textContent='Classificação de '+monthText;
+ const medal=(kind)=>kind==='gold'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3Z"/><path d="M8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 13v3M8 21h8M9 16h6v5H9z"/></svg>':kind==='silver'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m9 12-1 9 4-2 4 2-1-9"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>';
+ const state=(message)=>'<div class="state"><div class="state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div>'+message+'</div>';
  try{
   const {data:{session},error:sessionError}=await db.auth.getSession();if(sessionError)throw sessionError;
-  if(!session){board.innerHTML='<div class="state">Entre na sua conta para consultar o ranking de pontos corridos.</div>';return}
+  if(!session){podium.innerHTML=state('Entre na sua conta para consultar o ranking de pontos corridos.');board.innerHTML=state('Sua classificação aparecerá aqui depois do acesso.');readerCount.textContent='Acesso necessário';return}
   const monthStart=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-01';
   const {data,error}=await db.rpc('get_monthly_reader_leaderboard',{p_month:monthStart});if(error)throw error;
-  const rows=data||[];board.replaceChildren();
-  if(!rows.length){board.innerHTML='<div class="state">Ainda não há pontos registrados neste mês. Leia capítulos para entrar na classificação.</div>';return}
-  rows.forEach(person=>{
-   const row=document.createElement('div');row.className='row';
-   const place=document.createElement('div');place.className='place';place.textContent=person.rank_position+'º';
-   const name=document.createElement('div');name.className='person';name.textContent=person.display_name||person.username||'Leitor';
-   const points=document.createElement('div');points.className='points';points.append(document.createTextNode(Number(person.chapters_read||0).toLocaleString('pt-BR')+' pts'));
-   const label=document.createElement('small');label.textContent='PONTOS';points.append(label);row.append(place,name,points);board.append(row);
+  const rows=data||[];readerCount.textContent=rows.length+' '+(rows.length===1?'leitor':'leitores');
+  podium.replaceChildren();board.replaceChildren();
+  if(!rows.length){podium.innerHTML=state('Ainda não há pontos registrados neste mês.');board.innerHTML=state('Leia capítulos e entre na próxima classificação.');return}
+  const top=rows.slice(0,3),labels=['1º lugar','2º lugar','3º lugar'],kinds=['gold','silver','bronze'];
+  top.forEach((person,index)=>{
+   const card=document.createElement('article');card.className='podium-card'+(index===0?' first':'');
+   const icon=document.createElement('div');icon.className='medal';icon.innerHTML=medal(kinds[index]);
+   const rank=document.createElement('div');rank.className='rank-label';rank.textContent=labels[index];
+   const name=document.createElement('div');name.className='podium-name';name.textContent=person.display_name||person.username||'Leitor';
+   const score=document.createElement('div');score.className='podium-score';score.append(document.createTextNode(Number(person.chapters_read||0).toLocaleString('pt-BR')));const unit=document.createElement('small');unit.textContent='PTS';score.append(unit);
+   card.append(icon,rank,name,score);podium.append(card);
   });
- }catch(error){console.error('Pontos corridos:',error);board.innerHTML='<div class="state">Não foi possível carregar o ranking agora. Tente novamente mais tarde.</div>'}
+  rows.slice(3).forEach(person=>{
+   const row=document.createElement('div');row.className='board-row';
+   const place=document.createElement('div');place.className='rank-number';place.textContent=person.rank_position+'º';
+   const name=document.createElement('div');name.className='reader-name';name.textContent=person.display_name||person.username||'Leitor';
+   const score=document.createElement('div');score.className='score-pill';score.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
+   score.append(document.createTextNode(Number(person.chapters_read||0).toLocaleString('pt-BR')+' pts'));
+   row.append(place,name,score);board.append(row);
+  });
+  if(rows.length<=3)board.innerHTML=state('Os três primeiros já estão em destaque. Ainda não há outras posições neste mês.');
+ }catch(error){console.error('Pontos corridos:',error);podium.innerHTML=state('Não foi possível carregar a classificação agora.');board.innerHTML=state('Tente novamente mais tarde.');readerCount.textContent='Indisponível'}
 })();
 </script><script src="global-nav.js"></script>
 </body></html>
