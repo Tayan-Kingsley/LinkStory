@@ -130,3 +130,18 @@ html body.chat-page #chatForm.compose{position:relative!important;gap:0!importan
 html body.chat-page #chatForm.compose::before{content:""!important;display:block!important;position:absolute!important;left:0;right:64px;top:0;bottom:0;background:var(--card);border-radius:28px;box-shadow:0 4px 18px #0f172a14}
 html body.chat-page .compose-tool,html body.chat-page #chatInput{position:relative!important;z-index:1!important;background:transparent!important;box-shadow:none!important;border:0!important;margin:0!important}
 html body.chat-page #sendButton.send{position:absolute!important;right:0!important;bottom:0!important}
+/* Funcionalidades novas: cores por conversa e ícones refinados, mantendo o layout */
+body.chat-page .chat-color-settings{margin:8px 0 16px;padding:15px;border:1px solid var(--line);border-radius:17px;background:var(--bg);color:var(--text)}
+body.chat-page .chat-color-settings>strong,body.chat-page .chat-color-settings>small{display:block}
+body.chat-page .chat-color-settings>strong{font-size:14px}
+body.chat-page .chat-color-settings>small{margin:4px 0 12px;color:var(--muted);font-size:11px}
+body.chat-page .chat-color-actions{display:grid;gap:10px}
+body.chat-page .chat-color-actions label{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--text);font-size:12px;font-weight:650}
+body.chat-page .chat-color-actions input{width:42px;height:32px;padding:2px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+body.chat-page #resetChatColors{margin-top:12px;padding:8px 0;border:0;background:none;color:var(--blue);font-size:12px;font-weight:750}
+body.chat-page .chat-more{font-size:0!important}
+body.chat-page .chat-more::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5' r='1.8'/%3E%3Ccircle cx='12' cy='12' r='1.8'/%3E%3Ccircle cx='12' cy='19' r='1.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='5' r='1.8'/%3E%3Ccircle cx='12' cy='12' r='1.8'/%3E%3Ccircle cx='12' cy='19' r='1.8'/%3E%3C/svg%3E") center/contain no-repeat}
+body.chat-page #chatEmojiButton{font-size:0!important}
+body.chat-page #chatEmojiButton::before{content:"";width:25px;height:25px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01'/%3E%3C/svg%3E") center/contain no-repeat}
+body.chat-page #chatAttachButton{font-size:0!important}
+body.chat-page #chatAttachButton::before{content:"";width:25px;height:25px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat}
