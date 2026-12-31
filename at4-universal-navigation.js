@@ -1,4 +1,7 @@
 (()=> {
+
+  /* Ponte temporária do LinkStory Design Studio: ativa somente quando a página está dentro do editor privado. */
+  if(window.parent!==window&&!document.getElementById('lsDesignerBridgeScript')){const bridge=document.createElement('script');bridge.id='lsDesignerBridgeScript';bridge.src='designer-bridge.js?v=1';document.head.appendChild(bridge);}
   /* Em preview, URLs internas que apontam para o domínio oficial devem continuar no mesmo preview. */
   const LS_PRODUCTION_HOST='linkstorysite.vercel.app';
   const lsIsPreview=location.hostname!==LS_PRODUCTION_HOST && location.hostname.startsWith('linkstorysite-') && location.hostname.endsWith('.vercel.app');
