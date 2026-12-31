@@ -29,7 +29,7 @@
     const css=getComputedStyle(el),rect=el.getBoundingClientRect();
     return {
       selector:selectorFor(el),tag:el.tagName.toLowerCase(),id:el.id||'',
-      classes:[...el.classList].slice(0,8),text:(el.innerText||el.alt||'').trim().slice(0,180),
+      classes:[...el.classList].slice(0,8),text:(el.innerText||el.alt||'').trim().slice(0,180),canEditText:el.children.length===0,
       color:css.color,backgroundColor:css.backgroundColor,fontSize:css.fontSize,
       fontWeight:css.fontWeight,borderRadius:css.borderRadius,width:Math.round(rect.width),
       height:Math.round(rect.height),page:location.pathname
