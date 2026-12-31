@@ -1,0 +1,65 @@
+/* LinkStory — Publicar mangá: visual simples, celular primeiro.
+   Carregar DEPOIS de todos os outros estilos. Não muda HTML nem JavaScript. */
+html body{--p-bg:#f5f7fb;--p-card:#fff;--p-text:#111b2e;--p-muted:#64748b;--p-line:#dfe6ef;--p-blue:#087cf5;
+  background:var(--p-bg)!important;color:var(--p-text)!important}
+html[data-ls-theme="dark"] body{--p-bg:#0f161f;--p-card:#1b2633;--p-text:#eef3f9;--p-muted:#9eacbd;--p-line:#304055}
+
+/* Uma coluna: formulário primeiro, prévia depois */
+html body .wrap{width:min(680px,calc(100% - 24px))!important;margin:0 auto!important;padding:calc(env(safe-area-inset-top) + 18px) 0 calc(96px + env(safe-area-inset-bottom))!important}
+html body .layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+html body .mirror{order:2!important;position:static!important}
+
+/* Topo curto */
+html body .intro{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html body .intro .ey,html body .intro p,html body .intro .test,html body .head .ey{display:none!important}
+html body .intro h1{margin:0!important;font-size:28px!important;line-height:1.15!important;letter-spacing:-.8px!important;color:var(--p-text)!important}
+
+/* Etapas com nome */
+html body .steps{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;margin:16px 0!important}
+html body .steps span{height:40px!important;display:grid!important;place-items:center!important;border-radius:999px!important;background:var(--p-card)!important;border:1px solid var(--p-line)!important;box-shadow:none!important;color:var(--p-muted)!important;font-size:13px!important;font-weight:800!important}
+html body .steps span.on{background:var(--p-blue)!important;border-color:var(--p-blue)!important;color:#fff!important}
+html body #bar1::after{content:"1. Obra"}
+html body #bar2::after{content:"2. Capa"}
+html body #bar3::after{content:"3. Páginas"}
+
+/* Cartões */
+html body .card,html body .mirror{background:var(--p-card)!important;border:1px solid var(--p-line)!important;border-radius:22px!important;box-shadow:0 6px 22px #0f172a0d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .card{padding:18px!important}
+html body .head{margin-bottom:18px!important}
+html body .head h2{margin:0 0 4px!important;font-size:21px!important;color:var(--p-text)!important}
+html body .head p,html body .hint,html body .collab-box p{color:var(--p-muted)!important;font-size:13px!important}
+
+/* Campos grandes */
+html body .grid{grid-template-columns:1fr!important;gap:16px!important}
+html body .full{grid-column:auto!important}
+html body .field label{font-size:14px!important;color:var(--p-text)!important}
+html body .field input,html body .field textarea,html body .field select,html body .collab-add input,html body .collab-add select{
+  width:100%!important;min-height:52px!important;padding:13px 15px!important;font-size:16px!important;border-radius:14px!important;
+  background:var(--p-bg)!important;color:var(--p-text)!important;border:1px solid var(--p-line)!important}
+html body .field textarea{min-height:120px!important}
+html body .field input:focus,html body .field textarea:focus,html body .field select:focus{border-color:var(--p-blue)!important;box-shadow:0 0 0 3px #087cf526!important}
+html body .collab-box{background:none!important;border:1px solid var(--p-line)!important}
+html body .collab-add{grid-template-columns:1fr!important}
+
+/* Área da capa: grande e fácil de tocar */
+html body .upload{min-height:220px!important;border:2px dashed var(--p-blue)!important;border-radius:18px!important;background:#087cf50d!important}
+html body .upload strong{font-size:18px!important;color:var(--p-blue)!important}
+html body .upload input{width:100%!important;height:100%!important;cursor:pointer}
+
+/* Páginas do capítulo */
+html body .studio-add-option{min-height:96px!important;border-radius:18px!important;border:2px dashed var(--p-line)!important;background:var(--p-bg)!important;color:var(--p-text)!important}
+html body #addPage{border-color:var(--p-blue)!important;color:var(--p-blue)!important}
+html body .page-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+
+/* Botões */
+html body .actions{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin-top:22px!important}
+html body .actions>span{display:none!important}
+html body .actions .btn,html body .studio-bottom-actions .btn{min-height:52px!important;border-radius:15px!important;font-size:15px!important;font-weight:800!important}
+html body #to2,html body #s2 #to3{flex:1 1 100%!important;width:100%!important;margin:0!important}
+html body .btn.primary{background:var(--p-blue)!important;border-color:var(--p-blue)!important;color:#fff!important}
+
+/* Prévia */
+html body .mirror-body{display:block!important}
+html body .mock-cover{width:min(170px,55vw)!important;margin:0 auto!important;text-align:center}
+html body .mock-title,html body .mock-author,html body .mock-desc{text-align:center!important}
+html body .mock-title{color:var(--p-text)!important}
