@@ -69,7 +69,9 @@
   const active=page==='fy.html'?'fy':(['messages.html','chat.html'].includes(page)?'messages':page==='library.html'?'library':(['profile.html','public-profile.html'].includes(page)?'profile':'home'));
   /* O leitor de mangás é uma experiência dedicada: não injeta dock nem menu lateral. */
   const isMangaReader=['reader.html','reader-experience.html'].includes(page);
-  if(!isMangaReader){
+  /* O Estúdio e a publicação são áreas de trabalho dedicadas: sem dock global ou menu lateral principal. */
+  const isCreatorWorkspace=['studio.html','publish.html'].includes(page);
+  if(!isMangaReader&&!isCreatorWorkspace){
     if(!document.getElementById('lsBottomNav')){
       const nav=document.createElement('nav');nav.id='lsBottomNav';nav.setAttribute('aria-label','Navegação principal');
       nav.innerHTML=`
