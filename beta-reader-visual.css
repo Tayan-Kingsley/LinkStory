@@ -1,0 +1,19 @@
+/* LinkStory Beta · Leitor — acabamento discreto, páginas em primeiro plano. */
+body:has(.reader-page){--rd-bg:#000;--rd-surface:#090909;--rd-line:#262626;--rd-text:#f5f5f5;--rd-muted:#a0a0a0;background:var(--rd-bg)!important;color:var(--rd-text)!important}
+body:has(.reader-page) .top{height:72px!important;grid-template-columns:42px minmax(0,1fr) 42px!important;padding:0 14px!important;background:rgba(0,0,0,.94)!important;border-bottom:1px solid rgba(255,255,255,.1)!important;backdrop-filter:blur(18px)!important}
+body:has(.reader-page) .back,body:has(.reader-page) .menu{width:38px!important;height:38px!important;border:1px solid #303030!important;border-radius:12px!important;background:#101010!important;color:#f5f5f5!important}
+body:has(.reader-page) .reader-title{padding:0 8px!important}
+body:has(.reader-page) .reader-title small{color:#8f8f8f!important;font-size:9px!important;letter-spacing:.15em!important}
+body:has(.reader-page) .reader-title strong{margin-top:4px!important;font-size:16px!important;letter-spacing:-.025em!important;color:#f5f5f5!important}
+body:has(.reader-page) .reader-title em{margin-top:3px!important;color:#a3a3a3!important;font-size:11px!important}
+body:has(.reader-page) .chapter-no{top:8px!important;right:62px!important;color:#aaa!important;font-size:10px!important}
+body:has(.reader-page) .pages{width:min(920px,100%)!important;background:#000!important}
+body:has(.reader-page) .reader-page{margin:0 auto 2px!important;background:#000!important}
+body:has(.reader-page) .end{width:min(760px,100%)!important;padding:28px 16px calc(100px + env(safe-area-inset-bottom))!important}
+body:has(.reader-page) .end .panel{border:1px solid #292929!important;border-radius:17px!important;background:#090909!important;color:#f2f2f2!important;box-shadow:none!important}
+body:has(.reader-page) .end .actions .btn,body:has(.reader-page) .end .chapter-votes .btn{min-height:46px!important;border:1px solid #303030!important;border-radius:12px!important;background:#111!important;color:#eee!important;box-shadow:none!important}
+body:has(.reader-page) .end .comment input{border:1px solid #303030!important;background:#101010!important;color:#f5f5f5!important}
+body:has(.reader-page) .end .comment button{border:0!important;border-radius:12px!important;background:#f3f3f3!important;color:#080808!important;box-shadow:none!important}
+body:has(.reader-page) .comments{border-color:#292929!important}
+@media(max-width:560px){body:has(.reader-page) .top{height:64px!important;padding:0 9px!important}body:has(.reader-page) .reader-title strong{font-size:14px!important}body:has(.reader-page) .reader-title em{font-size:10px!important}body:has(.reader-page) .chapter-no{top:4px!important;right:53px!important;font-size:9px!important}body:has(.reader-page) .end{padding-left:12px!important;padding-right:12px!important}}
+@media(prefers-reduced-motion:reduce){body:has(.reader-page) *{scroll-behavior:auto!important;transition:none!important}}
