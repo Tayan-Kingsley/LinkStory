@@ -270,3 +270,9 @@ html[data-ls-theme="dark"] body.chat-page .chat-settings-panel{
 html body.chat-page #sendButton.send::after{
  width:30px!important;height:30px!important;
 }
+
+/* Ícones do + e emoji no mesmo tamanho do avião */
+html body.chat-page #chatAttachButton::before,
+html body.chat-page #chatEmojiButton::before{
+ width:30px!important;height:30px!important;
+}
