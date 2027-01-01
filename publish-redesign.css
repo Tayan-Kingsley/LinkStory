@@ -72,3 +72,9 @@ html[data-ls-theme="dark"] .publish-redesign .publish-header .back{background:rg
 /* Garantia visual extra: nenhuma barra global pode aparecer nestas duas páginas. */
 body:has(.publish-header) #lsBottomNav,body:has(.publish-header) #lsDesktopNav,body:has(.publish-header) .desktop-nav{display:none!important}
 body:has(.topbar) #lsBottomNav,body:has(.topbar) #lsDesktopNav,body:has(.topbar) .desktop-nav{display:none!important}
+
+/* Assistente de publicação: atalho somente com ícone, sem texto ao lado. */
+.publish-redesign .ls-guide-launch{width:48px;height:48px;min-width:48px;padding:0;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 8px 22px #191a1c12;font-size:0;line-height:0}
+.publish-redesign .ls-guide-launch svg{display:block;width:27px;height:27px}
+.publish-redesign .ls-guide-subtitle{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+html[data-ls-theme="dark"] .publish-redesign .ls-guide-launch{background:#101010;border-color:#303030;color:#f4f4f4}
