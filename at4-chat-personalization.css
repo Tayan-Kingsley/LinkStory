@@ -265,3 +265,8 @@ html body.chat-page .chat-settings-panel{
 html[data-ls-theme="dark"] body.chat-page .chat-settings-panel{
  background:rgba(16,21,29,.66)!important;border-color:rgba(255,255,255,.14)!important;
 }
+
+/* Ajuste visual solicitado: avião 30 × 30 px */
+html body.chat-page #sendButton.send::after{
+ width:30px!important;height:30px!important;
+}
