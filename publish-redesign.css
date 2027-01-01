@@ -51,3 +51,24 @@ html[data-ls-theme="dark"] .publish-redesign .guide-item{background:#101010;bord
 html[data-ls-theme="dark"] .publish-redesign .editorial-note strong{color:#f4f4f4}
 html[data-ls-theme="dark"] .publish-redesign .studio-page-card,
 html[data-ls-theme="dark"] .publish-redesign .studio-extra-slot{background:#0c0c0c}
+
+/* Cabeçalho próprio da publicação: vidro translúcido no topo, acima de todo o formulário. */
+.publish-redesign .publish-header{
+ position:sticky;top:0;z-index:100;width:100%;height:70px;margin:0 auto;padding:0 max(18px,calc((100vw - 1240px)/2));
+ border:0;border-bottom:1px solid rgba(30,32,28,.10);border-radius:0 0 18px 18px;
+ background:rgba(255,255,255,.72);box-shadow:0 8px 28px rgba(20,22,18,.07);
+ -webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%);
+}
+.publish-redesign .publish-header .back{margin-left:auto;background:rgba(255,255,255,.58);border-color:rgba(30,32,28,.12)}
+.publish-redesign .wrap{padding-top:30px}
+html[data-ls-theme="dark"] .publish-redesign .publish-header{background:rgba(0,0,0,.76);border-bottom-color:rgba(255,255,255,.13);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+html[data-ls-theme="dark"] .publish-redesign .publish-header .back{background:rgba(12,12,12,.68);border-color:rgba(255,255,255,.17);color:#fff}
+@media(max-width:640px){
+ .publish-redesign .publish-header{height:62px;padding:0 12px;border-radius:0 0 14px 14px}
+ .publish-redesign .publish-header .brand-mark img{width:104px}
+ .publish-redesign .publish-header .back{padding:9px 10px;font-size:11px}
+ .publish-redesign .wrap{padding-top:22px}
+}
+/* Garantia visual extra: nenhuma barra global pode aparecer nestas duas páginas. */
+body:has(.publish-header) #lsBottomNav,body:has(.publish-header) #lsDesktopNav,body:has(.publish-header) .desktop-nav{display:none!important}
+body:has(.topbar) #lsBottomNav,body:has(.topbar) #lsDesktopNav,body:has(.topbar) .desktop-nav{display:none!important}
