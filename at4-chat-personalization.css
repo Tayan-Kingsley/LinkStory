@@ -213,7 +213,7 @@ body.chat-page #sendButton.send{
  width:72px!important;height:72px!important;min-width:72px!important;min-height:72px!important;
  align-self:center!important;display:grid!important;place-items:center!important;
  margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
- background:transparent!important;box-shadow:none!important;color:transparent!important;
+ background:rgba(0,122,255,.78)!important;border:1px solid rgba(255,255,255,.48)!important;box-shadow:0 8px 22px rgba(0,122,255,.20)!important;color:transparent!important;
  font-size:0!important;line-height:0!important;overflow:hidden!important;
 }
 body.chat-page #sendButton.send::after{
@@ -227,89 +227,41 @@ body.chat-page #sendButton.send::after{
  body.chat-page #sendButton.send{flex-basis:68px!important;width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important}
 }
 
-/* Barra de mensagem: três controles na mesma linha e mesma altura */
-html body.chat-page #chatForm.compose{
-  align-items:center!important;gap:0!important;padding:0!important;
-  min-height:56px!important;height:56px!important;
+/* Efeito vidro fosco: mantém as caixas e a hierarquia visual */
+html body.chat-page>header.chat-header{
+ background:rgba(255,255,255,.58)!important;
+ border:1px solid rgba(255,255,255,.55)!important;
+ box-shadow:0 8px 28px rgba(25,40,60,.10)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+ backdrop-filter:blur(18px) saturate(145%)!important;
+}
+html[data-ls-theme="dark"] body.chat-page>header.chat-header{
+ background:rgba(15,20,27,.58)!important;border-color:rgba(255,255,255,.14)!important;
 }
 html body.chat-page #chatForm.compose::before{
-  left:0!important;right:0!important;top:0!important;bottom:0!important;
-  border-radius:999px!important;
+ background:rgba(255,255,255,.58)!important;
+ border:1px solid rgba(255,255,255,.48)!important;
+ box-shadow:0 8px 26px rgba(25,40,60,.10)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+ backdrop-filter:blur(18px) saturate(145%)!important;
 }
-html body.chat-page .compose-tool{
-  flex:0 0 52px!important;width:52px!important;height:56px!important;min-height:56px!important;
-  align-self:center!important;display:grid!important;place-items:center!important;
-  margin:0!important;padding:0!important;background:transparent!important;
+html[data-ls-theme="dark"] body.chat-page #chatForm.compose::before{
+ background:rgba(15,20,27,.58)!important;border-color:rgba(255,255,255,.14)!important;
 }
 html body.chat-page #chatInput{
-  flex:1 1 auto!important;width:auto!important;min-width:0!important;height:56px!important;
-  align-self:center!important;padding:17px 10px!important;background:transparent!important;
-}
-html body.chat-page #sendButton.send{
-  position:relative!important;inset:auto!important;flex:0 0 56px!important;
-  width:56px!important;min-width:56px!important;height:56px!important;min-height:56px!important;
-  align-self:center!important;margin:0!important;padding:0!important;
-  display:grid!important;place-items:center!important;border-radius:50%!important;
-  background:transparent!important;box-shadow:none!important;transform:none!important;
-}
-html body.chat-page #sendButton.send::after{
-  width:28px!important;height:28px!important;margin:0!important;
-  background:#fff!important;transform:none!important;
-}
-html body.chat-page #chatAttachButton::before,html body.chat-page #chatEmojiButton::before{
-  width:26px!important;height:26px!important;margin:0!important;
-}
-
-/* Transparência do cabeçalho, campo de texto e painel de configurações */
-html body.chat-page>header.chat-header{
-  background:transparent!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  padding-left:8px!important;padding-right:8px!important;
-}
-html body.chat-page>header.chat-header .peer-link{order:1!important}
-html body.chat-page>header.chat-header .back{
-  order:2!important;flex:0 0 44px!important;width:44px!important;height:44px!important;
-  margin-left:auto!important;padding:0!important;
-  background:transparent!important;border:0!important;border-radius:0!important;
-  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-  color:var(--text)!important;
-}
-html body.chat-page #chatForm.compose::before{background:rgba(255,255,255,.72)!important}
-html[data-ls-theme="dark"] body.chat-page #chatForm.compose::before{background:rgba(15,20,27,.55)!important}
-html body.chat-page #chatInput{
-  background:transparent!important;border:0!important;box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-}
-html body.chat-page #chatInput:focus,html body.chat-page #chatInput:focus-visible{
-  outline:0!important;box-shadow:none!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
 }
 html body.chat-page .chat-settings-overlay{
-  background:transparent!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ background:rgba(10,15,22,.12)!important;
+ -webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;
 }
 html body.chat-page .chat-settings-panel{
-  background:rgba(255,255,255,.28)!important;
-  color:var(--text)!important;border:1px solid rgba(255,255,255,.22)!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+ background:rgba(255,255,255,.62)!important;
+ border:1px solid rgba(255,255,255,.55)!important;
+ box-shadow:0 12px 36px rgba(20,35,55,.14)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(150%)!important;
+ backdrop-filter:blur(22px) saturate(150%)!important;
 }
 html[data-ls-theme="dark"] body.chat-page .chat-settings-panel{
-  background:rgba(12,17,24,.34)!important;color:#f4f7fb!important;
-  border-color:rgba(255,255,255,.12)!important;
+ background:rgba(16,21,29,.66)!important;border-color:rgba(255,255,255,.14)!important;
 }
-html body.chat-page .chat-settings-close,
-html body.chat-page .chat-settings-edit-name,
-html body.chat-page .chat-settings-row-icon,
-html body.chat-page .chat-settings-danger button{
-  background:transparent!important;box-shadow:none!important;
-}
-html body.chat-page .chat-settings-row,
-html body.chat-page .chat-settings-nickname-editor input,
-html body.chat-page .chat-settings-nickname-editor button{
-  background:transparent!important;
-}
-html body.chat-page .chat-settings-rule,
-html body.chat-page .chat-settings-danger{border-color:rgba(128,145,165,.22)!important}
-html body.chat-page .chat-settings-rule{background:rgba(128,145,165,.22)!important}
