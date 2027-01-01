@@ -78,3 +78,31 @@ body:has(.topbar) #lsBottomNav,body:has(.topbar) #lsDesktopNav,body:has(.topbar)
 .publish-redesign .ls-guide-launch svg{display:block;width:27px;height:27px}
 .publish-redesign .ls-guide-subtitle{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
 html[data-ls-theme="dark"] .publish-redesign .ls-guide-launch{background:#101010;border-color:#303030;color:#f4f4f4}
+
+
+/* Cabeçalho de Publicar Mangá: ícones alinhados ao sistema visual do Meu Estúdio. */
+.publish-redesign .publish-header{display:flex;gap:14px;align-items:center}
+.publish-redesign .publish-home-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border:1px solid rgba(30,32,28,.12);border-radius:12px;background:rgba(255,255,255,.58);color:var(--ink);transition:background .18s,border-color .18s,transform .18s}
+.publish-redesign .publish-home-icon:hover{background:#fff;border-color:#c8b58b;transform:translateY(-1px)}
+.publish-redesign .publish-home-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.publish-redesign .publish-header .brand-mark{display:flex;align-items:center;flex:0 0 auto}
+.publish-redesign .top-context{display:inline-flex;align-items:center;gap:8px;margin-left:4px}
+.publish-redesign .top-context svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.publish-redesign .publish-header .back{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-left:auto;min-height:40px}
+.publish-redesign .publish-header .back svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){
+ .publish-redesign .publish-header{gap:9px}
+ .publish-redesign .publish-home-icon{width:36px;height:36px;flex-basis:36px;border-radius:11px}
+ .publish-redesign .publish-header .brand-mark img{width:92px}
+ .publish-redesign .top-context{display:none}
+ .publish-redesign .publish-header .back{gap:6px;padding:8px 9px}
+ .publish-redesign .publish-header .back span{font-size:10px}
+}
+@media(max-width:370px){
+ .publish-redesign .publish-header{gap:7px;padding:0 8px}
+ .publish-redesign .publish-header .brand-mark img{width:82px}
+ .publish-redesign .publish-header .back{padding:7px}
+ .publish-redesign .publish-header .back span{font-size:9px}
+}
+html[data-ls-theme="dark"] .publish-redesign .publish-home-icon{background:rgba(12,12,12,.68);border-color:rgba(255,255,255,.17);color:#fff}
+html[data-ls-theme="dark"] .publish-redesign .publish-home-icon:hover{background:#171717;border-color:#555}
