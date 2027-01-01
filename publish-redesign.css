@@ -2,3 +2,52 @@
 @media(max-width:930px){.layout{grid-template-columns:1fr}.mirror{position:relative;top:auto;order:-1}.mirror-body{display:grid;grid-template-columns:145px minmax(0,1fr);align-items:center;gap:17px}.mock-cover{width:100%;margin:0}.mirror-foot{display:none}}
 @media(max-width:640px){.top{top:7px;width:calc(100% - 20px);height:57px;margin-top:7px;padding:0 12px}.brand-mark img{width:103px}.top-context{display:none}.back{padding:9px 10px;font-size:11px}.wrap{width:calc(100% - 22px);padding:21px 0 90px}.intro{min-height:185px;padding:24px 20px;border-radius:19px}.intro h1{font-size:clamp(36px,10vw,48px)}.intro p{max-width:260px;font-size:12px}.intro-mark{right:-45px;width:145px;height:145px;opacity:.6}.steps{gap:6px;margin:20px 0 12px}.steps span{gap:7px;padding:10px 8px}.steps small{font-size:10px}.card{padding:16px;border-radius:17px}.section-heading{margin-bottom:20px}.section-heading h2{font-size:23px}.grid{grid-template-columns:1fr;gap:14px}.full{grid-column:auto}.field input,.field textarea,.field select,.collab-add input,.collab-add select{font-size:16px}.collab-box{padding:13px;margin-top:19px}.collab-add{grid-template-columns:1fr}.form-actions{align-items:stretch}.form-actions .action-primary{flex:1}.required-note{align-self:center}.mirror-body{display:block;padding:14px}.mock-cover{width:140px;min-height:210px;margin:0 auto 12px}.mock-title,.mock-author,.mock-desc{text-align:center}.mirror-pages{max-width:250px;margin:12px auto 0}.cover-upload-area{padding:12px}.upload{min-height:220px;padding:20px 11px}.chapter-fields{grid-template-columns:90px minmax(0,1fr);gap:8px}.pages{padding:12px}.pages-heading{flex-direction:column}.studio-add-controls{grid-template-columns:1fr 1fr;gap:7px}.studio-add-option{min-height:96px;padding:8px}.studio-page-card{grid-template-columns:32px minmax(0,1fr) 31px;gap:7px;padding:8px}.studio-photo-icon{width:30px;height:30px}.studio-page-preview img{width:42px;height:55px}.studio-bottom-actions{grid-template-columns:1fr}.studio-preview-modal{padding:8px}.studio-preview-shell{max-height:calc(100dvh - 16px)}.studio-preview-footer{padding:10px;gap:6px}.studio-preview-footer button{flex:1;padding:0 7px;font-size:10px}}
 html[data-ls-theme="dark"] body.publish-redesign{--pbg:#000;--paper:#090909;--ink:#f4f4f4;--muted:#a1a1a1;--line:#262626;--soft:#111;--gold:#c7ad7d;--wash:#1d1912;background:#000;color:#f4f4f4}html[data-ls-theme="dark"] .top{background:#080808ed;border-color:#262626}html[data-ls-theme="dark"] .back,html[data-ls-theme="dark"] .steps span,html[data-ls-theme="dark"] .action-secondary{background:#101010;border-color:#292929;color:#eee}html[data-ls-theme="dark"] .intro{background:linear-gradient(110deg,#090909,#11100e);border-color:#292929}html[data-ls-theme="dark"] .test,html[data-ls-theme="dark"] .card,html[data-ls-theme="dark"] .mirror{background:#090909;border-color:#292929}html[data-ls-theme="dark"] .steps span.on{background:#15130f;border-color:#4a402e}html[data-ls-theme="dark"] .field input,html[data-ls-theme="dark"] .field textarea,html[data-ls-theme="dark"] .field select,html[data-ls-theme="dark"] .collab-add input,html[data-ls-theme="dark"] .collab-add select{background:#111;border-color:#303030;color:#f4f4f4}html[data-ls-theme="dark"] .collab-box,html[data-ls-theme="dark"] .cover-upload-area,html[data-ls-theme="dark"] .pages{background:#101010;border-color:#292929}html[data-ls-theme="dark"] .upload,html[data-ls-theme="dark"] .studio-add-option,html[data-ls-theme="dark"] .studio-page-card,html[data-ls-theme="dark"] .studio-extra-slot,html[data-ls-theme="dark"] .collab-result,html[data-ls-theme="dark"] .collab-chip{background:#090909;border-color:#303030;color:#f4f4f4}html[data-ls-theme="dark"] .studio-organization{background:#12110e}html[data-ls-theme="dark"] .mock-cover{background:#111;border-color:#303030}html[data-ls-theme="dark"] .studio-preview-shell{background:#090909;border-color:#292929;color:#f4f4f4}html[data-ls-theme="dark"] .studio-preview-top,html[data-ls-theme="dark"] .studio-reader-preview-top{background:#090909;border-color:#292929}html[data-ls-theme="dark"] .studio-preview-top button,html[data-ls-theme="dark"] .studio-reader-preview-top button,html[data-ls-theme="dark"] .studio-preview-footer button{background:#111;border-color:#303030;color:#f4f4f4}html[data-ls-theme="dark"] .studio-preview-footer button:last-child,html[data-ls-theme="dark"] .studio-preview-primary{background:#f4f4f4;color:#080808;border-color:#f4f4f4}html[data-ls-theme="dark"] .studio-preview-comments{background:#111}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Editorial layout refresh: distinct work cards and clearer publishing hierarchy */
+.publish-redesign .step{display:none;gap:15px}
+.publish-redesign .step.on{display:grid}
+.publish-redesign .publish-card{padding:clamp(20px,3vw,30px);border-radius:20px}
+.publish-redesign .publish-card+.publish-card{margin-top:0}
+.publish-redesign .compact-heading{margin-bottom:19px}
+.publish-redesign .editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}
+.publish-redesign .editorial-note{display:flex;align-items:flex-start;gap:12px;margin-top:19px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--soft)}
+.publish-redesign .editorial-note>span{color:var(--gold);font-size:19px}
+.publish-redesign .editorial-note p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}
+.publish-redesign .editorial-note strong{color:var(--ink)}
+.publish-redesign .credits-card .collab-box{margin:0;padding:0;border:0;background:transparent}
+.publish-redesign .credits-card .collab-box>p{margin:0 0 14px}
+.publish-redesign .step-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 1px 0}
+.publish-redesign .step-footer .action-primary{margin-left:auto}
+.publish-redesign .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.publish-redesign .guide-item{min-height:145px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.publish-redesign .guide-item>span{display:grid;place-items:center;width:27px;height:27px;margin-bottom:13px;border-radius:9px;background:var(--wash);color:var(--gold);font-size:9px;font-weight:850}
+.publish-redesign .guide-item strong{display:block;font-size:11px}
+.publish-redesign .guide-item p{margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.publish-redesign .page-add-control,.publish-redesign .extra-add-control{display:flex;justify-content:flex-start}
+.publish-redesign .page-add-control .studio-add-option,.publish-redesign .extra-add-control .studio-add-option{width:min(100%,230px);min-height:84px;flex-direction:row;justify-content:flex-start;text-align:left;padding:12px 15px}
+.publish-redesign .page-add-control .studio-add-option strong,.publish-redesign .extra-add-control .studio-add-option strong{flex:1}
+.publish-redesign .page-add-control .studio-add-option small,.publish-redesign .extra-add-control .studio-add-option small{display:none}
+.publish-redesign .pages{padding:0;border:0;background:transparent}
+.publish-redesign .pages-heading{margin-bottom:12px}
+.publish-redesign .page-list{gap:10px}
+.publish-redesign .studio-page-card{min-height:91px;padding:13px 15px;grid-template-columns:42px minmax(0,1fr) 36px}
+.publish-redesign .studio-page-preview{font-size:11px}
+.publish-redesign .extra-pages{padding:0;border:0;background:transparent}
+.publish-redesign .extra-pages .studio-extra-list{margin-top:12px}
+.publish-redesign .final-review-card .studio-organization{margin-top:0}
+.publish-redesign .final-review-card .studio-bottom-actions{margin-top:17px}
+.publish-redesign .chapter-fields{max-width:700px}
+@media(max-width:640px){
+ .publish-redesign .step{gap:11px}
+ .publish-redesign .publish-card{padding:16px}
+ .publish-redesign .editorial-grid{grid-template-columns:1fr}
+ .publish-redesign .guide-grid{grid-template-columns:1fr}
+ .publish-redesign .guide-item{min-height:0;padding:12px}
+ .publish-redesign .guide-item>span{margin-bottom:8px}
+ .publish-redesign .page-add-control .studio-add-option,.publish-redesign .extra-add-control .studio-add-option{width:100%;min-height:70px}
+ .publish-redesign .step-footer .action-primary{flex:1}
+}
+html[data-ls-theme="dark"] .publish-redesign .editorial-note,
+html[data-ls-theme="dark"] .publish-redesign .guide-item{background:#101010;border-color:#292929}
+html[data-ls-theme="dark"] .publish-redesign .editorial-note strong{color:#f4f4f4}
+html[data-ls-theme="dark"] .publish-redesign .studio-page-card,
+html[data-ls-theme="dark"] .publish-redesign .studio-extra-slot{background:#0c0c0c}
