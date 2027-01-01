@@ -36,6 +36,15 @@
     });
   };
   lsKeepPreviewOrigin();
+  /* Áreas do criador são espaços de trabalho independentes: nunca recebem a navegação global. */
+  const lsCreatorWorkspacePage=location.pathname.split('/').filter(Boolean).pop()||'index.html';
+  if(['studio.html','publish.html'].includes(lsCreatorWorkspacePage)){
+    document.getElementById('lsBottomNav')?.remove();
+    document.getElementById('lsDesktopNav')?.remove();
+    document.querySelectorAll('.desktop-nav,#lsGlobalMenuButton,.ls-global-menu-btn').forEach(el=>el.remove());
+    document.body?.classList.remove('ls-has-global-dock');
+    return;
+  }
   if(lsIsPreview&&document.documentElement){
     new MutationObserver(records=>records.forEach(record=>{
       record.addedNodes.forEach(node=>{
