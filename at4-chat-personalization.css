@@ -200,3 +200,29 @@ body.chat-page .chat-attachment-card{display:flex;flex-direction:column;gap:7px;
 body.chat-page .chat-attachment-card img,body.chat-page .chat-attachment-card video{display:block;width:100%;max-height:320px;object-fit:contain;border-radius:13px;background:#0001}
 body.chat-page .chat-attachment-card strong{font-size:13px;overflow-wrap:anywhere}
 body.chat-page .chat-attachment-pdf-icon{display:grid;place-items:center;width:68px;height:76px;border-radius:12px;background:#eaf2ff;color:#1769d2;font-size:17px;font-weight:850;letter-spacing:.04em}
+
+/* Alinhamento final da barra: ícones no mesmo eixo e avião centralizado */
+body.chat-page #chatForm.compose{display:flex!important;align-items:center!important;min-height:76px!important}
+body.chat-page #chatAttachButton,body.chat-page #chatEmojiButton{
+ flex:0 0 54px!important;width:54px!important;height:58px!important;min-height:58px!important;
+ align-self:center!important;display:grid!important;place-items:center!important;margin:0!important;
+}
+body.chat-page #chatInput{align-self:center!important;min-height:54px!important;max-height:120px!important}
+body.chat-page #sendButton.send{
+ position:relative!important;inset:auto!important;flex:0 0 72px!important;
+ width:72px!important;height:72px!important;min-width:72px!important;min-height:72px!important;
+ align-self:center!important;display:grid!important;place-items:center!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+ background:transparent!important;box-shadow:none!important;color:transparent!important;
+ font-size:0!important;line-height:0!important;overflow:hidden!important;
+}
+body.chat-page #sendButton.send::after{
+ content:""!important;display:block!important;width:34px!important;height:34px!important;
+ margin:0!important;background:#fff!important;transform:none!important;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M21.8 2.2 14.4 21c-.4 1-1.8 1-2.2 0l-2.6-6.1-6.1-2.6c-1-.4-1-1.8 0-2.2l18.3-7.4Z'/%3E%3Cpath d='m9.7 14.3 5.7-5.7' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat!important;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='currentColor'%3E%3Cpath d='M21.8 2.2 14.4 21c-.4 1-1.8 1-2.2 0l-2.6-6.1-6.1-2.6c-1-.4-1-1.8 0-2.2l18.3-7.4Z'/%3E%3Cpath d='m9.7 14.3 5.7-5.7' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") center/contain no-repeat!important;
+}
+@media(max-width:520px){
+ body.chat-page #chatAttachButton,body.chat-page #chatEmojiButton{flex-basis:46px!important;width:46px!important}
+ body.chat-page #sendButton.send{flex-basis:68px!important;width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important}
+}
