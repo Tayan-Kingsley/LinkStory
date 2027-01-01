@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="at4.1-experience.css?v=1"><link rel="stylesheet" href="at4-chat-personalization.css?v=13"></head><body class="chat-page">
 <header class="chat-header"><a class="back" id="backToMessages" href="messages.html" aria-label="Voltar às mensagens">‹</a><button class="peer-link" id="peerProfileLink" type="button" aria-label="Abrir perfil e opções da conversa"><div class="avatar" id="avatar">L</div><span class="who"><strong id="name">Conversa</strong><small id="handle">@LinkStory</small></span></button></header>
 <main><div class="chat-body" id="chatBody" role="log" aria-live="polite" aria-relevant="additions text"><div class="inspiration"><div class="spark">✦</div><strong>Histórias também começam com uma conversa.</strong><p>Um incentivo simples pode mudar o dia de alguém.</p></div></div>
-<div class="compose-wrap"><div class="emoji-panel" id="emojiPanel" hidden aria-label="Escolher emoji"><button type="button" data-emoji="😀">😀</button><button type="button" data-emoji="😂">😂</button><button type="button" data-emoji="🥹">🥹</button><button type="button" data-emoji="😍">😍</button><button type="button" data-emoji="❤️">❤️</button><button type="button" data-emoji="🔥">🔥</button><button type="button" data-emoji="👏">👏</button><button type="button" data-emoji="👍">👍</button><button type="button" data-emoji="🙏">🙏</button><button type="button" data-emoji="😭">😭</button><button type="button" data-emoji="✨">✨</button><button type="button" data-emoji="🎉">🎉</button><button type="button" data-emoji="😊">😊</button><button type="button" data-emoji="😎">😎</button><button type="button" data-emoji="🤝">🤝</button><button type="button" data-emoji="💙">💙</button></div><form class="compose" id="chatForm" aria-label="Enviar mensagem"><button class="compose-tool" id="chatAttachButton" type="button" aria-label="Opções da conversa" title="Opções">＋</button><button class="compose-tool" id="chatEmojiButton" type="button" aria-label="Escolher emoji" title="Emoji">☺</button><textarea id="chatInput" rows="1" maxlength="5000" aria-label="Escreva uma mensagem" placeholder="Escreva uma mensagem…" disabled></textarea><button class="send" id="sendButton" aria-label="Enviar mensagem" disabled>Enviar</button></form><div class="status" id="status" role="status"></div></div></main>
+<div class="compose-wrap"><div class="emoji-panel" id="emojiPanel" hidden aria-label="Escolher emoji"><button type="button" data-emoji="😀">😀</button><button type="button" data-emoji="😂">😂</button><button type="button" data-emoji="🥹">🥹</button><button type="button" data-emoji="😍">😍</button><button type="button" data-emoji="❤️">❤️</button><button type="button" data-emoji="🔥">🔥</button><button type="button" data-emoji="👏">👏</button><button type="button" data-emoji="👍">👍</button><button type="button" data-emoji="🙏">🙏</button><button type="button" data-emoji="😭">😭</button><button type="button" data-emoji="✨">✨</button><button type="button" data-emoji="🎉">🎉</button><button type="button" data-emoji="😊">😊</button><button type="button" data-emoji="😎">😎</button><button type="button" data-emoji="🤝">🤝</button><button type="button" data-emoji="💙">💙</button></div><form class="compose" id="chatForm" aria-label="Enviar mensagem"><button class="compose-tool" id="chatAttachButton" type="button" aria-label="Anexar foto, vídeo ou PDF" title="Anexar arquivo">＋</button><input id="chatAttachmentFile" type="file" accept="image/*,video/*,application/pdf" hidden><button class="compose-tool" id="chatEmojiButton" type="button" aria-label="Escolher emoji" title="Emoji">☺</button><textarea id="chatInput" rows="1" maxlength="5000" aria-label="Escreva uma mensagem" placeholder="Escreva uma mensagem…" disabled></textarea><button class="send" id="sendButton" aria-label="Enviar mensagem" disabled>Enviar</button></form><div class="status" id="status" role="status"></div></div></main>
 <div class="chat-settings-overlay" id="chatSettingsOverlay" hidden>
   <section class="chat-settings-panel" role="dialog" aria-modal="true" aria-labelledby="chatSettingsTitle">
     <button class="chat-settings-close" id="closeChatSettings" type="button" aria-label="Fechar configurações">×</button>
@@ -54,7 +54,7 @@
   const input=$('chatInput'),emoji=button.dataset.emoji,start=input.selectionStart??input.value.length,end=input.selectionEnd??input.value.length;
   input.value=input.value.slice(0,start)+emoji+input.value.slice(end);input.focus();input.setSelectionRange(start+emoji.length,start+emoji.length);emojiPanel.hidden=true;
  });
- $('chatAttachButton').onclick=()=>{emojiPanel.hidden=true;paintChatSettings();$('chatSettingsOverlay').hidden=false;document.body.classList.add('chat-settings-open')};
+ $('chatAttachButton').onclick=()=>{emojiPanel.hidden=true;$('chatAttachmentFile').click()};
  
  const friendId=new URLSearchParams(location.search).get('friend');
  const clock=v=>new Date(v).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
@@ -99,9 +99,9 @@
    const colorKey='ls-chat-colors:'+user.id+':'+conversation;
    const colorInputs=[['chatSurfaceColor','--bg'],['chatBubbleColor','--blue'],['chatReceivedColor','--incoming-bubble']];
    function loadChatColors(){let saved={};try{saved=JSON.parse(localStorage.getItem(colorKey)||'{}')}catch{};colorInputs.forEach(([id,key])=>{const value=saved[key];if(value){document.body.style.setProperty(key,value);$(id).value=value}})}
-   function saveChatColor(id,key,value){document.documentElement.style.setProperty(key,value);let saved={};try{saved=JSON.parse(localStorage.getItem(colorKey)||'{}')}catch{};saved[key]=value;localStorage.setItem(colorKey,JSON.stringify(saved))}
+   function saveChatColor(id,key,value){document.body.style.setProperty(key,value);let saved={};try{saved=JSON.parse(localStorage.getItem(colorKey)||'{}')}catch{};saved[key]=value;localStorage.setItem(colorKey,JSON.stringify(saved))}
    colorInputs.forEach(([id,key])=>$(id).addEventListener('input',e=>saveChatColor(id,key,e.target.value)));
-   $('resetChatColors').onclick=()=>{localStorage.removeItem(colorKey);colorInputs.forEach(([id,key])=>{document.body.style.removeProperty(key);$(id).value=key==='--blue'?'#087cf5':key==='--card'?'#ffffff':'#f7f7f8'})};
+   $('resetChatColors').onclick=()=>{localStorage.removeItem(colorKey);colorInputs.forEach(([id,key])=>{document.body.style.removeProperty(key);$(id).value=key==='--blue'?'#087cf5':key==='--incoming-bubble'?'#ffffff':'#f7f7f8'})};
    loadChatColors();
    $('closeChatSettings').onclick=close;
    overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
@@ -178,15 +178,28 @@
   const b=document.createElement('div');b.className='bubble'+(mine?' mine':'');
   if(m.deleted_for_all_at){b.classList.add('deleted-message');b.textContent='Esta mensagem foi apagada.'}
   else {
-   const bodyText=m.body||'',urlPattern=/(https?:\/\/[^\s]+)/g;let cursor=0,match;
-   while((match=urlPattern.exec(bodyText))){
-    b.append(document.createTextNode(bodyText.slice(cursor,match.index)));
-    let shared=null;try{const parsed=new URL(match[0],location.origin);if(parsed.pathname.endsWith('/fy.html')&&parsed.searchParams.get('post'))shared=parsed.searchParams.get('post')}catch(_){}
-    if(shared){const card=document.createElement('a');card.className='shared-post-card';card.href='/fy.html?post='+encodeURIComponent(shared);card.setAttribute('aria-label','Abrir publicação compartilhada no LinkStory');const label=document.createElement('span');label.className='shared-post-label';label.textContent='PUBLICAÇÃO DO LINKSTORY';const content=document.createElement('span');content.className='shared-post-content';content.textContent='Carregando publicação…';card.append(label,content);b.append(card);loadSharedPostPreview(shared,card)}
-    else{const link=document.createElement('a');link.href=match[0];link.textContent=match[0];link.target='_blank';link.rel='noopener noreferrer';link.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:3px';b.append(link)}
-    cursor=match.index+match[0].length;
+   const bodyText=m.body||'';
+   if(bodyText.startsWith('[[LS_FILE]]')){
+    try{
+     const file=JSON.parse(bodyText.slice(10)),url=new URL(file.url);
+     if(!/^https?:$/.test(url.protocol))throw new Error('URL inválida');
+     const card=document.createElement('a');card.className='chat-attachment-card';card.href=url.href;card.target='_blank';card.rel='noopener noreferrer';card.download=file.name||'arquivo';
+     if((file.type||'').startsWith('image/')){const img=document.createElement('img');img.src=url.href;img.alt=file.name||'Imagem enviada';img.loading='lazy';card.append(img)}
+     else if((file.type||'').startsWith('video/')){const video=document.createElement('video');video.src=url.href;video.controls=true;video.playsInline=true;card.append(video)}
+     else{const icon=document.createElement('span');icon.className='chat-attachment-pdf-icon';icon.textContent='PDF';card.append(icon)}
+     const name=document.createElement('strong');name.textContent=file.name||'Arquivo';card.append(name);b.append(card);
+    }catch(_){b.textContent='Não foi possível abrir este anexo.'}
+   }else{
+    const urlPattern=/(https?:\/\/[^\s]+)/g;let cursor=0,match;
+    while((match=urlPattern.exec(bodyText))){
+     b.append(document.createTextNode(bodyText.slice(cursor,match.index)));
+     let shared=null;try{const parsed=new URL(match[0],location.origin);if(parsed.pathname.endsWith('/fy.html')&&parsed.searchParams.get('post'))shared=parsed.searchParams.get('post')}catch(_){}
+     if(shared){const card=document.createElement('a');card.className='shared-post-card';card.href='/fy.html?post='+encodeURIComponent(shared);card.setAttribute('aria-label','Abrir publicação compartilhada no LinkStory');const label=document.createElement('span');label.className='shared-post-label';label.textContent='PUBLICAÇÃO DO LINKSTORY';const content=document.createElement('span');content.className='shared-post-content';content.textContent='Carregando publicação…';card.append(label,content);b.append(card);loadSharedPostPreview(shared,card)}
+     else{const link=document.createElement('a');link.href=match[0];link.textContent=match[0];link.target='_blank';link.rel='noopener noreferrer';link.style.cssText='color:inherit;text-decoration:underline;text-underline-offset:3px';b.append(link)}
+     cursor=match.index+match[0].length;
+    }
+    b.append(document.createTextNode(bodyText.slice(cursor)));
    }
-   b.append(document.createTextNode(bodyText.slice(cursor)));
   }
   const t=document.createElement('time');t.textContent=clock(m.created_at)+(m.edited_at?' · editada':'');b.append(t);wrap.append(b);
   if(!m.deleted_for_all_at){
@@ -232,6 +245,24 @@
   finally{loadingMessages=false}
  }
  $('chatForm').onsubmit=async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body||!conversation)return;const btn=$('sendButton');btn.disabled=true;const r=await db.from('messages').insert({conversation_id:conversation,sender_id:user.id,body});btn.disabled=false;if(r.error){setStatus(r.error.message||'Não foi possível enviar.');return}$('chatInput').value='';$('chatInput').style.height='46px';await loadMessages()};
+ $('chatAttachmentFile').onchange=async e=>{
+  const file=e.target.files?.[0];e.target.value='';if(!file)return;
+  if(!(file.type.startsWith('image/')||file.type.startsWith('video/')||file.type==='application/pdf')){setStatus('Envie uma imagem, vídeo ou PDF.');return}
+  if(file.size>50*1024*1024){setStatus('O arquivo deve ter no máximo 50 MB.');return}
+  const btn=$('sendButton');btn.disabled=true;setStatus('Enviando arquivo…');
+  try{
+   const safeName=file.name.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-zA-Z0-9._-]+/g,'-').slice(-100)||'arquivo';
+   const path='chat-attachments/'+user.id+'/'+conversation+'/'+Date.now()+'-'+safeName;
+   const upload=await db.storage.from('linkstory-media').upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
+   if(upload.error)throw upload.error;
+   const url=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;
+   const body='[[LS_FILE]]'+JSON.stringify({url,name:file.name,type:file.type});
+   const sent=await db.from('messages').insert({conversation_id:conversation,sender_id:user.id,body});
+   if(sent.error){await db.storage.from('linkstory-media').remove([path]);throw sent.error}
+   await loadMessages();setStatus('');
+  }catch(err){setStatus(err.message||'Não foi possível enviar o arquivo.')}
+  finally{btn.disabled=false}
+ };
  const s=await db.auth.getSession();user=s.data.session?.user;if(!user){location.href='login.html?next='+encodeURIComponent('chat.html?friend='+friendId);return}
  if(!friendId){setStatus('Escolha uma pessoa para conversar.');return}
  const p=await db.from('profiles').select('id,username,display_name,avatar_url,verification_type').eq('id',friendId).maybeSingle();if(p.error)throw p.error;if(!p.data)throw new Error('Pessoa não encontrada.');peerProfile=p.data;paintChatSettings();if(window.LinkStoryVerification)LinkStoryVerification.decorate($('name'),p.data.verification_type);
