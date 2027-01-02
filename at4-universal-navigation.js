@@ -68,7 +68,7 @@
   const page=location.pathname.split('/').filter(Boolean).pop()||'index.html';
   const active=page==='fy.html'?'fy':(['messages.html','chat.html'].includes(page)?'messages':page==='library.html'?'library':(['profile.html','public-profile.html'].includes(page)?'profile':'home'));
   /* Navegação global restrita às páginas principais; mensagens só fora da conversa aberta. */
-  const navigationAllowedPages=new Set(['index.html','fy.html','messages.html','profile.html','public-profile.html']);
+  const navigationAllowedPages=new Set(['index.html','fy.html','messages.html','library.html','profile.html','public-profile.html']);
   const isNavigationPage=navigationAllowedPages.has(page);
   if(isNavigationPage){
     if(!document.getElementById('lsBottomNav')){
