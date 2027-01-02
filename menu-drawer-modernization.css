@@ -182,3 +182,59 @@ html[data-ls-theme="dark"] .ls-menu-links a:hover .ls-menu-arrow{background:rgba
 @media(prefers-reduced-motion:reduce){
   .ls-menu-dialog[open],.ls-menu-dialog[open] .ls-menu-group,.ls-menu-links a,.ls-menu-close{animation:none!important;transition:none!important}
 }
+
+
+/* Ícones do menu: traço vetorial consistente, sem glifos de fonte sujeitos a falhas. */
+#lsGlobalMenuButton.ls-global-menu-btn{
+  display:grid!important;
+  place-items:center!important;
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  padding:0!important;
+  border:1px solid rgba(125,157,197,.24)!important;
+  border-radius:15px!important;
+  background:rgba(255,255,255,.86)!important;
+  color:#526982!important;
+  box-shadow:0 5px 16px rgba(25,52,86,.08)!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+#lsGlobalMenuButton.ls-global-menu-btn svg{
+  display:block!important;
+  width:23px!important;
+  height:23px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.9!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+#lsGlobalMenuButton.ls-global-menu-btn:active{transform:scale(.94)!important}
+.ls-menu-icon{overflow:visible!important}
+.ls-menu-icon svg{
+  display:block!important;
+  width:22px!important;
+  height:22px!important;
+  min-width:22px!important;
+  min-height:22px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.85!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  vector-effect:non-scaling-stroke!important;
+}
+.ls-menu-icon svg path,.ls-menu-icon svg circle,.ls-menu-icon svg rect,.ls-menu-icon svg line,.ls-menu-icon svg polyline{
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.85!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.ls-menu-footer,.ls-menu-footer:before{display:none!important;content:none!important}
+html[data-ls-theme="dark"] #lsGlobalMenuButton.ls-global-menu-btn{
+  background:rgba(18,18,18,.94)!important;
+  color:#f0f0f0!important;
+  border-color:rgba(255,255,255,.18)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.24)!important;
+}
