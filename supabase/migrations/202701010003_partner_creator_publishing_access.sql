@@ -33,12 +33,12 @@ drop trigger if exists linkstory_attach_partner_manga_after_insert on public.man
 create trigger linkstory_attach_partner_manga_after_insert after insert on public.mangas for each row execute function private.linkstory_attach_partner_manga();
 
 create or replace function public.linkstory_partner_my_mangas(p_partner_id uuid)
-returns table(id uuid,title text,status text,creator_id uuid,creator_name text,cover_url text,created_at timestamptz,can_manage boolean)
+returns table(id uuid,title text,status text,creator_id uuid,creator_name text,created_at timestamptz,can_manage boolean)
 language plpgsql stable security definer set search_path=''
 as $$
 begin
  if auth.uid() is null or not exists(select 1 from private.linkstory_partner_members m where m.partner_id=p_partner_id and m.user_id=auth.uid() and m.active=true) then raise exception 'Você não tem acesso a este catálogo.' using errcode='42501'; end if;
- return query select g.id,g.title,g.status,g.creator_id,coalesce(pr.display_name,pr.username,'Criador'),g.cover_url,g.created_at,(g.creator_id=auth.uid())
+ return query select g.id,g.title,g.status,g.creator_id,coalesce(pr.display_name,pr.username,'Criador'),g.created_at,(g.creator_id=auth.uid())
  from private.linkstory_partner_mangas pm join public.mangas g on g.id=pm.manga_id left join public.profiles pr on pr.id=g.creator_id
  where pm.partner_id=p_partner_id order by g.created_at desc;
 end; $$;
