@@ -440,10 +440,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   let hqWorks=[];try{const allWorks=await LinkStoryManga.publishedMangas(200);hqWorks=allWorks.filter(m=>m.content_type==='hq');mangas=allWorks.filter(m=>m.content_type!=='hq')}catch(e){console.error('Catálogo LinkStory:',e);mangas=[]}
   catalogReady=true;
   renderSearch();
-  if(!mangas.length){
-   shelves.forEach(s=>{if(s)s.style.display='none'});
-   return
-  }
+  if(!mangas.length){shelves.forEach(s=>{if(s)s.style.display='none'})}
   let statsById={};
   try{statsById=await LinkStoryManga.statsMany(mangas.map(m=>m.id))}
   catch(e){console.warn('Estatísticas temporariamente indisponíveis:',e)}
