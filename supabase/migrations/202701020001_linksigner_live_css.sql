@@ -8,14 +8,11 @@ create table if not exists private.linksigner_custom_css (
 );
 alter table private.linksigner_custom_css enable row level security;
 revoke all on private.linksigner_custom_css from public, anon, authenticated;
-grant usage on schema private to anon, authenticated;
-grant select on private.linksigner_custom_css to anon, authenticated;
-create policy linksigner_css_public_read on private.linksigner_custom_css for select to anon, authenticated using (true);
 insert into private.linksigner_custom_css(id, css) values (1, '') on conflict (id) do nothing;
 
 create or replace function public.linksigner_get_custom_css()
 returns table(css text, updated_at timestamptz)
-language sql stable security invoker set search_path = ''
+language sql stable security definer set search_path = ''
 as $$
   select c.css, c.updated_at from private.linksigner_custom_css c where c.id = 1;
 $$;
