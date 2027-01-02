@@ -342,9 +342,16 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     document.head.appendChild(layoutStyle);
   }
 
-  /* Reader and direct conversation have dedicated layouts; do not inject global navigation/menu. */
+  /* Regra única: a navegação global só existe nas cinco áreas principais autorizadas. */
   const currentPage=location.pathname.split('/').filter(Boolean).pop()||'index.html';
-  if(document.querySelector('.reader-title')||currentPage==='chat.html'||currentPage==='reader-experience.html') return;
+  const lsNavigationAllowedPages=new Set(['index.html','fy.html','messages.html','profile.html','public-profile.html']);
+  if(!lsNavigationAllowedPages.has(currentPage)){
+    document.getElementById('lsBottomNav')?.remove();
+    document.getElementById('lsDesktopNav')?.remove();
+    document.querySelectorAll('.desktop-nav,#lsGlobalMenuButton,.ls-global-menu-btn,.ls-global-menu-fallback').forEach(el=>el.remove());
+    document.body?.classList.remove('ls-has-global-dock');
+    return;
+  }
   if(!document.getElementById('lsBottomNav')){
     const path=location.pathname.split('/').pop()||'index.html';
     const active=path==='fy.html'?'fy':path==='messages.html'||path==='chat.html'?'messages':path==='library.html'?'library':path==='profile.html'?'profile':'home';
