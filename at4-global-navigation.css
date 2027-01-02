@@ -152,3 +152,48 @@ html[data-ls-theme="dark"] .ls-menu-links a:hover .ls-menu-arrow{background:#2b4
 }
 #lsDesktopNav .lsd-icon{display:grid!important;place-items:center!important}
 #lsDesktopNav .lsd-icon svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+
+
+/* AT4.1 — substituição integral do visual antigo do botão de três barras. */
+#lsGlobalMenuButton,.ls-global-menu-btn,#openMenu,.menu-btn,.menu-button{
+  position:relative!important;isolation:isolate!important;display:grid!important;place-items:center!important;
+  width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;flex:0 0 46px!important;
+  padding:0!important;border:1px solid rgba(120,151,185,.22)!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#fff 0%,#f1f6fc 100%)!important;color:#263f5c!important;
+  box-shadow:0 7px 19px rgba(22,48,80,.09),inset 0 1px 0 rgba(255,255,255,.96)!important;
+  font-size:0!important;line-height:0!important;overflow:hidden!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+#lsGlobalMenuButton svg,.ls-global-menu-btn svg,#openMenu svg,.menu-btn svg,.menu-button svg{display:none!important}
+#lsGlobalMenuButton::before,.ls-global-menu-btn::before,#openMenu::before,.menu-btn::before,.menu-button::before{
+  content:""!important;position:absolute!important;display:block!important;width:19px!important;height:2px!important;
+  border:0!important;border-radius:99px!important;background:currentColor!important;
+  box-shadow:0 6px 0 currentColor!important;transform:translateY(-3px)!important;
+}
+#lsGlobalMenuButton::after,.ls-global-menu-btn::after,#openMenu::after,.menu-btn::after,.menu-button::after{
+  content:""!important;position:absolute!important;display:block!important;width:13px!important;height:2px!important;
+  border:0!important;border-radius:99px!important;background:currentColor!important;
+  transform:translate(-3px,3px)!important;
+}
+#lsGlobalMenuButton:hover,.ls-global-menu-btn:hover,#openMenu:hover,.menu-btn:hover,.menu-button:hover{
+  transform:translateY(-2px)!important;border-color:rgba(65,125,190,.42)!important;
+  box-shadow:0 11px 24px rgba(22,48,80,.14),inset 0 1px 0 #fff!important;
+}
+#lsGlobalMenuButton:active,.ls-global-menu-btn:active,#openMenu:active,.menu-btn:active,.menu-button:active{transform:scale(.95)!important}
+#lsGlobalMenuButton:focus-visible,.ls-global-menu-btn:focus-visible,#openMenu:focus-visible,.menu-btn:focus-visible,.menu-button:focus-visible{outline:3px solid rgba(73,145,218,.25)!important;outline-offset:3px!important}
+.ls-menu-icon{
+  display:grid!important;place-items:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;
+  border:1px solid rgba(115,151,190,.18)!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#fff,#edf4fc)!important;color:#416487!important;
+  box-shadow:0 4px 12px rgba(30,61,96,.07),inset 0 1px 0 rgba(255,255,255,.96)!important;
+}
+.ls-menu-icon svg{display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.75!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.ls-menu-links a:hover .ls-menu-icon{transform:translateY(-1px)!important;border-color:rgba(77,139,202,.32)!important}
+html[data-ls-theme="dark"] #lsGlobalMenuButton,html[data-ls-theme="dark"] .ls-global-menu-btn,html[data-ls-theme="dark"] #openMenu,html[data-ls-theme="dark"] .menu-btn,html[data-ls-theme="dark"] .menu-button{
+  background:linear-gradient(145deg,#191919,#080808)!important;color:#f2f2f2!important;border-color:rgba(255,255,255,.16)!important;
+  box-shadow:0 7px 19px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.04)!important;
+}
+html[data-ls-theme="dark"] .ls-menu-icon{background:linear-gradient(145deg,#1c1c1c,#0b0b0b)!important;color:#e2e2e2!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 4px 12px rgba(0,0,0,.22)!important}
+@media(max-width:600px){#lsGlobalMenuButton,.ls-global-menu-btn,#openMenu,.menu-btn,.menu-button{width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important;flex-basis:43px!important;border-radius:14px!important}}
+@media(prefers-reduced-motion:reduce){#lsGlobalMenuButton,.ls-global-menu-btn,#openMenu,.menu-btn,.menu-button,.ls-menu-icon{transition:none!important}}
