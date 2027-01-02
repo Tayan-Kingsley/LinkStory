@@ -62,7 +62,7 @@
 
   /* AT4 universal dock: shared styling across every page that loads this navigation. */
   if(!document.querySelector('link[href^="at4-global-navigation.css"]')){
-    const unifiedNavStyle=document.createElement('link');unifiedNavStyle.rel='stylesheet';unifiedNavStyle.href='at4-global-navigation.css?v=1';document.head.appendChild(unifiedNavStyle);
+    const unifiedNavStyle=document.createElement('link');unifiedNavStyle.rel='stylesheet';unifiedNavStyle.href='at4-global-navigation.css?v=2';document.head.appendChild(unifiedNavStyle);
   }
 
   const pureBlackStylesheet=document.createElement('link');
