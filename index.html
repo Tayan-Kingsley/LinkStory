@@ -405,7 +405,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!filtered.length){searchResults.textContent='Nenhum resultado encontrado. Tente outro nome ou gênero.';return}
   filtered.forEach(m=>{
    const a=document.createElement('a');
-   a.href='manga.html?id='+encodeURIComponent(m.id);
+   a.href=(m.content_type==='hq'?'hq-reader.html?id=':'manga.html?id=')+encodeURIComponent(m.id);
    a.className='ls-home-search-result';
    a.style.cssText='display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #e5eaf0;text-decoration:none;color:inherit;min-height:76px';
    if(m.cover_url){const img=document.createElement('img');img.src=m.cover_url;img.alt='';img.loading='lazy';img.decoding='async';img.style.cssText='width:46px;height:66px;flex:0 0 46px;object-fit:cover;border-radius:8px;background:#eef2f6';a.append(img)}
