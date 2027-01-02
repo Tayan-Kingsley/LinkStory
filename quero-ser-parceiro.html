@@ -51,17 +51,17 @@ form{border-top:1px solid var(--line);padding-top:10px}
 @media(max-width:620px){main{width:calc(100% - 22px);margin:20px auto 40px}.card{padding:25px 18px;border-radius:19px}h1{letter-spacing:-1.8px}.intro{font-size:13px;margin-bottom:25px}.two{grid-template-columns:1fr;gap:0}.field{margin:18px 0}.success{min-height:70vh}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
-.partner-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:13px;width:100%;min-height:70px;padding:10px max(18px,calc((100vw - 820px)/2));border-bottom:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.partner-home{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid rgba(255,255,255,.17);border-radius:14px;background:linear-gradient(145deg,#171717,#090909);color:#f4f4f4;text-decoration:none;box-shadow:0 7px 20px rgba(0,0,0,.24);transition:transform .18s,border-color .18s}
-.partner-home svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.partner-home:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.42)}
-.partner-brand{color:#f5f5f5;text-decoration:none;font-size:18px;font-weight:850;letter-spacing:-.8px}.partner-brand span{color:#aaa}
+ .site-page-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:13px;width:100%;min-height:70px;padding:10px max(18px,calc((100vw - 820px)/2));border-bottom:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.82);color:#f5f5f5;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.site-page-home{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid rgba(255,255,255,.17);border-radius:14px;background:linear-gradient(145deg,#171717,#090909);color:#f4f4f4;text-decoration:none;box-shadow:0 7px 20px rgba(0,0,0,.24);transition:transform .18s,border-color .18s}
+.site-page-home svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-page-home:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.42)}
+.site-page-brand{color:#f5f5f5;text-decoration:none;font-size:18px;font-weight:850;letter-spacing:-.8px}.site-page-brand span{color:#aaa}
 body>main{margin-top:clamp(22px,5vh,55px)}
-@media(max-width:620px){.partner-header{min-height:62px;padding:9px 12px}.partner-home{width:40px;height:40px;flex-basis:40px}body>main{margin-top:18px}}
+@media(max-width:620px){.site-page-header{min-height:62px;padding:9px 12px}.site-page-home{width:40px;height:40px;flex-basis:40px}body>main{margin-top:18px}}
 </style>
 </head>
 <body>
-<header class="partner-header"><a class="partner-home" href="index.html" aria-label="Voltar à página inicial" title="Página inicial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5M9.5 21v-7h5v7"/></svg></a><a class="partner-brand" href="index.html" aria-label="LinkStory — página inicial">Link<span>Story</span></a></header>
+<header class="site-page-header"><a class="site-page-home" href="index.html" aria-label="Voltar à página inicial" title="Página inicial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5M9.5 21v-7h5v7"/></svg></a><a class="site-page-brand" href="index.html" aria-label="LinkStory — página inicial">Link<span>Story</span></a></header>
 <main>
 <section class="card" id="applicationCard">
 <span class="ey">PROGRAMA DE PARCERIAS</span>
