@@ -483,7 +483,7 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
       <a href="privacidade.html"><span class="ls-menu-icon"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg></span><span class="ls-menu-copy">Privacidade<small>Saiba como seus dados são tratados</small></span><span class="ls-menu-arrow">›</span></a>
       <a href="termos.html"><span class="ls-menu-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></span><span class="ls-menu-copy">Termos de uso<small>Condições para usar a plataforma</small></span><span class="ls-menu-arrow">›</span></a>
     </nav></section>
-    <div class="ls-menu-footer">LINKSTORY · HISTÓRIAS QUE CONECTAM</div>
+    
   </div>`
   if(!menu){menu=document.createElement('dialog');menu.id='lsMenu';document.body.appendChild(menu)}
   menu.classList.add('ls-menu-dialog');menu.innerHTML=menuMarkup;
@@ -512,7 +512,7 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
       header.querySelectorAll(':scope > .top-title').forEach(el=>el.remove());
     }
   }
-  if(!opener){opener=document.createElement('button');opener.id='lsGlobalMenuButton';opener.className='ls-global-menu-btn';opener.setAttribute('aria-label','Abrir menu');opener.innerHTML='☰';if(header){header.appendChild(opener)}else{opener.classList.add('ls-global-menu-fallback');document.body.appendChild(opener)}}
+  if(!opener){opener=document.createElement('button');opener.id='lsGlobalMenuButton';opener.className='ls-global-menu-btn';opener.setAttribute('aria-label','Abrir menu');opener.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>';if(header){header.appendChild(opener)}else{opener.classList.add('ls-global-menu-fallback');document.body.appendChild(opener)}}
   if(opener&&!opener.dataset.lsBound){opener.dataset.lsBound='1';opener.addEventListener('click',()=>{if(typeof menu.showModal==='function'){if(!menu.open)menu.showModal()}else menu.setAttribute('open','')})}
   {
     const page=location.pathname.split('/').filter(Boolean).pop()||'index.html';
