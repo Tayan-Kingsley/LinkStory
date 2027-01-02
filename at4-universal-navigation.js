@@ -67,11 +67,10 @@
   }
   const page=location.pathname.split('/').filter(Boolean).pop()||'index.html';
   const active=page==='fy.html'?'fy':(['messages.html','chat.html'].includes(page)?'messages':page==='library.html'?'library':(['profile.html','public-profile.html'].includes(page)?'profile':'home'));
-  /* O leitor de mangás é uma experiência dedicada: não injeta dock nem menu lateral. */
-  const isMangaReader=['reader.html','reader-experience.html'].includes(page);
-  /* O Estúdio e a publicação são áreas de trabalho dedicadas: sem dock global ou menu lateral principal. */
-  const isCreatorWorkspace=['studio.html','publish.html'].includes(page);
-  if(!isMangaReader&&!isCreatorWorkspace){
+  /* Navegação global restrita às páginas principais; mensagens só fora da conversa aberta. */
+  const navigationAllowedPages=new Set(['index.html','fy.html','messages.html','profile.html','public-profile.html']);
+  const isNavigationPage=navigationAllowedPages.has(page);
+  if(isNavigationPage){
     if(!document.getElementById('lsBottomNav')){
       const nav=document.createElement('nav');nav.id='lsBottomNav';nav.setAttribute('aria-label','Navegação principal');
       nav.innerHTML=`
@@ -101,6 +100,12 @@
   
     document.body.classList.add('ls-has-global-dock');
   
+  }
+
+  if(!isNavigationPage){
+    document.getElementById('lsBottomNav')?.remove();
+    document.getElementById('lsDesktopNav')?.remove();
+    document.body.classList.remove('ls-has-global-dock');
   }
 
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
