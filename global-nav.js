@@ -344,7 +344,7 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
 
   /* Regra única: a navegação global só existe nas cinco áreas principais autorizadas. */
   const currentPage=location.pathname.split('/').filter(Boolean).pop()||'index.html';
-  const lsNavigationAllowedPages=new Set(['index.html','fy.html','messages.html','profile.html','public-profile.html']);
+  const lsNavigationAllowedPages=new Set(['index.html','fy.html','messages.html','library.html','profile.html','public-profile.html']);
   if(!lsNavigationAllowedPages.has(currentPage)){
     document.getElementById('lsBottomNav')?.remove();
     document.getElementById('lsDesktopNav')?.remove();
