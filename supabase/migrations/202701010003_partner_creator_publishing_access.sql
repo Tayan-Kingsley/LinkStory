@@ -4,8 +4,8 @@ as $$
  select exists(select 1 from public.profiles p where p.id=uid and p.role::text='criador')
  or exists(select 1 from private.linkstory_partner_members pm where pm.user_id=uid and pm.active=true);
 $$;
-revoke all on function public.is_creator(uuid) from public;
-grant execute on function public.is_creator(uuid) to anon,authenticated;
+revoke all on function public.is_creator(uuid) from public,anon;
+grant execute on function public.is_creator(uuid) to authenticated;
 
 create or replace function private.linkstory_partner_member_for_manga(p_manga_id uuid,p_user_id uuid)
 returns boolean language sql stable security definer set search_path=''
