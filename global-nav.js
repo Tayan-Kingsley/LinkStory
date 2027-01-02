@@ -16,6 +16,15 @@
     }
   })();
 
+  /* Linksigner: bridge controlada para CSS ao vivo no site real. */
+  if(!document.querySelector('script[data-linksigner-runtime]')){
+    const bridge=document.createElement('script');
+    bridge.src='/linksigner-runtime.js?v=1';
+    bridge.dataset.linksignerRuntime='true';
+    bridge.defer=true;
+    document.head.appendChild(bridge);
+  }
+
   /* Em preview, URLs internas que apontam para o domínio oficial devem continuar no mesmo preview. */
   const LS_PRODUCTION_HOST='linkstorysite.vercel.app';
   const lsIsPreview=location.hostname!==LS_PRODUCTION_HOST && location.hostname.startsWith('linkstorysite-') && location.hostname.endsWith('.vercel.app');
