@@ -215,7 +215,7 @@ html[data-ls-theme="dark"] .empty-icon{background:#20354d;border-color:#38516d}
  const card=(m,meta,href)=>'<a class="library-card" href="'+href+'"><div class="library-cover">'+cover(m)+'</div><div class="library-info"><strong>'+esc(m?.title||'Mangá sem título')+'</strong><small>'+esc(meta)+'</small></div></a>';
  try{
    if(!window.LinkStoryManga)throw new Error('A biblioteca não conseguiu iniciar. Atualize a página e tente novamente.');
-   const allPublished=await LinkStoryManga.publishedMangas(200);const hqs=allPublished.filter(x=>x.content_type==='hq');$('hqCount').textContent=hqs.length?hqs.length+' '+(hqs.length===1?'HQ':'HQs'):'';$('hqContent').innerHTML=hqs.length?'<div class="library-grid">'+hqs.map(x=>card(x,'HQ publicada','manga.html?id='+encodeURIComponent(x.id))).join('')+'</div>':empty(bookmarkIcon,'Nenhuma HQ publicada ainda','Quando uma HQ for publicada no LinkStory, ela aparecerá aqui.','Explorar LinkStory');
+   const allPublished=await LinkStoryManga.publishedMangas(200);const hqs=allPublished.filter(x=>x.content_type==='hq');$('hqCount').textContent=hqs.length?hqs.length+' '+(hqs.length===1?'HQ':'HQs'):'';$('hqContent').innerHTML=hqs.length?'<div class="library-grid">'+hqs.map(x=>card(x,'HQ publicada','hq-reader.html?id='+encodeURIComponent(x.id))).join('')+'</div>':empty(bookmarkIcon,'Nenhuma HQ publicada ainda','Quando uma HQ for publicada no LinkStory, ela aparecerá aqui.','Explorar LinkStory');
    const session=await LinkStoryManga.session();
    if(!session){
      $('readingContent').innerHTML=empty(clockIcon,'Entre para acompanhar suas leituras','Faça login para sincronizar seu progresso, guardar mangás e consultar seu histórico.','Entrar na conta').replace('href="index.html"','href="login.html"');
