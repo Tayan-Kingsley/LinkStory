@@ -127,3 +127,25 @@ html[data-ls-theme="dark"] .publish-redesign .publish-header .publish-home-icon:
  .publish-redesign .publish-header{height:58px;min-height:58px;padding:0 14px}
  .publish-redesign .publish-header .publish-home-icon{width:40px;height:40px;flex-basis:40px}
 }
+
+/* Correção de rolagem da página Publicar mangá (Safari/iPhone e desktop). */
+html:has(body.publish-redesign){
+ height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-y:auto!important
+}
+html body.publish-redesign{
+ height:auto!important;min-height:100vh!important;min-height:100dvh!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:auto!important;
+ touch-action:pan-y!important
+}
+body.publish-redesign .wrap{
+ height:auto!important;min-height:0!important;overflow:visible!important;
+}
+body.publish-redesign .layout,
+body.publish-redesign .editor-column,
+body.publish-redesign .step,
+body.publish-redesign .step.on{
+ min-height:0!important;overflow:visible!important
+}
+body.publish-redesign .step.on{height:auto!important}
