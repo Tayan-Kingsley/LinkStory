@@ -106,3 +106,24 @@ html[data-ls-theme="dark"] .publish-redesign .ls-guide-launch{background:#101010
 }
 html[data-ls-theme="dark"] .publish-redesign .publish-home-icon{background:rgba(12,12,12,.68);border-color:rgba(255,255,255,.17);color:#fff}
 html[data-ls-theme="dark"] .publish-redesign .publish-home-icon:hover{background:#171717;border-color:#555}
+
+/* Cabeçalho minimalista de Publicar mangá: somente retorno ao Meu Estúdio. */
+.publish-redesign .publish-header{
+ height:64px;min-height:64px;justify-content:flex-start;gap:0;
+ padding:0 max(18px,calc((100vw - 1240px)/2));
+}
+.publish-redesign .publish-header .publish-home-icon{
+ width:42px;height:42px;flex:0 0 42px;margin:0;
+ display:grid;place-items:center;border:1px solid rgba(30,32,28,.12);
+ border-radius:14px;background:rgba(255,255,255,.7);color:var(--ink);
+}
+.publish-redesign .publish-header .publish-home-icon svg{width:20px;height:20px}
+.publish-redesign .publish-header .publish-home-icon:hover{transform:translateY(-1px);background:#fff;border-color:#bda77e}
+html[data-ls-theme="dark"] .publish-redesign .publish-header .publish-home-icon{
+ background:#101010;border-color:#303030;color:#f4f4f4
+}
+html[data-ls-theme="dark"] .publish-redesign .publish-header .publish-home-icon:hover{background:#191919;border-color:#555}
+@media(max-width:640px){
+ .publish-redesign .publish-header{height:58px;min-height:58px;padding:0 14px}
+ .publish-redesign .publish-header .publish-home-icon{width:40px;height:40px;flex-basis:40px}
+}
