@@ -52,7 +52,7 @@ begin
  if char_length(btrim(coalesce(p_proposal,''))) not between 30 and 5000 then raise exception 'A proposta precisa ter entre 30 e 5.000 caracteres.'; end if;
  if p_website_url is not null and btrim(p_website_url)<>'' and p_website_url !~* '^https?://' then raise exception 'O site precisa começar com https:// ou http://'; end if;
  if p_instagram_url is not null and btrim(p_instagram_url)<>'' and p_instagram_url !~* '^https?://' then raise exception 'O Instagram precisa começar com https:// ou http://'; end if;
- if p_attachment_path is not null and (p_attachment_path !~ '^applications/[A-Za-z0-9_-]+[.](pdf|png|jpg|jpeg|webp)$' or p_attachment_type not in ('application/pdf','image/png','image/jpeg','image/webp')) then raise exception 'Anexo inválido.'; end if;
+ if p_attachment_path is not null and (p_attachment_path !~ '^applications/[A-Za-z0-9_-]+[.](pdf|png|jpg|jpeg|webp)$' or coalesce(p_attachment_type,'') not in ('application/pdf','image/png','image/jpeg','image/webp')) then raise exception 'Anexo inválido.'; end if;
  if exists(select 1 from private.linkstory_partner_applications a where a.email=v_email and a.status='pending') then raise exception 'Já existe uma candidatura pendente com este e-mail.'; end if;
  insert into private.linkstory_partner_applications(company_name,contact_name,email,requested_slug,proposal,website_url,instagram_url,attachment_path,attachment_name,attachment_type)
  values(btrim(p_company_name),btrim(p_contact_name),v_email,v_slug,btrim(p_proposal),nullif(btrim(p_website_url),''),nullif(btrim(p_instagram_url),''),p_attachment_path,p_attachment_name,p_attachment_type)
