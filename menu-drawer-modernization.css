@@ -238,3 +238,11 @@ html[data-ls-theme="dark"] #lsGlobalMenuButton.ls-global-menu-btn{
   border-color:rgba(255,255,255,.18)!important;
   box-shadow:0 5px 16px rgba(0,0,0,.24)!important;
 }
+
+
+/* Compatibilidade: remover glifos e pseudo-ícones legados do botão e do menu. */
+#lsGlobalMenuButton svg,.ls-global-menu-btn svg,#openMenu svg,.menu-btn svg,.menu-button svg{display:none!important}
+#lsGlobalMenuButton,.ls-global-menu-btn,#openMenu,.menu-btn,.menu-button{font-size:0!important;line-height:0!important}
+.ls-menu-icon{display:grid!important;place-items:center!important;border:1px solid rgba(115,151,190,.18)!important;border-radius:15px!important;background:linear-gradient(145deg,#fff,#edf4fc)!important;color:#416487!important;box-shadow:0 4px 12px rgba(30,61,96,.07),inset 0 1px 0 rgba(255,255,255,.96)!important}
+.ls-menu-icon svg{display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.75!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html[data-ls-theme="dark"] .ls-menu-icon{background:linear-gradient(145deg,#1c1c1c,#0b0b0b)!important;color:#e2e2e2!important;border-color:rgba(255,255,255,.12)!important}
